@@ -1,0 +1,151 @@
+// Oyun durumu, kayıt, diyalog sistemi, bölüm başlatma, seviye atlama
+// ================== DURUM ==================
+const keys = {};
+let state = 'title', time = 0, shake = 0, freeze = 0, paused = false;
+const cam = { x: 0, y: -200 };
+let P, enemies = [], parts = [], pickups = [], shots = [], ch = 0, flags = {}, bossSpawned = false, bossDead = false;
+let cardT = 0, pendingLv = 0, dlg = null, save = null, hintT = 0, shop = null, shopMsg = '';
+const ATK_T = 0.24;
+const store = {
+  get() { try { return JSON.parse(localStorage.getItem('morGezginSave') || 'null'); } catch (_) { return null; } },
+  set(v) { try { localStorage.setItem('morGezginSave', JSON.stringify(v)); } catch (_) {} }
+};
+save = store.get();
+
+function freshPlayer() {
+  return { x: 0, y: 0, ang: -Math.PI / 2, kx: 0, ky: 0, hp: 5, maxHp: 5, inv: 0, atk: 0, atkCd: 0, swing: 0,
+    dash: 0, dashCd: 0, anim: 0, moving: false, dead: false, deadT: 0,
+    lvl: 1, xp: 0, need: 8, dmg: 1, spd: 48, dashMax: 0.7, reach: 22, gold: 0, pot: 0,
+    food: 60, stam: 100, bag: { ekmek: 2 } };
+}
+const STAT_KEYS = ['lvl', 'xp', 'need', 'maxHp', 'dmg', 'spd', 'dashMax', 'reach', 'gold', 'pot', 'food', 'stam'];
+function makeSave() {
+  const s = { ch, ver: 2, flags: JSON.parse(JSON.stringify(flags)), bag: { ...P.bag } };
+  for (const k of STAT_KEYS) s[k] = P[k];
+  return s;
+}
+function loadFrom(s) {
+  P = freshPlayer();
+  for (const k of STAT_KEYS) if (s[k] !== undefined) P[k] = s[k];
+  if (!s.ver) { P.spd = (s.spd || 70) * 48 / 70; P.food = 70; }      // eski kayıtlar: yeni yürüyüş hızına uyarla
+  P.bag = { ...(s.bag || { ekmek: 2 }) };
+  P.hp = P.maxHp; flags = JSON.parse(JSON.stringify(s.flags || {}));
+}
+
+function burst(x, y, col, n = 10, sp = 80) {
+  for (let i = 0; i < n; i++) {
+    const a = Math.random() * Math.PI * 2, v = rand(sp * 0.3, sp);
+    parts.push({ x, y, vx: Math.cos(a) * v, vy: Math.sin(a) * v, life: rand(0.25, 0.6), col });
+  }
+}
+
+// ---- diyalog ----
+// Satır biçimi: ['KİM', 'metin']  veya seçim: { who: 'KİM', opts: [{ t, next?, fr?, fx?, cond? }] }
+function say(lines, onEnd, npc) { dlg = { lines, i: 0, ch: 0, sel: 0, onEnd, npc: npc || null }; state = 'dialog'; }
+function advanceDialog() {
+  const l = dlg.lines[dlg.i];
+  if (!Array.isArray(l)) return chooseOpt(dlg.sel);
+  if (dlg.ch < l[1].length) { dlg.ch = l[1].length; return; }
+  nextLine();
+}
+function nextLine() {
+  dlg.i++; dlg.ch = 0; dlg.sel = 0; sfx(440, 0.04, 'square', null, 0.02);
+  if (dlg.i >= dlg.lines.length) { const cb = dlg.onEnd; dlg = null; state = 'play'; if (cb) cb(); }
+}
+function chooseOpt(k) {
+  const o = dlg.lines[dlg.i].opts[k];
+  if (!o || (o.cond && !o.cond())) { sfx(150, 0.1, 'square', null, 0.04); return; }
+  if (o.next) dlg.lines = [...dlg.lines.slice(0, dlg.i + 1), ...o.next, ...dlg.lines.slice(dlg.i + 1)];
+  if (o.fr && dlg.npc) addFriend(dlg.npc, o.fr);
+  if (o.fx) dlg.onEnd = o.fx;
+  nextLine();
+}
+
+// ---- bölüm ----
+function startChapter(i, showIntro) {
+  ch = i; enemies = []; shots = []; pickups = []; parts = [];
+  bossSpawned = false; bossDead = false;
+  if (flags.wakeAt === 'inn') { const m = NPCS.find(n => n.id === 'meryem'); P.x = m.ox; P.y = m.oy + 14; }
+  else if (i === 0) { P.y = -8; P.x = roadPx(P.y); }
+  else if (CH[i - 1].end !== undefined) { P.x = fireX(i - 1) - 20; P.y = fireY(i - 1) + 4; }
+  else { const m = NPCS.find(n => n.id === 'meryem'); P.x = m.ox; P.y = m.oy + 14; }   // handa uyanış
+  P.ang = -Math.PI / 2; P.kx = P.ky = 0; P.dead = false; P.deadT = 0; P.inv = 0; P.hp = P.maxHp;
+  clock = (CH[i].start || 7) * 60; camp = {}; picked = new Set(); dayFlags = {}; nightSpawnT = 0; note = null;
+  if (flags.night) {               // geceyi nasıl geçirdin? sabah ona göre uyanırsın
+    const { fed, warm } = flags.night;
+    P.food = Math.max(0, P.food - 12); P.stam = warm ? 100 : 75;
+    P.hp = Math.max(1, P.maxHp - (fed ? 0 : 1) - (warm ? 0 : 1));
+    flags.night = null;
+  }
+  if (!flags.dayN) flags.dayN = 1;
+  if (CH[i].inn && !flags.tday) flags.tday = 1;
+  if (flags.wxDay !== dayN()) rollWeather();
+  P.carry = null; P.drunk = 0; HIDE = null; mg = null; wxAmt = wet() ? 1 : 0;
+  for (const n of NPCS) n.hidden = false;
+  cam.x = P.x; cam.y = P.y;
+  populate(i);
+  scatterWood(i);
+  resetNPCs();
+  spawnSheep();
+  if (flags.q === 'active') { flags.qk = 0; spawnNest(); }
+  save = makeSave(); store.set(save);
+  cardT = CH[i].act ? 6 : 4;
+  state = 'play';
+  if (showIntro) say(seasonDay(dayN()) === 1 && dayN() > 1 ? [...SEASON_MSG[seasonOf(dayN())], ...CH[i].intro] : CH[i].intro);
+}
+function populate(i) {
+  if (i >= 4) return populate2(i);
+  const y0 = (i === 0 ? 0 : CH[i - 1].end) - 12, y1 = CH[i].end + 6;
+  for (const type in CH[i].spawn) {
+    let n = CH[i].spawn[type];
+    for (let tries = 0; n > 0 && tries < 200; tries++) {
+      const ty = rand(y1, y0), x = (roadX(ty) + rand(-6, 6)) * T, y = ty * T;
+      if (hitWorld(x, y, 6) || (ty > VY - 13 && ty < VY + 10)) continue;   // köyün içine canavar koyma
+      enemies.push(makeEnemy(type, x, y)); n--;
+    }
+  }
+}
+// II. Perde: düşmanlar dallanan yolların kenarına, kasabadan ve tepeden uzağa seyrekçe yerleşir
+function populate2(i) {
+  for (const type in CH[i].spawn) {
+    let n = CH[i].spawn[type];
+    for (let tries = 0; n > 0 && tries < 400; tries++) {
+      const s = SEGS[(Math.random() * SEGS.length) | 0], t = Math.random();
+      const x = (s.ax + (s.bx - s.ax) * t + rand(-5, 5)) * T, y = (s.ay + (s.by - s.ay) * t + rand(-3, 3)) * T;
+      if (y > (SH - 300) * T || hitWorld(x, y, 6) || townEdgeDist(x / T, y / T) < 6 || Math.hypot(x / T - OVL.x, y / T - OVL.y) < 10 ||
+          Math.hypot(x - P.x, y - P.y) < 220) continue;
+      enemies.push(makeEnemy(type, x, y)); n--;
+    }
+  }
+}
+function endDay() {
+  flags.dayN = dayN() + 1;
+  if (CH[ch + 1]) { flags.wakeAt = null; startChapter(ch + 1, true); return; }
+  save = makeSave(); save.dayDone = true; store.set(save);
+  state = 'end';
+}
+function makeEnemy(type, x, y) {
+  const e = { type, x, y, z: 0, kx: 0, ky: 0, hurt: 0, hitBy: -1, t: rand(0, 6), hx: x, hy: y, aggro: false };
+  if (type === 'slime') Object.assign(e, ch === 0 ? { hp: 1, r: 5, small: true } : { hp: 2, r: 6 }, { hop: 0, vx: 0, vy: 0, t: rand(0.5, 2) });
+  if (type === 'bat') Object.assign(e, { hp: 2, r: 5 });
+  if (type === 'eye') Object.assign(e, { hp: 3, r: 5, cd: rand(1, 2), sd: Math.random() < 0.5 ? 1 : -1 });
+  if (type === 'boss') Object.assign(e, { hp: 18, maxHp: 18, r: 10, cd: 2, ring: 4, sum: 8, aggro: true });
+  return e;
+}
+const XP = { slime: 3, bat: 4, eye: 6, boss: 40 };
+const AGGRO = { slime: 90, bat: 110, eye: 140, boss: 999 };
+
+function newGame() { P = freshPlayer(); flags = {}; startChapter(0, true); }
+function continueGame() { const s = save; loadFrom(s); startChapter(s.dayDone && CH[s.ch + 1] ? s.ch + 1 : s.ch, true); }
+
+// ---- seviye ----
+const UPG = [
+  { name: 'Dayanıklılık', desc: '+1 can kalbi', f: () => { P.maxHp++; P.hp++; } },
+  { name: 'Keskin Kılıç', desc: '+1 kılıç hasarı', f: () => { P.dmg++; } },
+  { name: 'Çeviklik', desc: 'daha hızlı yürüyüş ve atılma', f: () => { P.spd *= 1.1; P.dashMax *= 0.85; } },
+  { name: 'Uzun Kol', desc: 'kılıç menzili artar', f: () => { P.reach += 5; } },
+];
+function gainXp(n) {
+  P.xp += n;
+  while (P.xp >= P.need) { P.xp -= P.need; P.lvl++; P.need = 8 + P.lvl * 5; pendingLv++; }
+}

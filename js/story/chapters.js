@@ -1,0 +1,74 @@
+// Hikâye bölümleri (CH): giriş/kapanış metinleri, düşman sayıları, harita sınırları
+// ================== HİKÂYE & BÖLÜMLER ==================
+// "end": bölümün bittiği kamp ateşinin karo (tile) y konumu. Yol kuzeye (eksi y) gider.
+const CH = [
+  { title: '1. BÖLÜM', sub: 'Kaçak', end: -260, spawn: { slime: 9 },
+    intro: [
+      ['', 'Adım Alden. Yıllarca Valkar Krallığı\'nın ordusunda savaştım. Kaç köy yandı, kaç dost toprağa düştü... Sayısını unuttum.'],
+      ['', 'Dün gece, nöbet değişirken kamptan sessizce ayrıldım. Artık bir kaçağım.'],
+      ['', 'Kuzeyde, Sessiz Dağlar\'ın ardında beni kimsenin tanımayacağı bir yer olmalı.'],
+      ['', 'Yanımda iki dilim kuru ekmek, eski bir ordu çadırı ve bir çakmaktaşı var. Hepsi bu.'],
+      ['', 'Geceleri bu yollar tehlikeli. Karanlık çökmeden (20:00) yolun sonundaki kamp yerine varmalıyım.'],
+      ['', '(Yolda kuru dal topla: ateş için 3 dal gerek. Ormanın kıyısındaki mantarları E ile topla. Y ile ye.)'],
+      ['', 'Tek yapmam gereken bu yolu takip etmek. (WASD ile yürü)'],
+    ],
+    outro: [
+      ['', 'İlk gece. Ateş sıcak, zırhım ağır.'],
+      ['', 'Ordudan kaçalı bir gün oldu ama borazan sesleri hâlâ kulaklarımda.'],
+      ['', 'Uzaktan kanat sesleri geliyor... Yarın yol daha zorlu olacak.'],
+    ] },
+  { title: '2. BÖLÜM', sub: 'Kanat Sesleri', end: -560, spawn: { slime: 7, bat: 7 },
+    intro: [['', 'Köylüler gece yarasalarının sürüyle avlandığını anlatırdı. Gözümü dört açmalıyım.'],
+            ['', 'Haritama göre yolun ortasında Brynmoor diye bir köy olmalı. Erzakım bitmek üzere.'],
+            ['', 'Öğlene kadar köye varırsam erzak alıp akşam karanlığından önce kamp yerine yetişebilirim.']],
+    outro: [
+      ['', 'Yolun kenarında eski bir gözcü kulesinin yıkıntılarını gördüm.'],
+      ['', 'Kulenin tepesinde kırmızı bir ışık parladı... Sanki biri beni izliyor.'],
+    ] },
+  { title: '3. BÖLÜM', sub: 'Gözcüler', end: -840, spawn: { slime: 5, bat: 8, eye: 6 },
+    intro: [['', 'Gözcüler... Kulede nöbet tutarken ölen askerlerin ruhları olduğu söylenir.']],
+    outro: [
+      ['', 'Uyuyamadım. Rüyamda eski komutanımı gördüm.'],
+      ['KOMUTAN', '"Bir asker ordusundan kaçamaz. Gölgem seni bulacak."'],
+      ['', 'Sabah uyandığımda kılıcımın üstünde mor bir kırağı vardı.'],
+    ] },
+  { title: '4. BÖLÜM', sub: 'Geçmişin Gölgesi', end: -1110, spawn: { slime: 4, bat: 7, eye: 7 }, boss: true,
+    intro: [['', 'Sessiz Dağlar\'ın eteklerine geldim. Hava soğudu, kuşlar sustu.']],
+    outro: [
+      ['', 'Dağların ardında yeni bir diyar beni bekliyor.'],
+      ['', 'Yol uzun. Ama artık bir kaçak değilim... Yalnızca bir gezginim.'],
+    ] },
+  // ---------------- II. PERDE: DAĞLARIN ARDI ----------------
+  { title: '5. BÖLÜM', sub: 'Yol Ayrımı', act: 'II. PERDE · DAĞLARIN ARDI', spawn: { slime: 3, bat: 2 }, inn: true,
+    intro: [
+      ['', 'Gölge dağıldı ama içimdeki yorgunluk geçmedi. Belki de hiçbir zaman tamamen geçmeyecek.'],
+      ['', 'Dağların ardında kimse benden bir şey beklemiyor. Ne sancak var, ne emir, ne zafer.'],
+      ['', 'İlk kez yol bana nereye gideceğimi söylemiyor. Önümde ayrılan yollar var.'],
+      ['', 'Acele etmeyeceğim. Bu sefer yürümek için yürüyeceğim.'],
+    ],
+    outro: [
+      ['', 'Gece kasaba sessizleşti. Aşağıdan bulaşık sesleri, uzaklardan bir köpek havlaması geliyor.'],
+      ['', 'Ordudaki son gecemden beri ilk kez başımı güvenle bir yastığa koyuyorum.'],
+      ['', 'Yarın nereye gideceğimi bilmiyorum. Ve garip bir şekilde, bu beni korkutmuyor.'],
+    ] },
+];
+const ACT1_END = CH[3].end;     // I. Perde'nin son kamp ateşi
+const SH = ACT1_END + 295;      // II. Perde haritasının kaydırması (yollar uzadıkça kuzeye itilir)
+const ACT_SPLIT = SH - 288;     // bu satırın kuzeyi II. Perde haritası
+const NORTH = SH - 426;             // şimdilik dünyanın kuzey sınırı (yıkık Taş Köprü'nün ötesi)
+const FIRST_SEEN = {
+  slime: [['', 'Bir sümükçük... Bu diyarın en zayıf canavarı. Ordudaki çaylaklar bile bunlarla alay ederdi.'],
+          ['', 'Yine de dikkatsiz olmamalıyım. (J veya BOŞLUK ile saldır)']],
+  bat: [['', 'Gece yarasaları! Hızlılar ama kırılganlar.'], ['', '(K veya SHIFT ile atılarak saldırılardan sıyrılabilirsin)']],
+  eye: [['', 'Uçan bir göz... Uzaktan ateş ediyor.'], ['', 'Ateş toplarını kılıcımla kesebilirim.']],
+};
+const BOSS_INTRO = [
+  ['KOMUTANIN GÖLGESİ', 'Kaçak! Yeminini unuttun mu?'],
+  ['ALDEN', 'Hiçbir şeyi unutmadım. Sadece artık senin için öldürmüyorum.'],
+  ['KOMUTANIN GÖLGESİ', 'O hâlde burada, yolun sonunda çürüyeceksin!'],
+];
+const BOSS_OUTRO = [
+  ['', 'Gölge mor bir sise dönüşüp dağıldı.'],
+  ['', 'Omuzlarımdan bir yük kalktı. İlk defa... özgür hissediyorum.'],
+  ['', 'Kamp ateşine gidip dinlenmeliyim.'],
+];

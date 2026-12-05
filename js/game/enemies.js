@@ -1,0 +1,69 @@
+// Düşman davranışları
+// ================== DÜŞMAN DAVRANIŞI ==================
+function updateEnemy(e, dt) {
+  e.hurt = Math.max(0, e.hurt - dt);
+  const dx = P.x - e.x, dy = P.y - e.y, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
+  if (!e.aggro && d < AGGRO[e.type] && !P.dead) e.aggro = true;
+  if (e.aggro && d > 260 && e.type !== 'boss') { e.aggro = false; e.hx = e.x; e.hy = e.y; }
+  e.kx -= e.kx * Math.min(1, 6 * dt); e.ky -= e.ky * Math.min(1, 6 * dt);
+  // hedef: saldırgansa oyuncu, değilse evinin çevresi
+  const ta = e.aggro ? a : Math.atan2(e.hy - e.y + Math.sin(e.t * 0.7) * 20, e.hx - e.x + Math.cos(e.t * 0.5) * 20);
+
+  if (e.type === 'slime') {
+    e.t -= dt;
+    if (e.hop > 0) {
+      e.hop -= dt; e.z = Math.max(0, Math.sin((1 - e.hop / 0.45) * Math.PI) * (e.small ? 5 : 7));
+      moveEnt(e, e.vx * dt, e.vy * dt, e.r);
+    } else {
+      e.z = 0;
+      if (e.t <= 0) {
+        const ha = (e.aggro ? a : Math.random() * Math.PI * 2) + rand(-0.4, 0.4);
+        const s = e.small ? rand(35, 55) : rand(55, 85);
+        e.vx = Math.cos(ha) * s; e.vy = Math.sin(ha) * s; e.hop = 0.45;
+        e.t = e.small ? rand(1.1, 1.9) : rand(0.5, 1.2);
+        if (!e.aggro) e.t += 1;
+      }
+    }
+    moveEnt(e, e.kx * dt, e.ky * dt, e.r);
+  } else if (e.type === 'bat') {
+    e.t += dt; const wob = Math.sin(e.t * 4) * 0.9, sp = e.aggro ? 50 : 25;
+    e.x += (Math.cos(ta + wob) * sp + e.kx) * dt; e.y += (Math.sin(ta + wob) * sp + e.ky) * dt;
+    e.z = 10 + Math.sin(e.t * 7) * 2;
+  } else if (e.type === 'eye') {
+    e.t += dt; e.cd -= dt;
+    if (e.aggro) {
+      const m = d < 70 ? -1 : d > 110 ? 1 : 0;
+      e.x += ((Math.cos(a) * m - Math.sin(a) * 0.6 * e.sd) * 35 + e.kx) * dt;
+      e.y += ((Math.sin(a) * m + Math.cos(a) * 0.6 * e.sd) * 35 + e.ky) * dt;
+      if (e.cd <= 0 && d < 170) {
+        shots.push({ x: e.x, y: e.y, vx: Math.cos(a) * 75, vy: Math.sin(a) * 75, life: 3 });
+        e.cd = rand(2, 3); sfx(700, 0.12, 'triangle', 350, 0.04);
+      }
+    } else { e.x += (Math.cos(ta) * 12 + e.kx) * dt; e.y += (Math.sin(ta) * 12 + e.ky) * dt; }
+    e.z = 8 + Math.sin(e.t * 3) * 2;
+  } else if (e.type === 'boss') {
+    e.t += dt; e.cd -= dt; e.ring -= dt; e.sum -= dt;
+    if (e.cd <= 0 && d < 110) { e.kx = Math.cos(a) * 190; e.ky = Math.sin(a) * 190; e.cd = rand(2.5, 3.5); sfx(120, 0.3, 'sawtooth', 60, 0.06); }
+    e.x += (Math.cos(a) * 22 + e.kx) * dt; e.y += (Math.sin(a) * 22 + e.ky) * dt;
+    if (e.ring <= 0) {
+      for (let k = 0; k < 10; k++) { const ra = k / 10 * Math.PI * 2 + e.t; shots.push({ x: e.x, y: e.y, vx: Math.cos(ra) * 60, vy: Math.sin(ra) * 60, life: 4 }); }
+      e.ring = rand(4, 5.5); sfx(300, 0.3, 'triangle', 900, 0.05);
+    }
+    if (e.sum <= 0 && enemies.filter(b => b.type === 'bat').length < 3) {
+      for (let k = 0; k < 2; k++) { const b = makeEnemy('bat', e.x + rand(-20, 20), e.y + rand(-20, 20)); b.aggro = true; enemies.push(b); burst(b.x, b.y - 10, '#a46cf0', 8, 50); }
+      e.sum = 9;
+    }
+    e.z = 4 + Math.sin(e.t * 2) * 2;
+  }
+}
+
+function hurtPlayer(sx, sy) {
+  P.hp--; P.inv = 1.1; shake = 0.25;
+  const a = Math.atan2(P.y - sy, P.x - sx); P.kx = Math.cos(a) * 170; P.ky = Math.sin(a) * 170;
+  burst(P.x, P.y - 7, '#ff3d6e', 10, 90); sfx(100, 0.2, 'square', 50, 0.08);
+  if (P.hp <= 0) { P.dead = true; burst(P.x, P.y - 7, '#e2d6f7', 25, 120); }
+}
+function inSwing(x, y, reach) {
+  const dx = x - P.x, dy = y - (P.y - 5);
+  return Math.hypot(dx, dy) < reach && Math.abs(angDiff(Math.atan2(dy, dx), P.ang)) < 1.5;
+}

@@ -1,0 +1,57 @@
+# Mor Gezgin
+
+Valkar ordusundan kaçan şövalye Alden'in yavaş, sonu olmayan yolculuğu.
+Tarayıcıda çalışan, tepeden görünüm bir piksel art oyun. Kurulum, derleme ya da resim/ses dosyası yok:
+bütün çizimler ve müzik kodla üretilir.
+
+## Oynamak
+
+- **Kendi bilgisayarında:** `index.html` dosyasına çift tıkla.
+- **İnternette:** Cloudflare Pages üzerinden (aşağıya bak).
+
+Kayıt, oyunun açıldığı tarayıcıda tutulur (localStorage). Her oyuncunun ilerlemesi kendi tarayıcısında saklanır.
+
+## Klasör yapısı
+
+```
+index.html              sadece tuval ve script etiketleri (yükleme sırası burada)
+css/style.css
+js/core/base.js         ekran, ölçekleme, rastgele sayı, gürültü
+js/story/               bölümler (chapters.js), uzun hikâyeler, kasaba hikâye parçaları
+js/world/               yollar, köy, kasaba haritası, mevsimler, hava durumu, yol dokusu
+js/gfx/                 renk paleti, sprite'lar, doğa karoları
+js/audio/audio.js       ses efektleri ve prosedürel müzik
+js/game/                oyun durumu ve kayıt, girdi, düşmanlar, güncelleme, hayatta kalma
+js/npc/                 köylüler, kasaba dostları, dostluk sistemi
+js/events/              yol olayları, dinlenme yerleri, mesafe taşları
+js/town/                han, meyhane oyunları, kasaba işleri, saklambaç
+js/render/              dünyayı ve nesneleri çizmek
+js/ui/                  ekran bilgileri (HUD), menüler
+js/main.js              oyun döngüsü (en son yüklenir)
+```
+
+### Yeni dosya eklerken
+
+Dosyalar modül değil, sıradan `<script>` dosyalarıdır ve hepsi aynı ortak alanı paylaşır. Bu yüzden:
+
+1. Yeni dosyayı `index.html` içine, kullandığı tanımlardan **sonra** ekle.
+   Örneğin yeni bir NPC dosyası `js/npc/friendship.js` dosyasından sonra gelmeli.
+2. Bir dosya yüklenirken (fonksiyon içinde değil, dosyanın en üst seviyesinde) başka bir dosyadaki
+   fonksiyonu çağıracaksa, o dosya daha önce yüklenmiş olmalı. Emin değilsen `n => fonksiyon(n)` gibi sar.
+
+## Cloudflare Pages ile yayınlamak
+
+1. [dash.cloudflare.com](https://dash.cloudflare.com) → **Workers & Pages** → **Create** → **Pages** → **Connect to Git**.
+2. Bu repoyu (`Oathless`) seç.
+3. Ayarlar:
+   - Framework preset: **None**
+   - Build command: **boş bırak**
+   - Build output directory: **/**
+4. **Save and Deploy**. Sana `https://<proje-adı>.pages.dev` gibi bir adres verir; bu linki arkadaşına gönder.
+
+Bundan sonra GitHub'a her gönderimde (push) site kendiliğinden güncellenir.
+
+## Kontroller
+
+WASD yürü · J saldır · K atıl · E etkileşim · Y ye · Q iksir · F dostlar & çanta · M müzik ·
+ESC menü · F11 veya çift tık tam ekran
