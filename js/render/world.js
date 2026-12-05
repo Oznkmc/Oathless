@@ -157,6 +157,7 @@ function drawNight(cx, cy) {
     nctx.fillStyle = g; nctx.fillRect(sx - r, sy - r, r * 2, r * 2);
   };
   if (!P.dead) light(P.x, P.y - 6, 50, 0.7);
+  if (cabinDone()) light(CABIN.x - 11, CABIN.y - 15, 45 + Math.sin(time * 5) * 2, 0.85);   // kulübenin penceresi
   if (camp.fire && hasCampSite()) light(campX(), campY() - 4, 105 + Math.sin(time * 9) * 3, 1);
   if (Math.abs(VY * T - cam.y) < 300) for (const l of LANTERNS) light(l.x, l.y - 12, 48, 0.95);
   if (cam.y < (SH - 280) * T) { for (const o of TOWN_OBJ) if (o.kind === 'lantern') light(o.x, o.y - 12, 48, 0.95); light(FOUNTAIN.x, FOUNTAIN.y, 34, 0.5); }

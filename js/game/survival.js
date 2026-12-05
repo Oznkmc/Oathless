@@ -42,7 +42,7 @@ const TIPS = {
 let clock = 7 * 60, camp = {}, picked = new Set(), dayFlags = {}, nightSpawnT = 0, hungerT = 0, regenT = 0, note = null;
 const hhmm = m => { m = Math.floor(m) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 const isNight = () => clock >= DARK_H * 60;
-const inSettlement = () => inVillagePx(P.x, P.y) || townEdgeDist(P.x / T, P.y / T) < 3;
+const inSettlement = () => inVillagePx(P.x, P.y) || townEdgeDist(P.x / T, P.y / T) < 3 || nearCabin();
 const tentPos = i => ({ x: fireX(i) + 26, y: fireY(i) - 8 });
 // bugünkü kamp: C ile yolda kurulan (camp.at) ya da bölüm sonundaki sabit kamp yeri
 const hasCampSite = () => !!camp.at || CH[ch].end !== undefined;
@@ -138,6 +138,7 @@ const fireNeed = () => wet() ? 4 : 3;
 function campKey() {
   if (hasCampSite() && Math.hypot(P.x - campX(), P.y - campY()) < 60) return campMenu();
   if (camp.at) return toast('Kampım geride kaldı. Oraya dönmeliyim.', 3);
+  if (nearCabin()) return toast('Kulübe hemen şurada. Çadıra gerek yok.', 3);
   if (inSettlement()) return toast(CH[ch].inn ? 'Kasabanın içinde çadır kurulmaz. Rowena\'nın hanı var.' : 'Köyün ortasında çadır kurulmaz.', 3);
   if (enemies.some(e => Math.hypot(e.x - P.x, e.y - P.y) < 100)) return toast('Yakında canavar var. Önce güvenli bir yer bulmalıyım.', 3);
   const at = [[16, 0], [-44, 0], [0, 22], [0, -22]].map(([dx, dy]) => ({ x: P.x + dx, y: P.y + dy }))

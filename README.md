@@ -24,7 +24,8 @@ js/audio/audio.js       ses efektleri ve prosedürel müzik
 js/game/                oyun durumu ve kayıt, girdi, düşmanlar, güncelleme, hayatta kalma,
                         memory.js: Gezginin Defteri'nin hafızası (yerler, hikâyeler, günlük)
 js/npc/                 köylüler, kasaba dostları, dostluk sistemi
-js/events/              yol olayları, dinlenme yerleri, mesafe taşları
+js/events/              yol olayları, dinlenme yerleri, mesafe taşları,
+                        cabin.js: Kayıkçı Wynn'in kulübesi (dostların yardımıyla onarım)
 js/town/                han, meyhane oyunları, kasaba işleri, saklambaç
 js/render/              dünyayı ve nesneleri çizmek
 js/ui/                  ekran bilgileri (HUD), menüler, journal.js: defterin sayfaları

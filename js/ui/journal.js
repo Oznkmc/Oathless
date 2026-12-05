@@ -68,7 +68,7 @@ function jPageRoad() {
   const L = [
     [d + '. gün', '#ffe14f'], [SEASONS[s] + ' · mevsimin ' + seasonDay(d) + '. günü', seaCol(s)],
     ['Yürüdüğün yol: ' + km.toFixed(1).replace('.', ',') + ' km', '#e2d6f7'],
-    ['Çadırda ' + (n.cadir || 0) + ' gece', '#e2d6f7'], ['Handa ' + (n.han || 0) + ' · ahırda ' + (n.ahir || 0) + ' gece', '#e2d6f7'],
+    ['Çadırda ' + (n.cadir || 0) + ' gece', '#e2d6f7'], ['Handa ' + (n.han || 0) + ' · ahırda ' + (n.ahir || 0) + (n.kulube ? ' · kulübede ' + n.kulube : '') + ' gece', '#e2d6f7'],
     ['Tanıdığın insanlar: ' + jPeople().length, '#e2d6f7'], ['Hatırladığın hikâyeler: ' + (flags.stories || []).length, '#e2d6f7'],
   ];
   L.forEach(([t, c], i) => text(t, 16, J_TOP + i * 12, c, 'left', i < 1 ? 8 : 7));

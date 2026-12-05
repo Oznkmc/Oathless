@@ -98,6 +98,7 @@ function storyLines(ref) {
   else if (k === 'ag') L = AGNES_STORY[+a];
   else if (k === 'ma') L = MAUDE_STORY[+a];
   else if (k === 'ev') L = EV_STORY[a] && EV_STORY[a].lines;
+  else if (k === 'cab') L = CABIN_TALES[+a];
   return (L || []).filter(Array.isArray);
 }
 

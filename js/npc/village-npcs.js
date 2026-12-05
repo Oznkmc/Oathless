@@ -88,6 +88,10 @@ const pick = (n, arr) => arr[(n.talkN - 1) % arr.length];
 function talk(n) {
   n.talkN++; clock += 5;
   if (carryTalk(n)) return;
+  if (cabinTalk(n)) return;                 // kulübe için malzeme sorulabilir
+  talkBody(n);
+}
+function talkBody(n) {
   if (n.evTalk) return n.evTalk(n);
   if (n.beats) return talkFriend(n);
   const F = flags;
