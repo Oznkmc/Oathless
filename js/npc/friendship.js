@@ -27,7 +27,7 @@ function sleepAtInn(paid) {
        ['', 'Sonra bana çatı katındaki küçük odayı verdi. Pencereden kasabanın fenerleri görünüyor.']]
     : [['', 'Ahırdaki kuru otun kokusu bana çocukluğumdaki yaz akşamlarını hatırlattı.']];
   const firstNight = !flags.innNights; flags.innNights = (flags.innNights || 0) + 1;
-  const night = firstNight ? CH[ch].outro : [['', NIGHT_INN[(Math.random() * NIGHT_INN.length) | 0]]];
+  const night = firstNight ? CH[ch].outro : (rumorOverheard() || [['', NIGHT_INN[(Math.random() * NIGHT_INN.length) | 0]]]);
   say([...first, ...night], CH[ch + 1] ? endDay : wakeInTown);
 }
 function sitBench() {

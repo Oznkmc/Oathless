@@ -14,6 +14,7 @@ function update(dt) {
   if (!P.dead) survivalTick(dt);
   if (state !== 'play') return;
   journalTick(dt);
+  pastTick();
   if (P.drunk > 0) P.drunk = Math.max(0, P.drunk - dt * 0.009);
   updateHide(dt);
   if (state !== 'play') return;

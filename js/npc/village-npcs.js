@@ -89,6 +89,7 @@ function talk(n) {
   n.talkN++; clock += 5;
   if (carryTalk(n)) return;
   if (cabinTalk(n)) return;                 // kulübe için malzeme sorulabilir
+  if (rumorTalk(n)) return;                 // krallıktan bir söylenti
   talkBody(n);
 }
 function talkBody(n) {

@@ -4,8 +4,10 @@
 const CH = [
   { title: '1. BÖLÜM', sub: 'Kaçak', end: -260, spawn: { slime: 9 },
     intro: [
-      ['', 'Adım Alden. Yıllarca Valkar ordusunda savaştım. Dün gece kamptan sessizce ayrıldım; artık bir kaçağım.'],
-      ['', 'Kuzeyde, Sessiz Dağlar\'ın ardında beni kimsenin tanımadığı bir yer olmalı. Karanlık çökmeden (20:00) yolun sonundaki kamp yerine varmalıyım.'],
+      ['', 'Adım Alden. Çocukken babam bana uzak bir vadiyi anlatırdı: Aelwyn. Savaşın, kıyımın olmadığı; insanların ekip biçtiği, sürülerini huzurla otlattığı bir yer.'],
+      ['', 'Bir gün oraya gideceğimize inandırırdı beni. Sonra kralın savaşı babamı aldı. Keder annemi aldı. Saray kız kardeşim Elin\'i aldı.'],
+      ['', 'Beni de ordu aldı. Yıllarca Valkar adına, istemediğim savaşlarda savaştım. Dün gece nöbetteyken kaçtım. Artık bir kaçağım.'],
+      ['', 'Aelwyn gerçek mi, bilmiyorum. Ama kuzeye, Sessiz Dağlar\'a doğru yürüyorum. Karanlık çökmeden (20:00) yolun sonundaki kamp yerine varmalıyım.'],
       ['', '(WASD yürü · E konuş ve topla · Y ye · J saldır · K atıl)'],
       ['', '(Ateş için 3 kuru dal topla. Kamp yerine yetişemezsen C ile yol kenarına çadır kur. F: Gezginin Defteri)'],
     ],
@@ -41,6 +43,7 @@ const CH = [
       ['', 'Gölge dağıldı ama içimdeki yorgunluk geçmedi. Belki de hiçbir zaman tamamen geçmeyecek.'],
       ['', 'Dağların ardında kimse benden bir şey beklemiyor. Ne sancak var, ne emir, ne zafer.'],
       ['', 'İlk kez yol bana nereye gideceğimi söylemiyor. Önümde ayrılan yollar var.'],
+      ['', 'Babamın Aelwyn\'i bu dağların ardında mıydı? Belki daha da ötede, denizin bittiği yerde. Yolda birilerine sormalıyım.'],
       ['', 'Acele etmeyeceğim. Bu sefer yürümek için yürüyeceğim.'],
     ],
     outro: [

@@ -90,10 +90,11 @@ function startChapter(i, showIntro) {
   spawnSheep();
   if (flags.q === 'active') { flags.qk = 0; spawnNest(); }
   journalDayTurn();                       // dünün notları günlüğe
+  pastMorning();                          // bazı sabahlar geçmişten bir rüya
   save = makeSave(); store.set(save);
   cardT = CH[i].act ? 6 : 4;
   state = 'play';
-  if (showIntro) say(seasonDay(dayN()) === 1 && dayN() > 1 ? [...SEASON_MSG[seasonOf(dayN())], ...CH[i].intro] : CH[i].intro);
+  if (showIntro) say([...takePast(), ...(seasonDay(dayN()) === 1 && dayN() > 1 ? SEASON_MSG[seasonOf(dayN())] : []), ...CH[i].intro]);
 }
 function populate(i) {
   if (i >= 4) return populate2(i);

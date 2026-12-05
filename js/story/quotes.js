@@ -97,6 +97,30 @@ const MUSINGS = [
   ["Bir yabancıya ekmeğini uzatmak, bir orduya kılıç uzatmaktan daha cesurca. Bunu yolda öğrendim.",
    "Kılıcı uzatırken arkanda bin kişi vardır. Ekmeği uzatırken ise yalnızsın; ya geri çevrilirsen, ya alay edilirsen?",
    "Yine de uzatıyorlar. Bu yolda tanıştığım insanlar, hiç tanımadıkları bir kaçağa sofralarını açtılar. Bunu unutmayacağım."],
+
+  ["Babam Aelwyn'i anlatırken gözleri hep ateşe bakardı. Sanki vadiyi alevlerin arasında görüyormuş gibi.",
+   "Orada ekinler kimsenin atına çiğnenmezmiş. Çocuklar asker olmazmış. Kimse bir kralın hırsı için ölmezmiş.",
+   "Şimdi düşünüyorum da, belki o vadiyi o da hiç görmedi. Belki bize bir yer değil, bir umut bırakmak istedi. Ben de onu taşıyorum."],
+
+  ["Elin'in eli. Arabanın arkasından bana uzanan o küçük el. Gözlerimi kapadığımda hâlâ görüyorum.",
+   "On yaşındaydı. Şimdi yirmi olmalı. Belki saçlarını başka türlü örüyordur, belki gülüşü değişmiştir.",
+   "Yaşıyor mu, beni hatırlıyor mu, bilmiyorum. Ama her sabah yola çıkarken, içimden bir yerde ona da 'günaydın' diyorum."],
+
+  ["Corwin kötü şarkı söylerdi. Gerçekten çok kötü. Bütün bölük kulaklarını tıkardı, o daha yüksek sesle söylerdi.",
+   "Bir keresinde ona Aelwyn'i anlattım. Gülmedi. 'Gideriz,' dedi, 'ikimiz. Ben şarkı söylerim, sen yolu bulursun.'",
+   "Şimdi yolu buluyorum, Corwin. Ama şarkıyı kimse söylemiyor. Bazen ben söylüyorum, senin kadar kötü."],
+
+  ["Annem her akşam pencerenin önüne bir mum koyardı. Babam dönerse yolu bulsun diye. Babam hiç dönmedi.",
+   "Mum yine de her akşam yandı. Beş yıl boyunca. Annem son nefesini verdiği gece bile.",
+   "Uzak bir köyde yanan bir pencere gördüğümde onu hatırlıyorum. Belki biri, bir yerde, hâlâ birini bekliyordur."],
+
+  ["Kral Haldor'u hiç görmedim. Yüzünü bilmiyorum. Ama onun adına yanan köyleri biliyorum, onun adına kazılan mezarları.",
+   "Sarayında, altın tabaklarda yemek yerken neyi düşünür acaba? Bir an olsun pencereden dışarı, bizim dünyamıza bakar mı?",
+   "Bakmaz. Bakmadığı için kral. Biz baktığımız için hep ağlayanlarız."],
+
+  ["Yolda insanlar krallığı anlatıyor. Yeni vergiler, yanan değirmenler, alınan çocuklar. Ben kaçtım ama krallık hâlâ orada.",
+   "Bazen kendimi suçlu hissediyorum. Ben burada, güneşin altında yürürken birileri hâlâ benim taşıdığım mızrağı taşıyor.",
+   "Ama bir şeyi öğrendim: Bir insan, dünyanın bütün yükünü sırtlanamaz. Belki önce kendi yükünü taşımayı öğrenmeli."],
 ];
 let lastMusing = -1;
 function randomMusing() {
