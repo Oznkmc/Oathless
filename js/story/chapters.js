@@ -10,6 +10,7 @@ const CH = [
       ['', 'Yanımda iki dilim kuru ekmek, eski bir ordu çadırı ve bir çakmaktaşı var. Hepsi bu.'],
       ['', 'Geceleri bu yollar tehlikeli. Karanlık çökmeden (20:00) yolun sonundaki kamp yerine varmalıyım.'],
       ['', '(Yolda kuru dal topla: ateş için 3 dal gerek. Ormanın kıyısındaki mantarları E ile topla. Y ile ye.)'],
+      ['', '(Kamp yerine yetişemezsen C tuşuyla yolun kenarında da çadır kurabilirsin.)'],
       ['', 'Tek yapmam gereken bu yolu takip etmek. (WASD ile yürü)'],
     ],
     outro: [

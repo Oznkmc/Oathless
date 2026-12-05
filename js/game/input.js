@@ -36,6 +36,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyE') { const it = nearestInteract(); if (it) interact(it); return; }
   if (e.code === 'KeyF') { state = 'journal'; return; }
   if (e.code === 'KeyY') { eatMenu(); return; }
+  if (e.code === 'KeyC') { campKey(); return; }
   if (e.code === 'KeyQ' && P.pot > 0 && P.hp < P.maxHp) {
     P.pot--; P.hp = Math.min(P.maxHp, P.hp + 2); sfx(523, 0.2, 'triangle', 1046, 0.06); burst(P.x, P.y - 8, '#8fd4a0', 12, 50); return;
   }

@@ -73,7 +73,7 @@ function drawHelp() {
   ctx.fillStyle = 'rgba(14,5,34,0.94)'; ctx.fillRect(0, 0, W, H);
   text('NASIL OYNANIR', W / 2, 10, '#ffe14f', 'center', 10);
   const L = [['WASD / Oklar', 'yürü'], ['J / Boşluk', 'kılıç'], ['K / Shift', 'atıl'], ['E', 'konuş, topla, kamp, etkileşim'],
-    ['Y', 'yemek ye'], ['Q', 'iksir iç'], ['F', 'dostlar & çanta'], ['M', 'müzik aç / kapat'], ['ESC / P', 'duraklat · menü'],
+    ['C', 'kamp kur (istediğin yerde)'], ['Y', 'yemek ye'], ['Q', 'iksir iç'], ['F', 'dostlar & çanta'], ['M', 'müzik aç / kapat'], ['ESC / P', 'duraklat · menü'],
     ['F11 · çift tık', 'tam ekran']];
   L.forEach(([k, v], i) => { text(k, W / 2 - 8, 30 + i * 11, '#ff7ac0', 'right', 7); text(v, W / 2 + 2, 30 + i * 11, '#e2d6f7', 'left', 7); });
   text('Hava kararmadan (20:00) kamp kur, ateş yak, karnını doyur.', W / 2, 146, '#c9b3f0', 'center', 7);

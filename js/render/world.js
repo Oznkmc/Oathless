@@ -39,11 +39,18 @@ function drawWorld(cx, cy) {
   // kamp ateşleri & sancak
   for (let i = 0; i < CH.length; i++) {
     if (CH[i].end === undefined) continue;
-    const fx = fireX(i), fy = fireY(i), lit = state === 'title' || (i === ch && camp.fire);
+    const mine = i === ch && state !== 'title' && !camp.at;      // bugünkü kamp burası mı?
+    const fx = fireX(i), fy = fireY(i), lit = state === 'title' || (mine && camp.fire);
     if (Math.abs(fx - cam.x) > 260 || Math.abs(fy - cam.y) > 200) continue;
     if (lit) glow(fx, fy - 4, 34, '#c94fff', 0.07 + Math.sin(time * 9) * 0.01);
-    drawables.push({ y: fy, f: () => drawCampfire(fx, fy, lit, i === ch && state !== 'title' && !camp.tent) });
-    if (i === ch && camp.tent && state !== 'title') { const tp = tentPos(i); shadow(tp.x, tp.y, 11); drawables.push({ y: tp.y, f: () => drawTent(tp.x, tp.y) }); }
+    drawables.push({ y: fy, f: () => drawCampfire(fx, fy, lit, mine && !camp.tent) });
+    if (mine && camp.tent) { const tp = tentPos(i); shadow(tp.x, tp.y, 11); drawables.push({ y: tp.y, f: () => drawTent(tp.x, tp.y) }); }
+  }
+  if (camp.at && state !== 'title') {                            // yolda kurulan kamp
+    const fx = camp.at.x, fy = camp.at.y, tp = tentP();
+    if (camp.fire) glow(fx, fy - 4, 34, '#c94fff', 0.07 + Math.sin(time * 9) * 0.01);
+    drawables.push({ y: fy, f: () => drawCampfire(fx, fy, camp.fire, false) });
+    shadow(tp.x, tp.y, 11); drawables.push({ y: tp.y, f: () => drawTent(tp.x, tp.y) });
   }
   const bx = roadPx(-4 * T) - 34, by = -4 * T;
   drawables.push({ y: by, f: () => drawBanner(bx, by) });
@@ -150,7 +157,7 @@ function drawNight(cx, cy) {
     nctx.fillStyle = g; nctx.fillRect(sx - r, sy - r, r * 2, r * 2);
   };
   if (!P.dead) light(P.x, P.y - 6, 50, 0.7);
-  if (camp.fire && CH[ch].end !== undefined) light(fireX(ch), fireY(ch) - 4, 105 + Math.sin(time * 9) * 3, 1);
+  if (camp.fire && hasCampSite()) light(campX(), campY() - 4, 105 + Math.sin(time * 9) * 3, 1);
   if (Math.abs(VY * T - cam.y) < 300) for (const l of LANTERNS) light(l.x, l.y - 12, 48, 0.95);
   if (cam.y < (SH - 280) * T) { for (const o of TOWN_OBJ) if (o.kind === 'lantern') light(o.x, o.y - 12, 48, 0.95); light(FOUNTAIN.x, FOUNTAIN.y, 34, 0.5); }
   ctx.imageSmoothingEnabled = true; ctx.drawImage(NIGHT, 0, 0); ctx.imageSmoothingEnabled = false;   // ışıklar yumuşak kalsın

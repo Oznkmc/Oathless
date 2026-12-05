@@ -66,6 +66,7 @@ function startChapter(i, showIntro) {
   ch = i; enemies = []; shots = []; pickups = []; parts = [];
   bossSpawned = false; bossDead = false;
   if (flags.wakeAt === 'inn') { const m = NPCS.find(n => n.id === 'meryem'); P.x = m.ox; P.y = m.oy + 14; }
+  else if (flags.wakeAt && flags.wakeAt.x !== undefined) { P.x = flags.wakeAt.x; P.y = flags.wakeAt.y; }   // yolda kurulan kamp
   else if (i === 0) { P.y = -8; P.x = roadPx(P.y); }
   else if (CH[i - 1].end !== undefined) { P.x = fireX(i - 1) - 20; P.y = fireY(i - 1) + 4; }
   else { const m = NPCS.find(n => n.id === 'meryem'); P.x = m.ox; P.y = m.oy + 14; }   // handa uyanış
@@ -101,6 +102,7 @@ function populate(i) {
     for (let tries = 0; n > 0 && tries < 200; tries++) {
       const ty = rand(y1, y0), x = (roadX(ty) + rand(-6, 6)) * T, y = ty * T;
       if (hitWorld(x, y, 6) || (ty > VY - 13 && ty < VY + 10)) continue;   // köyün içine canavar koyma
+      if (Math.hypot(x - P.x, y - P.y) < 170) continue;                        // uyandığın yerin dibine de
       enemies.push(makeEnemy(type, x, y)); n--;
     }
   }

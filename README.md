@@ -53,5 +53,5 @@ Bundan sonra GitHub'a her gönderimde (push) site kendiliğinden güncellenir.
 
 ## Kontroller
 
-WASD yürü · J saldır · K atıl · E etkileşim · Y ye · Q iksir · F dostlar & çanta · M müzik ·
+WASD yürü · J saldır · K atıl · E etkileşim · C kamp kur · Y ye · Q iksir · F dostlar & çanta · M müzik ·
 ESC menü · F11 veya çift tık tam ekran

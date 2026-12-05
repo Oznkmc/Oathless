@@ -1,12 +1,13 @@
 // Ekran bilgileri (HUD), günlük, diyalog kutusu
 function goal() {
   if (CH[ch].boss && bossSpawned && !bossDead) return { label: 'Hedef: Komutanın Gölgesi\'ni yen' };
+  if (camp.at) return { x: campX(), y: campY(), label: !camp.fire ? 'Kamp: ateş yak (' + fireNeed() + ' dal)' : 'Kamp: ye, sonra uyu' };
   if (CH[ch].inn) {
     const m = NPCS.find(n => n.id === 'meryem'), met = flags.fr && flags.fr.meryem;
     return { x: m.x, y: m.y, label: isNight() ? 'Gece oldu: hana git, uyu' : clock >= 17 * 60 ? 'Karanlık çökmeden hana dön' : met ? 'Kasabayı gez · akşam handa uyu' : 'Vellmere\'de bir han bul (acele yok)' };
   }
   const late = clock >= 17 * 60;
-  const label = !camp.tent ? (late ? 'Karanlıktan önce kamp kur!' : 'Hedef: kamp yeri')
+  const label = !camp.tent ? (late ? 'Karanlık yaklaşıyor: C ile kamp kur!' : 'Hedef: kamp yeri')
               : !camp.fire ? 'Kamp: ateş yak (' + fireNeed() + ' dal)' : 'Kamp: ye, sonra uyu';
   return { x: fireX(ch), y: fireY(ch), label };
 }

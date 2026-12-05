@@ -45,9 +45,9 @@ function nearestInteract() {
   for (const s of SIGNS) consider(Math.hypot(s.x - P.x, s.y - P.y), { kind: 'sign', o: s, x: s.x, y: s.y - 15 });
   consider(Math.hypot(BENCH.x - P.x, BENCH.y - P.y), { kind: 'bench', o: BENCH, x: BENCH.x, y: BENCH.y - 6 });
   if (P.carry && P.carry.kind === 'kova' && !P.carry.full) consider(Math.hypot(FOUNTAIN.x - P.x, FOUNTAIN.y - P.y) - 14, { kind: 'fill', x: FOUNTAIN.x, y: FOUNTAIN.y - 10 });
-  if (CH[ch].end !== undefined) {
-    consider(Math.hypot(fireX(ch) - P.x, fireY(ch) - P.y), { kind: 'camp', x: fireX(ch), y: fireY(ch) - 6 });
-    if (camp.tent) { const tp = tentPos(ch); consider(Math.hypot(tp.x - P.x, tp.y - P.y), { kind: 'camp', x: tp.x, y: tp.y - 14 }); }
+  if (hasCampSite()) {
+    consider(Math.hypot(campX() - P.x, campY() - P.y), { kind: 'camp', x: campX(), y: campY() - 6 });
+    if (camp.tent) { const tp = tentP(); consider(Math.hypot(tp.x - P.x, tp.y - P.y), { kind: 'camp', x: tp.x, y: tp.y - 14 }); }
   }
   const ptx = Math.floor(P.x / T), pty = Math.floor((P.y - 4) / T);   // ormandaki mantarlar
   for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) {
