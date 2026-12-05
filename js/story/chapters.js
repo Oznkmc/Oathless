@@ -4,14 +4,10 @@
 const CH = [
   { title: '1. BÖLÜM', sub: 'Kaçak', end: -260, spawn: { slime: 9 },
     intro: [
-      ['', 'Adım Alden. Yıllarca Valkar Krallığı\'nın ordusunda savaştım. Kaç köy yandı, kaç dost toprağa düştü... Sayısını unuttum.'],
-      ['', 'Dün gece, nöbet değişirken kamptan sessizce ayrıldım. Artık bir kaçağım.'],
-      ['', 'Kuzeyde, Sessiz Dağlar\'ın ardında beni kimsenin tanımayacağı bir yer olmalı.'],
-      ['', 'Yanımda iki dilim kuru ekmek, eski bir ordu çadırı ve bir çakmaktaşı var. Hepsi bu.'],
-      ['', 'Geceleri bu yollar tehlikeli. Karanlık çökmeden (20:00) yolun sonundaki kamp yerine varmalıyım.'],
-      ['', '(Yolda kuru dal topla: ateş için 3 dal gerek. Ormanın kıyısındaki mantarları E ile topla. Y ile ye.)'],
-      ['', '(Kamp yerine yetişemezsen C tuşuyla yolun kenarında da çadır kurabilirsin.)'],
-      ['', 'Tek yapmam gereken bu yolu takip etmek. (WASD ile yürü)'],
+      ['', 'Adım Alden. Yıllarca Valkar ordusunda savaştım. Dün gece kamptan sessizce ayrıldım; artık bir kaçağım.'],
+      ['', 'Kuzeyde, Sessiz Dağlar\'ın ardında beni kimsenin tanımadığı bir yer olmalı. Karanlık çökmeden (20:00) yolun sonundaki kamp yerine varmalıyım.'],
+      ['', '(WASD yürü · E konuş ve topla · Y ye · J saldır · K atıl)'],
+      ['', '(Ateş için 3 kuru dal topla. Kamp yerine yetişemezsen C ile yol kenarına çadır kur. F: Gezginin Defteri)'],
     ],
     outro: [
       ['', 'İlk gece. Ateş sıcak, zırhım ağır.'],

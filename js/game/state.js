@@ -139,7 +139,12 @@ const XP = { slime: 3, bat: 4, eye: 6, boss: 40 };
 const AGGRO = { slime: 90, bat: 110, eye: 140, boss: 999 };
 
 function newGame() { P = freshPlayer(); flags = {}; startChapter(0, true); }
-function continueGame() { const s = save; loadFrom(s); startChapter(s.dayDone && CH[s.ch + 1] ? s.ch + 1 : s.ch, true); }
+function continueGame() {
+  const s = save; loadFrom(s);
+  const next = s.dayDone && CH[s.ch + 1];          // yeni bölüme geçiliyorsa onun hikâyesi anlatılır
+  startChapter(next ? s.ch + 1 : s.ch, !!next);
+  if (!next) say([['', randomQuote()]]);           // yoksa Alden'in aklından geçen kısa bir düşünce
+}
 
 // ---- seviye ----
 const UPG = [
