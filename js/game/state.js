@@ -143,7 +143,7 @@ function continueGame() {
   const s = save; loadFrom(s);
   const next = s.dayDone && CH[s.ch + 1];          // yeni bölüme geçiliyorsa onun hikâyesi anlatılır
   startChapter(next ? s.ch + 1 : s.ch, !!next);
-  if (!next) say([['', randomQuote()]]);           // yoksa Alden'in aklından geçen kısa bir düşünce
+  if (!next) say(randomMusing());                  // yoksa Alden'in iç sesinden bir parça
 }
 
 // ---- seviye ----
