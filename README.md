@@ -1,4 +1,4 @@
-# Mor Gezgin
+# Oathless
 
 Valkar ordusundan kaçan şövalye Alden'in yavaş, sonu olmayan yolculuğu.
 Tarayıcıda çalışan, tepeden görünüm bir piksel art oyun. Kurulum, derleme ya da resim/ses dosyası yok:

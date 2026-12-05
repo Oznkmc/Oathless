@@ -15,7 +15,7 @@ function drawUI() {
   if (state === 'title') {
     ctx.fillStyle = 'rgba(14,5,34,0.62)'; ctx.fillRect(0, 10, W, 146);
     ctx.fillStyle = '#9b5de5'; ctx.fillRect(0, 10, W, 1); ctx.fillRect(0, 155, W, 1);
-    text('MOR GEZGİN', W / 2 + 1, 18, '#ff4fa3', 'center', 20);
+    text('OATHLESS', W / 2 + 1, 18, '#ff4fa3', 'center', 20);
     text('Valkar ordusundan kaçan şövalye Alden\'in yolculuğu', W / 2, 42, '#c9b3f0', 'center', 7);
     if (mConfirm) {
       text('Kayıtlı yolculuğun silinecek:', W / 2, 60, '#ffcf6b', 'center', 8);

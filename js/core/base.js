@@ -1,6 +1,6 @@
 // Temel: ekran (320x180), tuval ölçekleme, rastgele sayı ve gürültü yardımcıları
 // =====================================================================
-//  MOR GEZGİN — tepeden görünüm, yol + bölüm + hikâye + seviye sistemi
+//  OATHLESS — tepeden görünüm, yol + bölüm + hikâye + seviye sistemi
 // =====================================================================
 const W = 320, H = 180, T = 16;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
