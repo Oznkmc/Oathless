@@ -21,12 +21,13 @@ js/story/               bölümler (chapters.js), uzun hikâyeler, kasaba hikây
 js/world/               yollar, köy, kasaba haritası, mevsimler, hava durumu, yol dokusu
 js/gfx/                 renk paleti, sprite'lar, doğa karoları
 js/audio/audio.js       ses efektleri ve prosedürel müzik
-js/game/                oyun durumu ve kayıt, girdi, düşmanlar, güncelleme, hayatta kalma
+js/game/                oyun durumu ve kayıt, girdi, düşmanlar, güncelleme, hayatta kalma,
+                        memory.js: Gezginin Defteri'nin hafızası (yerler, hikâyeler, günlük)
 js/npc/                 köylüler, kasaba dostları, dostluk sistemi
 js/events/              yol olayları, dinlenme yerleri, mesafe taşları
 js/town/                han, meyhane oyunları, kasaba işleri, saklambaç
 js/render/              dünyayı ve nesneleri çizmek
-js/ui/                  ekran bilgileri (HUD), menüler
+js/ui/                  ekran bilgileri (HUD), menüler, journal.js: defterin sayfaları
 js/main.js              oyun döngüsü (en son yüklenir)
 ```
 
@@ -53,5 +54,5 @@ Bundan sonra GitHub'a her gönderimde (push) site kendiliğinden güncellenir.
 
 ## Kontroller
 
-WASD yürü · J saldır · K atıl · E etkileşim · C kamp kur · Y ye · Q iksir · F dostlar & çanta · M müzik ·
+WASD yürü · J saldır · K atıl · E etkileşim · C kamp kur · Y ye · Q iksir · F Gezginin Defteri · M müzik ·
 ESC menü · F11 veya çift tık tam ekran

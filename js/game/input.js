@@ -20,7 +20,7 @@ addEventListener('keydown', e => {
     return;
   }
   if (state === 'mini') { miniKey(e.code); return; }
-  if (state === 'journal') { state = 'play'; return; }
+  if (state === 'journal') { journalKey(e.code); return; }
   if (state === 'levelup') {
     const n = ['Digit1', 'Digit2', 'Digit3', 'Digit4'].indexOf(e.code);
     if (n >= 0) { UPG[n].f(); pendingLv--; sfx(523, 0.1, 'triangle', 1046, 0.06); burst(P.x, P.y - 8, '#ffe14f', 16, 70); state = 'play'; }
@@ -34,7 +34,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyP' || e.code === 'Escape') { paused = true; msel = 0; mConfirm = false; mHelp = false; return; }
   if (P.dead) return;
   if (e.code === 'KeyE') { const it = nearestInteract(); if (it) interact(it); return; }
-  if (e.code === 'KeyF') { state = 'journal'; return; }
+  if (e.code === 'KeyF') { journalOpen(); return; }
   if (e.code === 'KeyY') { eatMenu(); return; }
   if (e.code === 'KeyC') { campKey(); return; }
   if (e.code === 'KeyQ' && P.pot > 0 && P.hp < P.maxHp) {

@@ -13,6 +13,7 @@ function update(dt) {
   if (note) { note.t -= dt; if (note.t <= 0) note = null; }
   if (!P.dead) survivalTick(dt);
   if (state !== 'play') return;
+  journalTick(dt);
   if (P.drunk > 0) P.drunk = Math.max(0, P.drunk - dt * 0.009);
   updateHide(dt);
   if (state !== 'play') return;

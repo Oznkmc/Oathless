@@ -11,22 +11,6 @@ function goal() {
               : !camp.fire ? 'Kamp: ateş yak (' + fireNeed() + ' dal)' : 'Kamp: ye, sonra uyu';
   return { x: fireX(ch), y: fireY(ch), label };
 }
-function drawJournal() {
-  ctx.fillStyle = 'rgba(14,5,34,0.92)'; ctx.fillRect(0, 0, W, H);
-  text('DOSTLAR DEFTERİ', W / 2, 8, '#ff4fa3', 'center', 11);
-  const list = NPCS.filter(n => n.beats && flags.fr && flags.fr[n.id]);
-  if (!list.length) text('Henüz kimseyi tanımıyorsun. Konuşmak için E.', W / 2, 80, '#c9b3f0', 'center', 8);
-  list.slice(0, 6).forEach((n, i) => {
-    const s = flags.fr[n.id], y = 26 + i * 23;
-    ctx.fillStyle = '#2a1245'; ctx.fillRect(14, y, W - 28, 21);
-    text(n.name, 20, y + 2, '#f3eaff', 'left', 7);
-    for (let k = 0; k < Math.min(8, s.lv); k++) ctx.drawImage(HEART, 120 + k * 8, y + 2);
-    text(wrap(s.note || '', W - 50)[0] || '', 20, y + 11, '#9b88cf', 'left', 7);
-  });
-  const bag = Object.keys(FOOD).filter(k => P.bag[k]).map(k => FOOD[k].name + ' ' + P.bag[k]).join(' · ');
-  text('Çanta: ' + (bag || 'boş') + '  ·  Tokluk ' + Math.round(P.food), W / 2, 158, '#ffcf6b', 'center', 7);
-  text('herhangi bir tuş: kapat', W / 2, 168, '#c9b3f0', 'center', 7);
-}
 function drawUI() {
   if (state === 'title') {
     ctx.fillStyle = 'rgba(14,5,34,0.62)'; ctx.fillRect(0, 10, W, 146);

@@ -189,6 +189,7 @@ function sleepCamp() {
   else if (!warm) l = 'Ateşsiz gece uzun ve soğuktu. Zırhımın içinde titreyerek uyudum.';
   else l = 'Aç yattım. Midemin gurultusu ateşin çıtırtısını bastırdı.';
   flags.night = { fed, warm }; camp.slept = true;
+  jSleep('cadir', (camp.at ? 'Gece yolun kenarında' : 'Gece kamp yerinde') + ' çadır kurup uyudum. ' + (warm ? (fed ? 'Ateş sıcaktı, karnım toktu.' : 'Ateş yandı ama aç yattım.') : 'Ateşsiz, soğuk bir geceydi.'));
   if (camp.at) {
     const wake = { x: camp.at.x - 20, y: camp.at.y + 4 };
     say([['', l]], () => {

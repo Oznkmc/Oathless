@@ -21,6 +21,7 @@ function sleepAtInn(paid) {
   P.stam = 100;
   P.hp = P.maxHp;
   flags.night = { fed: P.food >= 40, warm: true };
+  jSleep(paid ? 'han' : 'ahir', paid ? 'Gece Vellmere Hanı\'nda, çatı katındaki küçük odada uyudum.' : 'Gece hanın ahırında, kuru otların üstünde uyudum.');
   const first = paid
     ? [['', 'Rowena önüme dumanı tüten bir kâse çorba koydu. "Bir kepçe fazla," dedi göz kırparak.'],
        ['', 'Sonra bana çatı katındaki küçük odayı verdi. Pencereden kasabanın fenerleri görünüyor.']]

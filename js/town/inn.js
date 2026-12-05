@@ -43,7 +43,7 @@ function drink(kind) {
   const lines = [['', d.L[(Math.random() * d.L.length) | 0]]];
   if (P.drunk > 1.6) {
     say([...lines, ['', 'Masa dönüyor... Hayır, ben dönüyorum.'], ['HANCI ROWENA', 'Tamam şövalye, bu gecelik bu kadar. Hadi bakalım, ahıra.'],
-      ['', 'Gerisini hatırlamıyorum.']], () => { P.drunk = 0; flags.hangover = true; flags.night = { fed: P.food >= 40, warm: true }; wakeInTown(); });
+      ['', 'Gerisini hatırlamıyorum.']], () => { P.drunk = 0; flags.hangover = true; jSleep('ahir', 'Meyhanede fazla kaçırdım. Ahırda uyanmışım, nasıl gittiğimi hatırlamıyorum.'); flags.night = { fed: P.food >= 40, warm: true }; wakeInTown(); });
     return;
   }
   if (P.drunk > 1.1) lines.push(['', '(Başın dönüyor. Adımların yalpalayacak.)']);

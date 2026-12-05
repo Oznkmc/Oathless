@@ -89,6 +89,7 @@ function startChapter(i, showIntro) {
   resetNPCs();
   spawnSheep();
   if (flags.q === 'active') { flags.qk = 0; spawnNest(); }
+  journalDayTurn();                       // dünün notları günlüğe
   save = makeSave(); store.set(save);
   cardT = CH[i].act ? 6 : 4;
   state = 'play';
