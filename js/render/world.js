@@ -153,5 +153,5 @@ function drawNight(cx, cy) {
   if (camp.fire && CH[ch].end !== undefined) light(fireX(ch), fireY(ch) - 4, 105 + Math.sin(time * 9) * 3, 1);
   if (Math.abs(VY * T - cam.y) < 300) for (const l of LANTERNS) light(l.x, l.y - 12, 48, 0.95);
   if (cam.y < (SH - 280) * T) { for (const o of TOWN_OBJ) if (o.kind === 'lantern') light(o.x, o.y - 12, 48, 0.95); light(FOUNTAIN.x, FOUNTAIN.y, 34, 0.5); }
-  ctx.drawImage(NIGHT, 0, 0);
+  ctx.imageSmoothingEnabled = true; ctx.drawImage(NIGHT, 0, 0); ctx.imageSmoothingEnabled = false;   // ışıklar yumuşak kalsın
 }

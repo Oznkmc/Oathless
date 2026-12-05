@@ -4,11 +4,17 @@
 // =====================================================================
 const W = 320, H = 180, T = 16;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
-ctx.imageSmoothingEnabled = false;
+// Oyun 320x180'lik bir dünyada düşünür ama tuval ekranın GERÇEK piksel çözünürlüğünde çizilir:
+// her karede ctx SCALE kadar büyütülür. Böylece sprite'lar keskin kalır, yazılar bulanıklaşmaz.
+let SCALE = 1;
 function fit() {
-  const r = Math.min(innerWidth / W, innerHeight / H);
-  const s = Math.max(1, document.fullscreenElement && r - Math.floor(r) > 0.6 ? r : Math.floor(r));
-  cv.style.width = W * s + 'px'; cv.style.height = H * s + 'px';
+  const dpr = window.devicePixelRatio || 1;                       // Windows ölçeklemesi (%125, %150...)
+  const r = Math.min(innerWidth * dpr / W, innerHeight * dpr / H);  // ekrana kaç fiziksel piksel sığar
+  const full = !!(document.fullscreenElement || document.webkitFullscreenElement);
+  SCALE = Math.max(1, full ? r : Math.floor(r));                  // tam ekranda ekranı doldur, pencerede tam sayı ölçek
+  cv.width = Math.round(W * SCALE); cv.height = Math.round(H * SCALE);
+  cv.style.width = cv.width / dpr + 'px'; cv.style.height = cv.height / dpr + 'px';
+  ctx.imageSmoothingEnabled = false;
 }
 addEventListener('resize', fit); fit();
 
