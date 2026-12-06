@@ -63,7 +63,7 @@ function updateEnemy(e, dt) {
   } else if (e.type === 'boss') {
     e.t += dt; e.cd -= dt; e.ring -= dt; e.sum -= dt;
     if (e.cd <= 0 && d < 110) { e.kx = Math.cos(a) * 190; e.ky = Math.sin(a) * 190; e.cd = rand(2.5, 3.5); sfx(120, 0.3, 'sawtooth', 60, 0.06); }
-    e.x += (Math.cos(a) * 22 + e.kx) * dt; e.y += (Math.sin(a) * 22 + e.ky) * dt;
+    moveEnt(e, (Math.cos(a) * 22 + e.kx) * dt, (Math.sin(a) * 22 + e.ky) * dt, e.r);   // boss da ormana giremez
     if (e.ring <= 0) {
       for (let k = 0; k < 10; k++) { const ra = k / 10 * Math.PI * 2 + e.t; shots.push({ x: e.x, y: e.y, vx: Math.cos(ra) * 60, vy: Math.sin(ra) * 60, life: 4 }); }
       e.ring = rand(4, 5.5); sfx(300, 0.3, 'triangle', 900, 0.05);

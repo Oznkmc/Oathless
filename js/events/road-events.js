@@ -298,7 +298,15 @@ function updateSheep(dt) {
     if (s.st === 'back') {
       const dx = s.hx - s.x, dy = s.hy - s.y, d = Math.hypot(dx, dy);
       if (d < 2) { s.st = 'home'; if (SHEEP.every(q => q.st === 'home')) toast('Bütün koyunlar döndü. Aldous\'la konuş.', 4); }
-      else { s.x += dx / d * 34 * dt; s.y += dy / d * 34 * dt; }
+      else {
+        // ağaçların arasından geçemez; takılırsa bir süre gezginin peşine düşer (o yol açıktır)
+        const fol = (s.stuck || 0) > 0.8 && Math.hypot(P.x - s.x, P.y - s.y) > 14;
+        const tx = fol ? P.x - s.x : dx, ty = fol ? P.y - s.y : dy, td = Math.hypot(tx, ty) || 1;
+        const ox = s.x, oy = s.y;
+        moveEnt(s, tx / td * 34 * dt, ty / td * 34 * dt, 4);
+        if (Math.hypot(s.x - ox, s.y - oy) < 34 * dt * 0.3) s.stuck = (s.stuck || 0) + dt; else if (!fol) s.stuck = Math.max(0, (s.stuck || 0) - dt * 0.2);
+        if (fol && Math.hypot(P.x - s.x, P.y - s.y) < 16) s.stuck = Math.max(0, s.stuck - dt);
+      }
     }
   }
 }
