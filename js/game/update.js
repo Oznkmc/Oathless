@@ -15,6 +15,7 @@ function update(dt) {
   if (state !== 'play') return;
   journalTick(dt);
   pastTick();
+  autosaveTick();
   if (P.drunk > 0) P.drunk = Math.max(0, P.drunk - dt * 0.009);
   updateHide(dt);
   if (state !== 'play') return;

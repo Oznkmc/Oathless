@@ -18,11 +18,13 @@ function drawUI() {
     text('OATHLESS', W / 2 + 1, 18, '#ff4fa3', 'center', 20);
     text('Valkar ordusundan kaçan şövalye Alden\'in yolculuğu', W / 2, 42, '#c9b3f0', 'center', 7);
     if (mConfirm) {
-      text('Kayıtlı yolculuğun silinecek:', W / 2, 60, '#ffcf6b', 'center', 8);
-      text(CH[save.ch].title + ' · ' + ((save.flags && save.flags.dayN) || 1) + '. gün · Sv ' + save.lvl + '. Emin misin?', W / 2, 72, '#f3eaff', 'center', 7);
-    } else if (save) text('Kayıt: ' + CH[save.ch].title + ' · ' + ((save.flags && save.flags.dayN) || 1) + '. gün · Sv ' + save.lvl, W / 2, 54, '#9b88cf', 'center', 7);
+      text('Şu anki yolculuğun (' + saveLabel(save) + ') silinmez:', W / 2, 58, '#ffcf6b', 'center', 7);
+      text('Kayıtlar menüsünden "Eski Yolculuğu Geri Getir" ile dönebilirsin.', W / 2, 70, '#f3eaff', 'center', 7);
+    } else if (mSub) { /* kayıtlar menüsü */ }
+    else if (save) text('Kayıt: ' + saveLabel(save), W / 2, 51, '#9b88cf', 'center', 7);
+    else if (saveIssue === 'broken') text('Kaydın okunamadı ama silinmedi. Kayıtlar > Günlük Yedekler', W / 2, 51, '#ffcf6b', 'center', 7);
     drawMenuList();
-    text(SEASONS[curSea()], W / 2, 144, ['#ffcf6b', '#e0783a', '#e2def6', '#8fd4a0'][curSea()], 'center', 7);
+    if (!mSub && !menuMsgOn()) text(SEASONS[curSea()], W / 2, 144, ['#ffcf6b', '#e0783a', '#e2def6', '#8fd4a0'][curSea()], 'center', 7);
     text('W/S: seç · ENTER: onayla · fareyle de seçebilirsin', W / 2, 166, '#c9b3f0', 'center', 7);
     if (mHelp) drawHelp();
     return;

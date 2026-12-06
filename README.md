@@ -53,6 +53,16 @@ Dosyalar modül değil, sıradan `<script>` dosyalarıdır ve hepsi aynı ortak 
 
 Bundan sonra GitHub'a her gönderimde (push) site kendiliğinden güncellenir.
 
+## Kayıtlar
+
+Yolculuk tarayıcının hafızasında (localStorage) tutulur; kod: `js/game/saves.js`.
+- Her sabah ve gün içinde her oyun saatinde kayıt alınır; sekme kapanırken de.
+- Son 6 günün kaydı ayrı yedek olarak durur (Ana menü → Kayıtlar → Günlük Yedekler).
+- "Yeni Yolculuk" eski yolculuğu silmez; Kayıtlar → Eski Yolculuğu Geri Getir.
+- Okunamayan bir kayıt silinmez, kenara ayrılır.
+- Kayıtlar → Kaydı İndir ile yolculuk bir `.json` dosyası olarak saklanır; başka bir tarayıcı ya da bilgisayarda Kayıt Yükle ile devam edilir.
+- Tarayıcı verileri silinirse localStorage da silinir: arada bir kaydı indirmek en sağlam güvencedir.
+
 ## Kontroller
 
 WASD yürü · J saldır · K atıl · E etkileşim · C kamp kur · Y ye · Q iksir · F Gezginin Defteri · M müzik ·

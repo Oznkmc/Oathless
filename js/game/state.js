@@ -6,11 +6,7 @@ const cam = { x: 0, y: -200 };
 let P, enemies = [], parts = [], pickups = [], shots = [], ch = 0, flags = {}, bossSpawned = false, bossDead = false;
 let cardT = 0, pendingLv = 0, dlg = null, save = null, hintT = 0, shop = null, shopMsg = '';
 const ATK_T = 0.24;
-const store = {
-  get() { try { return JSON.parse(localStorage.getItem('morGezginSave') || 'null'); } catch (_) { return null; } },
-  set(v) { try { localStorage.setItem('morGezginSave', JSON.stringify(v)); } catch (_) {} }
-};
-save = store.get();
+save = store.get();                      // kayıt sistemi: game/saves.js
 
 function freshPlayer() {
   return { x: 0, y: 0, ang: -Math.PI / 2, kx: 0, ky: 0, hp: 5, maxHp: 5, inv: 0, atk: 0, atkCd: 0, swing: 0,
@@ -20,14 +16,13 @@ function freshPlayer() {
 }
 const STAT_KEYS = ['lvl', 'xp', 'need', 'maxHp', 'dmg', 'spd', 'dashMax', 'reach', 'gold', 'pot', 'food', 'stam'];
 function makeSave() {
-  const s = { ch, ver: 2, flags: JSON.parse(JSON.stringify(flags)), bag: { ...P.bag } };
+  const s = { ch, ver: SAVE_VER, flags: JSON.parse(JSON.stringify(flags)), bag: { ...P.bag } };
   for (const k of STAT_KEYS) s[k] = P[k];
   return s;
 }
 function loadFrom(s) {
   P = freshPlayer();
   for (const k of STAT_KEYS) if (s[k] !== undefined) P[k] = s[k];
-  if (!s.ver) { P.spd = (s.spd || 70) * 48 / 70; P.food = 70; }      // eski kayıtlar: yeni yürüyüş hızına uyarla
   P.bag = { ...(s.bag || { ekmek: 2 }) };
   P.hp = P.maxHp; flags = JSON.parse(JSON.stringify(s.flags || {}));
 }
@@ -91,7 +86,8 @@ function startChapter(i, showIntro) {
   if (flags.q === 'active') { flags.qk = 0; spawnNest(); }
   journalDayTurn();                       // dünün notları günlüğe
   pastMorning();                          // bazı sabahlar geçmişten bir rüya
-  save = makeSave(); store.set(save);
+  save = makeSave(); store.set(save, true);   // sabah kaydı + günlük yedek
+  autoH = -1;
   cardT = CH[i].act ? 6 : 4;
   state = 'play';
   if (showIntro) say([...takePast(), ...(seasonDay(dayN()) === 1 && dayN() > 1 ? SEASON_MSG[seasonOf(dayN())] : []), ...CH[i].intro]);
