@@ -28,7 +28,12 @@ const EVNPC = [
   { id: 'fenwick', name: 'TÜCCAR FENWICK', day: 1, ox: P_ARABA.x + 20, oy: P_ARABA.y + 6, r: 0, evTalk: n => {
     const st = evState('araba');
     if (st === 'done') return say([[n.name, 'Tekerlek tıkır tıkır! Yolun açık olsun, dostum.']]);
-    say([[n.name, 'Hey, yolcu! Şu lanet tekerlek çukura girdi, dingil çatladı. Tek başıma kaldıramıyorum.'],
+    const first = !evState('fenwick_seen'); setEv('fenwick_seen', true);
+    say([...(first ? [[n.name, 'Hey, yol... Valkar!'], ['', '(Fenwick kesesini aceleyle arabanın altına itti.)'],
+        [n.name, 'Alacak bir şeyim yok, asker. Vergimi de verdim, iki kez. Bir kez sizin kâhyanıza, bir kez de sizin kâhyanızın kâhyasına.'],
+        ['ALDEN', 'Vergi toplamıyorum. Artık kimsenin askeri değilim.'],
+        [n.name, '...Öyle mi diyorsun? Eh, tekerlek çukurda, seçici olacak hâlim yok.']] : []),
+      [n.name, 'Şu lanet tekerlek çukura girdi, dingil çatladı. Tek başıma kaldıramıyorum.'],
       [n.name, 'Yardım edersen karşılıksız bırakmam. Bir dal parçasıyla dingili sararız, çivileri de bende.'],
       { who: n.name, opts: [
         { t: 'Tamir et (1 saat · 2 kuru dal · sende ' + (P.bag.dal || 0) + ')', cond: () => has('dal', 2), fx: () => {
@@ -42,8 +47,10 @@ const EVNPC = [
   } },
   { id: 'tamsin', name: 'OZAN TAMSIN', day: 1, ox: P_OZAN.x, oy: P_OZAN.y, r: 0, evTalk: n => {
     if (evState('ozan') === 'done') return say([[n.name, 'Şarkı yolda biter, yolcu. Sonra bir başkası başlar.']]);
-    say([[n.name, 'Bir yolcu! Otur şu gölgeye. Ayakların toz içinde, belli ki uzaktan geliyorsun.'],
-      [n.name, 'Ben Tamsin. Köy köy dolaşıp şarkı söylerim. Karşılığında bir tas çorba, bir avuç hikâye.'],
+    say([[n.name, 'Bir yolcu...'], ['', '(Tamsin lavtasını kucağına çekti, gözü zırhımdaydı.)'],
+      [n.name, 'Ozanların şarkıları askerleri pek eğlendirmez. Geçen yıl bir köyde lavtamı kırdılar. Beni de mi susturmaya geldin?'],
+      ['ALDEN', 'Hayır. O zırhı yalnızca çıkaracak başka bir şeyim olmadığı için giyiyorum.'],
+      [n.name, '...Peki. Otur öyleyse. Ben Tamsin. Köy köy dolaşıp şarkı söylerim. Karşılığında bir tas çorba, bir avuç hikâye.'],
       { who: n.name, opts: [
         { t: 'Yanına otur, şarkısını dinle (30 dk)', fr: 1, fx: () => {
           clock += 30; P.stam = 100; setEv('ozan', 'done'); playTune();
@@ -78,12 +85,17 @@ const EVNPC = [
   } },
   { id: 'hild', name: 'ODUNCU HILD', day: 3, ox: P_HILD.x, oy: P_HILD.y, r: 0, evTalk: n => {
     if (evState('hild') === 'done') return say([[n.name, 'Dağ eteğinde ateşsiz kalma, duydun mu? Gece taş bile donar.']]);
-    say([[n.name, 'Kış yaklaşıyor, odunluk yarı boş. Şu kütükleri kulübeye taşımam gerek ama sırtım eskisi gibi değil.'],
+    const first = !evState('hild_seen'); setEv('hild_seen', true);
+    say([...(first ? [['', '(Hild beni görünce baltasını yere bırakmadı.)'],
+        [n.name, 'Valkar askerleri geçen kış odunluğumu yakıp ısındılar. Bütün kışı komşunun ahırında geçirdim.'],
+        [n.name, 'Ne istiyorsun?'], ['ALDEN', 'Hiçbir şey. Geçip gidiyorum. Ben o ordudan kaçtım.'],
+        [n.name, 'Hm. Kaçmış olsan da yakmış olsan da benim için aynı zırh.'], ['', '(Bir süre sustu. Sonra kütüklere baktı.)']] : []),
+      [n.name, 'Kış yaklaşıyor, odunluk yarı boş. Şu kütükleri kulübeye taşımam gerek ama sırtım eskisi gibi değil.'],
       { who: n.name, opts: [
         { t: 'Odun taşımasına yardım et (45 dk)', fr: 1, fx: () => {
           clock += 45; setEv('hild', 'done'); give('dal', Math.max(0, Math.min(4, 6 - (P.bag.dal || 0))), true); P.food = Math.min(100, P.food + 20);
           say([['', 'Kütükleri sırtladım. Kılıç taşımaktan daha ağır, ama nedense daha hafif geldi.'],
-            [n.name, 'Eline sağlık. Al şu dalları, bir de şu kâseyi bitir: arpa çorbası.'],
+            [n.name, 'Eline sağlık. Bir Valkar askerinden bunu beklemezdim. Al şu dalları, bir de şu kâseyi bitir: arpa çorbası.'],
             [n.name, 'Dağ eteğinde geceler buz gibidir. Ateşsiz kalma.'], ['', '(Çantan dalla doldu · +20 tokluk)']]);
         } },
         { t: 'Kusura bakma, yolum uzun', next: [[n.name, 'Git hadi. Ama akşam olmadan ateş yak, beni dinle.']] },
@@ -91,7 +103,10 @@ const EVNPC = [
   } },
   { id: 'edda', name: 'ARICI EDDA', day: 4, ox: P_EDDA.x, oy: P_EDDA.y, r: 0, evTalk: n => {
     if (evState('edda') === 'done') return say([[n.name, 'Arılar seni sevdi. Bu kolay olmaz, bilesin.']]);
-    say([[n.name, 'Dikkat, kovanlara çok yaklaşma! ...Gerçi bugün huysuz değiller.'],
+    const first = !evState('edda_seen'); setEv('edda_seen', true);
+    say([...(first ? [[n.name, 'Dur orada! Valkar zırhıyla bir adım daha atarsan kovanı üstüne açarım. Arılarım askerleri hiç sevmez.'],
+        ['ALDEN', 'Kılıcımı şu taşın üstüne bırakıyorum. Bak. Ben artık asker değilim.'],
+        [n.name, '...Bu zırhla buraya kadar gelen ilk kişi sensin ki kılıcını kendiliğinden bıraktı.']] : []),
       [n.name, 'Dün geceki rüzgâr çiti devirdi. Keçiler kovanlara dadanmadan onarmam lazım.'],
       { who: n.name, opts: [
         { t: 'Çiti onarmaya yardım et (45 dk)', fr: 1, fx: () => {
@@ -105,7 +120,9 @@ const EVNPC = [
   } },
   { id: 'brannoc', name: 'HACI BRANNOC', day: 4, ox: P_BRAN.x, oy: P_BRAN.y, r: 0, evTalk: n => {
     if (evState('brannoc') === 'done') return say([[n.name, 'Köprü onarılınca denizi göreceğim. Belki sen de gelirsin.']]);
-    say([[n.name, 'Köprü yıkılmış, değil mi? Ben de üç gündür burada bekliyorum. Acelem yok aslında.'],
+    const first = !evState('brannoc_seen'); setEv('brannoc_seen', true);
+    say([...(first ? [[n.name, 'Bir asker... Yetmiş yaşındayım evlat. Benden alacağın bir şey kalmadı, korkmama da gerek yok.']] : []),
+      [n.name, 'Köprü yıkılmış, değil mi? Ben de üç gündür burada bekliyorum. Acelem yok aslında.'],
       { who: n.name, opts: [
         { t: 'Yanına oturup dinlen (30 dk)', fr: 1, fx: () => {
           clock += 30; P.stam = 100; setEv('brannoc', 'done');
@@ -126,11 +143,20 @@ function talkAldous(n) {
     setEv('coban', 'done'); clock += 10; give('peynir', 2, true); addFriend(n, 1);
     return say([[n.name, 'Hepsi burada! Bak şu Bulut\'a, yine en son o geldi.'],
       [n.name, 'Oğlum Cade de koyunları böyle toplardı. Beş kış önce Valkar\'ın askerleri onu aldı götürdü.'],
-      [n.name, 'Sen de askersin, değil mi? ...Yok, söyleme. Gözlerin yeterince anlatıyor.'],
+      [n.name, 'Kaçtığını söylediğinde inanmak istemedim. Ama bir asker koyun toplamaz. ...Gözlerin de yeterince anlatıyor.'],
       [n.name, 'Al, iki kalıp koyun peyniri. Yolda açlık kötüdür.'], ['', '(+2 Peynir)']], null, n);
   }
-  say([[n.name, 'Ah, bir yolcu! Kurtların uluması koyunlarımı ürküttü, dört tanesi ormanın kıyısına dağıldı.'],
-    [n.name, 'Bu bacaklar artık onlara yetişemiyor.'],
+  if (!evState('coban_seen')) {
+    return say([['', '(Yaşlı çoban beni görünce asasını iki eliyle kavradı.)'],
+      [n.name, 'Valkar zırhı... Koyunlarımı da mı almaya geldin? Oğlumu aldığınız yetmedi mi?'],
+      { who: 'ALDEN', opts: [
+        { t: 'Hiçbir şey almaya gelmedim. Ordudan kaçtım.', fx: () => { setEv('coban_seen', true); talkAldous(n); },
+          next: [[n.name, '...Kaçtın mı?'], [n.name, 'Kaçanları asarlar, bilirsin. Demek ki ya delisin ya da gerçekten bıkmışsın.']] },
+        { t: 'Bir şey demeden yürü', next: [['', '(Çoban, ben uzaklaşana dek asasını indirmedi.)']] },
+      ] }], null, n);
+  }
+  say([[n.name, 'Kurtların uluması koyunlarımı ürküttü, dört tanesi ormanın kıyısına dağıldı.'],
+    [n.name, 'Bu bacaklar artık onlara yetişemiyor. Madem asker değilsin...'],
     { who: n.name, opts: [
       { t: 'Koyunları toplamana yardım edeyim', fx: () => { setEv('coban', 'active'); toast('Kaçan koyunlara yaklaş: seni görünce çobana dönerler.', 4); } },
       { t: 'Kusura bakma, yolum uzun', next: [[n.name, 'Anlarım evlat. Akşam olmadan kampına yetiş.']] },

@@ -17,13 +17,20 @@ Object.assign(NPC_SPR, {
 const TX = c => (TOWN.x + c) * T, TY = r => (TOWN.y + r) * T;
 const FRIENDS = [
   { id: 'meryem', name: 'HANCI ROWENA', ox: TX(4.5), oy: TY(9) + 12, r: 0,
+    wary: { lines: [['HANCI ROWENA', 'Valkar zırhı...'],
+        ['HANCI ROWENA', 'Kocamı da böyle bir zırhın içinde götürdüler. Bir daha dönmedi. Sizin sancak bu handan iki kez geçti; ikisinde de kimse para ödemedi.'],
+        ['HANCI ROWENA', 'Oda istiyorsan paran peşin. Kılıcın da kapının yanında durur.']],
+      warm: { t: 'Ben o ordudan kaçtım. Kimseye zarar vermeye gelmedim.', next: [['HANCI ROWENA', '...Kaçtın mı? Keşke o da kaçabilseydi.'],
+        ['HANCI ROWENA', 'Peki. Burada kimse kimseye kim olduğunu sormaz. Ama güven çorbayla kazanılır, sözle değil.']] },
+      cold: { t: 'Sadece bir yatak istiyorum.', next: [['HANCI ROWENA', 'Beş sikke. Peşin.']] },
+      heard: 'Tobin senden bahsetti. Kaçakmışsın... Otur bakalım, çorba sıcak.' },
     beats: [
       { day: 4, note: 'Kocası askere alınıp dönmemiş. Her yolcunun çorbasına bir kepçe fazla koyuyor.', lines: [
-        ['HANCI ROWENA', 'Vellmere Hanı\'na hoş geldin, yolcu! Ayakta durma, yorgunluk yüzünden okunuyor.'],
-        ['HANCI ROWENA', 'O zırh... Kocam da böyle bir zırh giyerdi. Bir sonbahar askere aldılar, bir daha dönmedi.'],
+        ['HANCI ROWENA', 'Otur şöyle. İlk gördüğümde sana sert davrandım, biliyorum.'],
+        ['HANCI ROWENA', 'O zırhı görünce içim burkuldu. Kocam da böyle bir zırh giyerdi. Bir sonbahar askere aldılar, bir daha dönmedi.'],
         { who: 'HANCI ROWENA', opts: [
           { t: 'Başın sağ olsun.', fr: 1, next: [['HANCI ROWENA', 'Sağ ol. Yıllar geçti... Artık kızgın değilim. Sadece her yolcunun çorbasına bir kepçe fazla koyuyorum.']] },
-          { t: 'Ben o ordudan kaçtım.', fr: 1, next: [['HANCI ROWENA', '...Kaçtın mı? Keşke o da kaçabilseydi.'],
+          { t: 'Ben de babamı o savaşa verdim.', fr: 1, next: [['HANCI ROWENA', 'Demek ikimiz de aynı kralın borcunu ödüyoruz.'],
             ['HANCI ROWENA', 'Burada kimse sana kim olduğunu sormaz. Bir yatak, bir çorba. Gerisi seni ilgilendirir.']] },
         ] }] },
       { day: 4, note: 'Han duvarında, kışı orada geçiren yolcuların boy çizgileri var.', lines: [
@@ -38,11 +45,17 @@ const FRIENDS = [
       { t: 'Henüz değil, biraz daha dolaşacağım', next: [['HANCI ROWENA', 'Kasabayı gez, insanlarla tanış. Acele yok, han bir yere kaçmıyor.']] },
     ] }], null, n) },
   { id: 'ali', name: 'ÇÖMLEKÇİ TOBIN', ox: TX(18), oy: TY(7) + 12, r: 0,
+    wary: { lines: [['ÇÖMLEKÇİ TOBIN', 'Testi mi lazım, çanak mı?'], ['ÇÖMLEKÇİ TOBIN', '...Dur. O zırhı tanıyorum. Valkar.'],
+        ['', '(Tobin çarkı durdurdu. Elini tezgâhın altındaki bir şeye uzattı.)'],
+        ['ÇÖMLEKÇİ TOBIN', 'Bir zamanlar karşı saflardaydık seninle. Bu kasabada ne arıyorsun, Valkar?']],
+      warm: { t: 'Kaçtım. Artık kimsenin askeri değilim.', next: [['ÇÖMLEKÇİ TOBIN', 'Hm. Gözlerindeki şeyi bir zamanlar aynada görürdüm.'],
+        ['', '(Tobin elini tezgâhın altından çekti.)'], ['ÇÖMLEKÇİ TOBIN', 'Yarın yine gel. Bir çay koyarım.']] },
+      cold: { t: 'Çanak almaya geldim.', next: [['ÇÖMLEKÇİ TOBIN', 'Bugün satılık çanak yok. Valkar\'a hiç yok.']] },
+      heard: 'Rowena seni anlattı. Kaçakmışsın... Otur, çark beklesin.' },
     beats: [
       { day: 4, note: 'Eskiden Gri Sancak\'ın askeriymiş. On iki yıl önce kılıcını nehre atıp yürümüş.', lines: [
-        ['ÇÖMLEKÇİ TOBIN', 'Hoş geldin yolcu. Testi mi lazım, çanak mı?'],
-        ['ÇÖMLEKÇİ TOBIN', '...Bir dakika. O zırhı tanıyorum. Valkar. Bir zamanlar karşı saflardaydık seninle.'],
-        ['ÇÖMLEKÇİ TOBIN', 'Ben Gri Sancak\'ın askeriydim. Merak etme, o savaş benim için çoktan bitti.'],
+        ['ÇÖMLEKÇİ TOBIN', 'Sana bir şey söyleyeyim, Valkar: ben de Gri Sancak\'ın askeriydim.'],
+        ['ÇÖMLEKÇİ TOBIN', 'O gün elimi tezgâhın altına attım, çünkü korktum. Ama o savaş benim için çoktan bitti.'],
         { who: 'ÇÖMLEKÇİ TOBIN', opts: [
           { t: 'Sen de mi kaçtın?', fr: 1, next: [['ÇÖMLEKÇİ TOBIN', 'On iki yıl önce. Bir sabah kalktım, kılıcımı nehre attım ve yürüdüm.'],
             ['ÇÖMLEKÇİ TOBIN', 'Kimse peşimden gelmedi. Meğer kimsenin umurunda değilmişim. Bu hem acıttı hem özgürleştirdi.']] },
@@ -60,9 +73,16 @@ const FRIENDS = [
     ],
     idle: ['Çark dönüyor, dünya dönüyor. İkisi de acele etmiyor.', 'Bu testiyi Rowena için yapıyorum. Söyleme ona, sürpriz.'] },
   { id: 'selim', name: 'KÂTİP CEDRIC', ox: TX(13.5) + 9, oy: TY(9) - 2, r: 0,
+    wary: { lines: [['KÂTİP CEDRIC', 'Dur! Ayağını haritama basma!'], ['KÂTİP CEDRIC', '...Valkar zırhı.'],
+        ['', '(Cedric yerdeki haritayı hızla katlayıp koynuna soktu.)'],
+        ['KÂTİP CEDRIC', 'Bir askere tek bir patika bile göstermem. Haritalar askerlerin elinde ne olur, iyi bilirim.']],
+      warm: { t: 'Artık kimseyi bir köye götürmüyorum. Ordudan kaçtım.', next: [['KÂTİP CEDRIC', 'Kaçtın...'],
+        ['KÂTİP CEDRIC', 'Peki. Haritamı açmayacağım. Ama seninle konuşabilirim.']] },
+      cold: { t: 'Yalnızca yol soruyordum.', next: [['KÂTİP CEDRIC', 'Yolu kendin bul. Askerler hep bulur zaten.']] },
+      heard: 'Tobin bir kaçaktan bahsetti. Sen olmalısın... Otur, ama haritaya basma.' },
     beats: [
       { day: 4, note: 'Diyarın yollarını çizen haritacı. Taş Köprü\'nün ötesi haritasında eksik.', lines: [
-        ['KÂTİP CEDRIC', 'Dur! Ayağını haritama basma! ...Ah, pardon, onu yerde kurutuyordum.'],
+        ['KÂTİP CEDRIC', 'Haritamı yine yere serdim, kurusun diye. Bu sefer basmazsın, değil mi?'],
         ['KÂTİP CEDRIC', 'Ben Cedric. Bu diyarın neredeyse bütün yollarını ben çizdim.'],
         { who: 'KÂTİP CEDRIC', opts: [
           { t: 'Hangi yol eksik?', fr: 1, next: [['KÂTİP CEDRIC', 'Kuzeydeki Taş Köprü\'nün ötesi. Köprü geçen bahar yıkıldı, kimse geçemedi.'],
@@ -78,6 +98,10 @@ const FRIENDS = [
     ],
     idle: ['Vellmere\'nin çeşmesi bu diyarın en eski çeşmesi. Haritama yıldızla işaretledim.', 'Seyir Tepesi\'ne çıktın mı? Ressam Ansel hâlâ oradadır, eminim.'] },
   { id: 'lale', name: 'LIRA', ox: TX(9), oy: TY(4) + 10, r: 30,
+    wary: { lines: [['', '(Lira seni görünce surun arkasına saklandı. Sonra yavaşça başını uzattı.)'],
+        ['LIRA', 'Annem zırhlı adamlarla konuşma dedi.'], ['LIRA', '...Sen kimsin?']],
+      warm: { t: 'Yolcuyum. Korkma, kimseye zarar vermem.', next: [['LIRA', '...Yolcu mu? Gerçek bir yolcu mu?!']] },
+      cold: { t: '(Bir şey demeden yürü)', next: [['', '(Lira surun arkasından seni gözleriyle izledi.)']] } },
     beats: [
       { day: 4, note: 'Kasabadan çıkıp dünyayı görmek isteyen meraklı bir kız.', lines: [
         ['LIRA', 'Sen gerçek bir gezgin misin? Dünyanın ucunu gördün mü?'],
@@ -100,7 +124,8 @@ const FRIENDS = [
   { id: 'zehra', name: 'MANAV GWEN', ox: TX(21), oy: TY(7) + 12, r: 0,
     beats: [
       { day: 4, note: 'Pazarın neşeli manavı. Askerlerin hiç ödeme yapmadığını söylüyor.', lines: [
-        ['MANAV GWEN', 'Taze elmalar, dağ kekiği, şifalı otlar! Gel bak, yolcu.'],
+        ['MANAV GWEN', 'Taze elmalar, dağ kekiği, şifalı otlar! Gel bak, yol... (Gwen zırhını görünce sesini kıstı.)'],
+        ['MANAV GWEN', 'Ne alacaksan söyle, asker. Sepetlere elini sürmeden.'],
         ['MANAV GWEN', 'Askerler hep pazarlık eder, sonunda da hiç ödemezdi. Sen öder misin bakalım?'],
         { who: 'MANAV GWEN', opts: [
           { t: 'Elbette öderim.', fr: 1, next: [['MANAV GWEN', 'Ha! Öyleyse sen artık asker değilsin. Hoş geldin.']] },
@@ -110,9 +135,14 @@ const FRIENDS = [
     idle: ['Elmalar Kırağı Ovası\'ndan. Mor kırağı onları daha tatlı yapar.', 'Tobin yine Rowena\'ya testi yapıyor, değil mi? Herkes biliyor, bir Rowena bilmiyor.'],
     after: () => openShop('manav') },
   { id: 'yusuf', name: 'RESSAM ANSEL', ox: (OVL.x + 1.2) * T, oy: (OVL.y - 0.2) * T, r: 0,
+    wary: { lines: [['RESSAM ANSEL', 'Bir asker. Tepeme kadar da mı geldiniz artık?'],
+        ['RESSAM ANSEL', 'Bu tepeden ancak bir manzara alabilirsin. Onu da yanında götüremezsin.']],
+      warm: { t: 'Manzara için geldim. Kılıç için değil.', next: [['RESSAM ANSEL', '...Öyleyse otur. Manzara herkesindir.']] },
+      cold: { t: '(Sessizce geri dön)', next: [] },
+      heard: 'Aşağıda bir kaçaktan söz ediyorlar. Sen olmalısın. Otur, manzara herkesindir.' },
     beats: [
       { day: 4, note: 'Otuz yıldır Seyir Tepesi\'nden aynı vadiyi çiziyor. Hiçbir şeyin aynı olmadığını söylüyor.', lines: [
-        ['RESSAM ANSEL', 'Ah, bir yolcu! Kıpırdama... Şaka şaka, manzarayı kapatmıyorsun.'],
+        ['RESSAM ANSEL', 'Kıpırdama... Şaka şaka, manzarayı kapatmıyorsun.'],
         ['RESSAM ANSEL', 'Otuz yıldır bu vadiyi çiziyorum. Her gün başka bir renkte.'],
         { who: 'RESSAM ANSEL', opts: [
           { t: 'Neden hep aynı yeri çiziyorsun?', fr: 1, next: [['RESSAM ANSEL', 'Aynı yer mi? Dün sis vardı, bugün yok. Dün ben yorgundum, bugün değilim.'],

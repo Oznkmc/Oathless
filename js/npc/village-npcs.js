@@ -100,7 +100,12 @@ const WARY = {
   child: [['', '(Çocuk seni görünce koşup bir evin arkasına saklandı.)'], ['KÜÇÜK PIP', 'Annem askerlerle konuşma dedi!']],
   v1: ['Paran varsa erzak satarım. Ama gözüm üstünde, asker.', 'Al ne alacaksan, sonra yoluna git. Bu köy sizden yeterince çekti.'],
   v2: ['Söyle bakalım, arkandan kaç kişi daha geliyor?', 'Muhtara git. Biz artık kimseye kendiliğimizden güvenmiyoruz.'],
+  // Vellmere: kasabada birkaç kişi seni tanıyana dek (townWarm)
+  t1: ['Ekmek satarım, asker. Ama alıp kaçarsan peşinden koşacak yaşta değilim, unutma.', 'Paranı tezgâha bırak, ekmeğini al.'],
+  t2: ['Çamaşırlarımdan uzak dur. Geçen sefer sizinkiler iplerimi bile söküp gitti.', 'Başka çeşmeye git, asker.'],
+  t3: ['Bu bankta kırk yıldır oturuyorum. Kaç asker geçti, saymadım. Hiçbiri durup selam vermedi.', 'Sen de geç git, evlat. Herkes öyle yapar.'],
 };
+const TOWNF = ['t1', 't2', 't3'];
 const TEST = {
   smith: 'Muhtar sana bir şans verdi diyorlar. Ben vermedim henüz. Ama paran peşinse kılıcını bilerim.',
   healer: 'İksir satarım. Ama merhemlerimi köyün çocukları için saklıyorum; kusura bakma.',
@@ -142,8 +147,9 @@ function elderMeet(n) {
 }
 function talk(n) {
   n.talkN++; clock += 5;
-  const bt = BRYN.includes(n.id) ? brynT() : 'trust';
+  const bt = BRYN.includes(n.id) ? brynT() : TOWNF.includes(n.id) ? (townWarm() ? 'trust' : 'wary') : 'trust';
   if (bt === null || bt === 'wary') return n.id === 'elder' ? elderMeet(n) : waryTalk(n);
+  if (!thawed(n)) return talkBody(n);       // Vellmere'de ilk şüpheli karşılaşma
   if (carryTalk(n)) return;
   if (cabinTalk(n)) return;                 // kulübe için malzeme sorulabilir
   if (giftTalk(n)) return;                  // elle yapılmış bir hediye verilebilir

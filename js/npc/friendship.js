@@ -7,7 +7,21 @@ function addFriend(n, v) {
   popups.push({ x: n.x, y: n.y - 26, t: 0, text: '♥ +' + v });
   sfx(784, 0.12, 'triangle', 1175, 0.04);
 }
+// Vellmere'de de Valkar zırhına önce kapılar kapanır: ilk konuşma şüpheli geçer (n.wary).
+// Hâlini anlatırsan buz çözülür; kasabada iki kişi seni tanıyınca diğerleri de duymuş olur (wary.heard).
+const thawed = n => { const s = (flags.fr || {})[n.id]; return !n.wary || !!(s && (s.thawed || s.beat > 0)); };
+const townWarm = () => FRIENDS.filter(f => { const s = (flags.fr || {})[f.id]; return s && (s.thawed || s.beat > 0); }).length >= 2;
+const capName = n => { const w = n.name.split(' ').pop(); return w[0] + w.slice(1).toLowerCase(); };
+function waryFriend(n) {
+  const s = frState(n), w = n.wary, end = n.after ? () => n.after(n) : null;
+  if (w.heard && townWarm()) { s.thawed = true; return say([[n.name, w.heard]], () => talkFriend(n), n); }
+  say([...w.lines, { who: 'ALDEN', opts: [
+    { t: w.warm.t, next: w.warm.next, fx: () => { s.thawed = true; memo(capName(n) + ' önce benden çekindi; o zırhı görünce herkes çekiniyor. Hâlimi anlattım.'); if (end) end(); } },
+    { t: w.cold.t, next: w.cold.next, fx: end },
+  ] }], null, n);
+}
 function talkFriend(n) {
+  if (!thawed(n)) return waryFriend(n);
   const s = frState(n), b0 = n.beats[s.beat];
   const b = b0 && (!b0.tday || (flags.tday || 1) >= b0.tday) ? b0 : null;
   let lines;
@@ -22,7 +36,9 @@ function sleepAtInn(paid) {
   P.hp = P.maxHp;
   flags.night = { fed: P.food >= 40, warm: true };
   jSleep(paid ? 'han' : 'ahir', paid ? 'Gece Vellmere Hanı\'nda, çatı katındaki küçük odada uyudum.' : 'Gece hanın ahırında, kuru otların üstünde uyudum.');
-  const first = paid
+  const first = !thawed(NPCS.find(m => m.id === 'meryem'))
+    ? [['', paid ? 'Rowena çorbayı önüme tek kelime etmeden bıraktı. Gözü hâlâ zırhımdaydı.' : 'Rowena ahırın kapısını arkamdan sürgüledi. Dışarıdan mı, içeriden mi, bilemedim.']]
+    : paid
     ? [['', 'Rowena önüme dumanı tüten bir kâse çorba koydu. "Bir kepçe fazla," dedi göz kırparak.'],
        ['', 'Sonra bana çatı katındaki küçük odayı verdi. Pencereden kasabanın fenerleri görünüyor.']]
     : [['', 'Ahırdaki kuru otun kokusu bana çocukluğumdaki yaz akşamlarını hatırlattı.']];
