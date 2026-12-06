@@ -69,7 +69,7 @@ function startChapter(i, showIntro) {
   else { const m = NPCS.find(n => n.id === 'meryem'); P.x = m.ox; P.y = m.oy + 14; }   // handa uyanış
   ch = regionAt(P.y);
   P.ang = -Math.PI / 2; P.kx = P.ky = 0; P.dead = false; P.deadT = 0; P.inv = 0; P.hp = P.maxHp;
-  clock = 7 * 60; camp = {}; picked = new Set(); dayFlags = {}; nightSpawnT = 0; note = null;
+  clock = 7 * 60; picked = new Set(); dayFlags = {}; nightSpawnT = 0; note = null;
   if (flags.night) {               // geceyi nasıl geçirdin? sabah ona göre uyanırsın
     const { fed, warm, atki, leak } = flags.night;      // atkı: ateşsiz gece daha az üşütür · leak: yağmurda çadır damladı
     P.food = Math.max(0, P.food - 12); P.stam = (warm ? 100 : atki ? 90 : 75) - (leak ? 15 : 0);
@@ -82,6 +82,7 @@ function startChapter(i, showIntro) {
   P.carry = null; P.drunk = 0; HIDE = null; mg = null; wxAmt = wet() ? 1 : 0;
   for (const n of NPCS) n.hidden = false;
   cam.x = P.x; cam.y = P.y;
+  camp = flags.tentAt ? { at: flags.tentAt, tent: true, morning: true } : {};   // kurulu çadır toplanana dek yerinde durur
   resetNPCs();
   for (let r = 0; r < CH.length; r++) { populate(r); scatterWood(r); scatterMats(r); }
   spawnSheep();
@@ -131,7 +132,7 @@ function makeEnemy(type, x, y) {
   if (type === 'boss') Object.assign(e, { hp: 18, maxHp: 18, r: 10, cd: 2, ring: 4, sum: 8, aggro: true });
   return e;
 }
-const XP = { slime: 3, bat: 4, eye: 6, boss: 40 };
+const XP = { slime: 1, bat: 2, eye: 4, boss: 40 };   // sümükçük ve yarasa zayıf: neredeyse hiç deneyim vermez
 const AGGRO = { slime: 90, bat: 110, eye: 140, boss: 999 };
 
 function newGame() { P = freshPlayer(); flags = { regSeen: { 0: true } }; startChapter(0, true); }

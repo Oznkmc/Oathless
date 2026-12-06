@@ -3,6 +3,7 @@
 const LANDMARKS = () => [{ n: 'Brynmoor köyü', y: VY * T }, { n: 'eski gözcü kulesi', y: fireY(1) }, { n: 'Sessiz Dağlar\'ın eteği', y: fireY(2) }, { n: 'dağ geçidi', y: fireY(3) }];
 function goal() {
   if (bossSpawned && !bossDead) return { label: 'Komutanın Gölgesi yolu kesiyor' };
+  if (camp.morning && clock < 16 * 60) return { x: campX(), y: campY(), label: 'Çadırı topla (C), sonra yola çık' };
   if (camp.at) return { x: campX(), y: campY(), label: camp.slept ? 'Kamp' : !camp.fire ? 'Kamp: ateş yak (' + fireNeed() + ' dal)' : 'Kamp: ye, sonra uyu' };
   if (CH[ch].inn) {
     const m = NPCS.find(n => n.id === 'meryem'), met = flags.fr && flags.fr.meryem;

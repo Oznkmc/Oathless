@@ -145,7 +145,8 @@ const fireNeed = () => wet() ? 4 : 3;
 // C tuşu: bulunduğun yerde kamp kur (ya da kurulu kampını aç)
 function campKey() {
   if (hasCampSite() && Math.hypot(P.x - campX(), P.y - campY()) < 60) return campMenu();
-  if (camp.at) return toast('Kampım geride kaldı. Oraya dönmeliyim.', 3);
+  if (camp.tent) return toast('Çadırım geride kaldı. Önce gidip onu toplamalıyım.', 3);
+  if (camp.at) camp = {};                       // çadırsız eski ateş geride kalır
   if (nearCabin()) return toast('Kulübe hemen şurada. Çadıra gerek yok.', 3);
   if (inSettlement()) return toast(CH[ch].inn ? 'Kasabanın içinde çadır kurulmaz. Rowena\'nın hanı var.' : 'Köyün ortasında çadır kurulmaz.', 3);
   if (enemies.some(e => Math.hypot(e.x - P.x, e.y - P.y) < 100)) return toast('Yakında canavar var. Önce güvenli bir yer bulmalıyım.', 3);
@@ -166,16 +167,28 @@ function campMenu() {
   const need = fireNeed();
   if (!camp.fire) opts.push({ t: 'Ateş yak (' + need + ' kuru dal' + (need > 3 ? ', dallar ıslak' : '') + ' · sende ' + (P.bag.dal || 0) + ')', cond: () => has('dal', need), fx: lightFire });
   else { opts.push({ t: 'Yemek pişir', fx: cookMenu }); opts.push({ t: 'Zanaat (ateş başında bir şeyler yap)', fx: craftMenu }); }
-  if (camp.tent) opts.push({ t: 'Çadıra gir ve uyu (yarın buradan devam)', fx: sleepCamp });
+  if (camp.tent) {
+    const early = clock >= 5 * 60 && clock < 16 * 60;
+    opts.push({ t: 'Çadıra gir ve uyu' + (early ? ' (henüz erken)' : ' (yarın buradan devam)'), cond: () => !early, fx: sleepCamp });
+    opts.push({ t: 'Çadırı topla (20 dk)' + (camp.fire ? ' · ateşi söndürürüm' : ''), fx: packTent });
+  }
   opts.push({ t: 'Şimdilik değil' });
   say([{ title: 'KAMP YERİ  ·  ' + hhmm(clock), opts }]);
 }
 function pitchTent() {
-  clock += isNight() ? 90 : 45; camp.tent = true;
+  clock += isNight() ? 90 : 45; camp.tent = true; flags.tentAt = { x: camp.at.x, y: camp.at.y };   // çadır toplanana dek orada kalır
   sfx(200, 0.1, 'square', 150, 0.05); burst(tentP().x, tentP().y - 6, '#c9b3f0', 14, 50);
   say([['', isNight() ? 'Karanlıkta kazıkları bulmak bir saatimi aldı ama sonunda çadır ayakta.'
                       : 'Kazıkları çaktım, brandayı gerdim. Ordudan kalan tek iyi şey bu eski çadır.'],
        ...(camp.fire ? [] : [['', '(Şimdi ateş yak: ateş taşlarına E ya da C. ' + fireNeed() + ' kuru dal gerekir.)']])]);
+}
+function packTent() {
+  clock += 20; const tp = tentP(), fire = camp.fire;
+  camp = {}; flags.tentAt = null;
+  sfx(260, 0.1, 'square', 180, 0.05); burst(tp.x, tp.y - 6, '#c9b3f0', 12, 40);
+  say([['', (fire ? 'Ateşi toprakla örttüm. ' : '') + ['Kazıkları söktüm, brandayı katlayıp sırtıma bağladım. Yol yine benim.',
+    'Çadırı topladım. Yerde yalnızca ezilmiş otlar kaldı; bir gün sonra onlar da kalmayacak.',
+    'Brandayı silkeleyip katladım. Ordudan kalan bu eski çadır, artık evimin tek duvarı.'][(Math.random() * 3) | 0]]]);
 }
 function lightFire() {
   P.bag.dal -= fireNeed(); clock += (wet() ? 30 : 15); camp.fire = true;
