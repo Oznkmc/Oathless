@@ -9,12 +9,12 @@ const ATK_T = 0.24;
 save = store.get();                      // kayıt sistemi: game/saves.js
 
 function freshPlayer() {
-  return { x: 0, y: 0, ang: -Math.PI / 2, kx: 0, ky: 0, hp: 5, maxHp: 5, inv: 0, atk: 0, atkCd: 0, swing: 0,
+  return { x: 0, y: 0, ang: -Math.PI / 2, kx: 0, ky: 0, hp: 3, maxHp: 3, inv: 0, atk: 0, atkCd: 0, swing: 0,
     dash: 0, dashCd: 0, anim: 0, moving: false, dead: false, deadT: 0,
-    lvl: 1, xp: 0, need: 8, dmg: 1, spd: 48, dashMax: 0.7, reach: 22, gold: 0, pot: 0,
+    lvl: 1, xp: 0, need: needFor(1), pts: 0, sk: { agi: 0, reach: 0 }, dmg: 1, spd: 48, dashMax: 0.7, reach: 22, gold: 0, pot: 0,
     food: 60, stam: 100, bag: { ekmek: 2 } };
 }
-const STAT_KEYS = ['lvl', 'xp', 'need', 'maxHp', 'dmg', 'spd', 'dashMax', 'reach', 'gold', 'pot', 'food', 'stam'];
+const STAT_KEYS = ['lvl', 'xp', 'need', 'pts', 'sk', 'maxHp', 'dmg', 'spd', 'dashMax', 'reach', 'gold', 'pot', 'food', 'stam'];
 function makeSave() {
   const s = { ch, ver: SAVE_VER, flags: JSON.parse(JSON.stringify(flags)), bag: { ...P.bag } };
   for (const k of STAT_KEYS) s[k] = P[k];
@@ -23,7 +23,7 @@ function makeSave() {
 function loadFrom(s) {
   P = freshPlayer();
   for (const k of STAT_KEYS) if (s[k] !== undefined) P[k] = s[k];
-  P.bag = { ...(s.bag || { ekmek: 2 }) };
+  P.bag = { ...(s.bag || { ekmek: 2 }) }; P.sk = { agi: 0, reach: 0, ...(s.sk || {}) };
   P.hp = P.maxHp; flags = JSON.parse(JSON.stringify(s.flags || {}));
 }
 
@@ -126,30 +126,44 @@ function populate2(i) {
 function endDay() { flags.dayN = dayN() + 1; startChapter(ch, false); }
 function makeEnemy(type, x, y) {
   const e = { type, x, y, z: 0, kx: 0, ky: 0, hurt: 0, hitBy: -1, t: rand(0, 6), hx: x, hy: y, aggro: false };
-  if (type === 'slime') Object.assign(e, regionAt(y) === 0 ? { hp: 1, r: 5, small: true } : { hp: 2, r: 6 }, { hop: 0, vx: 0, vy: 0, t: rand(0.5, 2) });
+  if (type === 'slime') Object.assign(e, regionAt(y) === 0 ? { hp: 2, r: 5, small: true } : { hp: 3, r: 6 }, { hop: 0, vx: 0, vy: 0, t: rand(0.5, 2) });
   if (type === 'bat') Object.assign(e, { hp: 2, r: 5 });
-  if (type === 'eye') Object.assign(e, { hp: 3, r: 5, cd: rand(1, 2), sd: Math.random() < 0.5 ? 1 : -1 });
+  if (type === 'eye') Object.assign(e, { hp: 4, r: 5, cd: rand(1, 2), sd: Math.random() < 0.5 ? 1 : -1 });
   if (type === 'boss') Object.assign(e, { hp: 18, maxHp: 18, r: 10, cd: 2, ring: 4, sum: 8, aggro: true });
   return e;
 }
-const XP = { slime: 1, bat: 2, eye: 4, boss: 40 };   // sümükçük ve yarasa zayıf: neredeyse hiç deneyim vermez
+const XP = { slime: 1, bat: 2, eye: 4, boss: 40 };   // ilk seviye için ~30 sümükçük
 const AGGRO = { slime: 90, bat: 110, eye: 140, boss: 999 };
 
-function newGame() { P = freshPlayer(); flags = { regSeen: { 0: true } }; startChapter(0, true); }
+function newGame() { P = freshPlayer(); pendingLv = 0; flags = { regSeen: { 0: true } }; startChapter(0, true); }
 function continueGame() {
   const s = save; loadFrom(s);
   startChapter(s.dayDone && CH[s.ch + 1] ? s.ch + 1 : s.ch, false);   // eski kayıtlar: bölüm sonunda uyunmuşsa sonraki yerde uyan
   say(randomMusing());                             // Alden'in iç sesinden bir parça
 }
 
-// ---- seviye ----
+// ---- seviye ve beceriler ----
+// Her seviye 1 beceri puanı verir; beceriler puanla alınır ve her birinin bir sınırı var.
+// Can kalbi pahalıdır: 3 kalple başlanır, en fazla 6 (demircinin zırh yaması da bu sınıra dahil).
+const MAX_HP = 6, MAX_DMG = 3;
+function needFor(lvl) { return 30 + (lvl - 1) * 10; }
 const UPG = [
-  { name: 'Dayanıklılık', desc: '+1 can kalbi', f: () => { P.maxHp++; P.hp++; } },
-  { name: 'Keskin Kılıç', desc: '+1 kılıç hasarı', f: () => { P.dmg++; } },
-  { name: 'Çeviklik', desc: 'daha hızlı yürüyüş ve atılma', f: () => { P.spd *= 1.1; P.dashMax *= 0.85; } },
-  { name: 'Uzun Kol', desc: 'kılıç menzili artar', f: () => { P.reach += 5; } },
+  { name: 'Dayanıklılık', desc: '+1 can kalbi', cost: 10, have: () => P.maxHp + '/' + MAX_HP + ' kalp', can: () => P.maxHp < MAX_HP,
+    f: () => { P.maxHp++; P.hp++; } },
+  { name: 'Keskin Kılıç', desc: '+1 kılıç hasarı', cost: 5, have: () => 'hasar ' + P.dmg + '/' + MAX_DMG, can: () => P.dmg < MAX_DMG,
+    f: () => { P.dmg++; } },
+  { name: 'Çeviklik', desc: 'daha hızlı yürüyüş ve atılma', cost: 3, have: () => P.sk.agi + '/3', can: () => P.sk.agi < 3,
+    f: () => { P.spd *= 1.1; P.dashMax *= 0.85; P.sk.agi++; } },
+  { name: 'Uzun Kol', desc: 'kılıç menzili artar', cost: 3, have: () => P.sk.reach + '/3', can: () => P.sk.reach < 3,
+    f: () => { P.reach += 5; P.sk.reach++; } },
 ];
+function buyUpg(i) {
+  const u = UPG[i];
+  if (!u || !u.can() || P.pts < u.cost) { sfx(150, 0.1, 'square', null, 0.04); return; }
+  P.pts -= u.cost; u.f();
+  sfx(523, 0.1, 'triangle', 1046, 0.06); burst(P.x, P.y - 8, '#ffe14f', 16, 70);
+}
 function gainXp(n) {
   P.xp += n;
-  while (P.xp >= P.need) { P.xp -= P.need; P.lvl++; P.need = 8 + P.lvl * 5; pendingLv++; }
+  while (P.xp >= P.need) { P.xp -= P.need; P.lvl++; P.need = needFor(P.lvl); P.pts++; pendingLv++; }
 }

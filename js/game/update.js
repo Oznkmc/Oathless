@@ -89,14 +89,14 @@ function update(dt) {
         const big = e.type === 'boss';
         burst(e.x, e.y - e.z - 4, big ? '#c9b3f0' : e.small ? '#8fd4a0' : '#a46cf0', big ? 60 : 14, big ? 150 : 110);
         sfx(80, 0.25, 'sawtooth', 40, 0.06);
-        dropCoins(e.x, e.y, COINS[e.type] - (e.small ? 1 : 0));
+        if (COINS[e.type]) dropCoins(e.x, e.y, COINS[e.type]);      // yalnızca boss sikke düşürür
         if (e.nest && flags.q === 'active') questKill();
         if (big) {
           bossDead = true; flags.bossDead = true; shake = 0.6;
           enemies.forEach(o => { if (o.type === 'bat') { o.dead = true; burst(o.x, o.y - 10, '#a46cf0', 8, 60); } });
           shots = [];
           say(BOSS_OUTRO);
-        } else if (Math.random() < 0.15) pickups.push({ kind: 'heart', x: e.x, y: e.y, t: 0 });
+        }
         if (e.type === 'slime' && Math.random() < 0.4 && (P.bag.balcik || 0) < MAT_MAX.balcik) { give('balcik', 1, true); popups.push({ x: e.x, y: e.y - 14, t: 0, text: '+1 balçık' }); }
       }
     }

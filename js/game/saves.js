@@ -4,7 +4,7 @@
 // - Eski yolculuk ('morGezginEski'): "Yeni Yolculuk" seçilince önceki yolculuk silinmez, buraya kaldırılır.
 // - Okunamayan kayıt silinmez, 'morGezginBozuk' anahtarına ayrılır.
 // - Kayıt dosya olarak indirilip başka bir tarayıcıda/bilgisayarda geri yüklenebilir.
-const SAVE_VER = 4;
+const SAVE_VER = 5;
 const K_MAIN = 'morGezginSave', K_RING = 'morGezginYedek', K_OLD = 'morGezginEski', K_BAD = 'morGezginBozuk';
 const YEDEK_N = 6;
 let saveIssue = null;                       // 'broken' → ana kayıt okunamadı
@@ -29,6 +29,14 @@ function migrate(s) {
     for (let i = 0; i < c; i++) f.outSeen[i] = true;
     if (c >= 4) f.bossDead = true;
     s.ver = 4;
+  }
+  if (s.ver < 5) {                                                           // 4 → 5: beceri puanları, sınırlar, yavaş seviye
+    s.maxHp = Math.min(6, s.maxHp || 3); s.dmg = Math.min(3, s.dmg || 1);
+    s.need = 30 + ((s.lvl || 1) - 1) * 10; s.xp = Math.min(s.xp || 0, s.need - 1); s.pts = 0;
+    const base = 48 * (s.flags.q === 'done' ? 1.05 : 1);
+    s.sk = { agi: Math.max(0, Math.min(3, Math.round(Math.log((s.spd || 48) / base) / Math.log(1.1)))),
+             reach: Math.max(0, Math.min(3, Math.round(((s.reach || 22) - 22) / 5))) };
+    s.ver = 5;
   }
   return s;
 }

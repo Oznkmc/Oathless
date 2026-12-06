@@ -1,6 +1,6 @@
 // Brynmoor köylüleri, görevler, dükkânlar
 // ================== KÖY: NPC, GÖREV, DÜKKAN ==================
-const COINS = { slime: 2, bat: 2, eye: 3, boss: 25 };
+const COINS = { boss: 20 };   // canavarlardan sikke düşmez; yalnızca bosslar, en fazla 20
 function dropCoins(x, y, n) {
   for (let i = 0; i < n; i++) {
     const a = Math.random() * Math.PI * 2, s = rand(30, 70);
@@ -185,9 +185,11 @@ const SHOP_OF = { v1: 'farm', t1: 'firin' };
 
 const SHOPS = {
   smith: { title: 'DEMİRCİ BRAM', items: [
-    { name: 'Kılıç Bileme', desc: '+1 kılıç hasarı', price: () => 12 + 10 * (flags.buyDmg || 0),
+    { name: 'Kılıç Bileme', desc: '+1 kılıç hasarı (en fazla ' + MAX_DMG + ')', price: () => 12 + 10 * (flags.buyDmg || 0),
+      can: () => P.dmg < MAX_DMG, no: 'Bu kılıç bundan keskin olmaz.',
       buy: () => { P.dmg++; flags.buyDmg = (flags.buyDmg || 0) + 1; } },
-    { name: 'Zırh Yaması', desc: '+1 can kalbi', price: () => 15 + 10 * (flags.buyHp || 0),
+    { name: 'Zırh Yaması', desc: '+1 can kalbi (en fazla ' + MAX_HP + ')', price: () => 15 + 10 * (flags.buyHp || 0),
+      can: () => P.maxHp < MAX_HP, no: 'Zırhında yamayacak yer kalmadı.',
       buy: () => { P.maxHp++; P.hp++; flags.buyHp = (flags.buyHp || 0) + 1; } },
   ] },
   healer: { title: 'ŞİFACI ELOWEN', items: [

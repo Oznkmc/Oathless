@@ -23,7 +23,8 @@ addEventListener('keydown', e => {
   if (state === 'journal') { journalKey(e.code); return; }
   if (state === 'levelup') {
     const n = ['Digit1', 'Digit2', 'Digit3', 'Digit4'].indexOf(e.code);
-    if (n >= 0) { UPG[n].f(); pendingLv--; sfx(523, 0.1, 'triangle', 1046, 0.06); burst(P.x, P.y - 8, '#ffe14f', 16, 70); state = 'play'; }
+    if (n >= 0) buyUpg(n);
+    else if (['Escape', 'Enter', 'KeyB', 'Digit5', 'KeyP'].includes(e.code)) { pendingLv = 0; state = 'play'; }
     return;
   }
   if (state === 'shop') { shopKey(e.code); return; }
@@ -37,6 +38,7 @@ addEventListener('keydown', e => {
   if (e.code === 'KeyF') { journalOpen(); return; }
   if (e.code === 'KeyY') { eatMenu(); return; }
   if (e.code === 'KeyC') { campKey(); return; }
+  if (e.code === 'KeyB') { state = 'levelup'; return; }   // beceriler
   if (e.code === 'KeyQ' && P.pot > 0 && P.hp < P.maxHp) {
     P.pot--; P.hp = Math.min(P.maxHp, P.hp + 2); sfx(523, 0.2, 'triangle', 1046, 0.06); burst(P.x, P.y - 8, '#8fd4a0', 12, 50); return;
   }

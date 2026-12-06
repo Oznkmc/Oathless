@@ -36,7 +36,7 @@ function drawUI() {
   }
   // kalpler, seviye, xp
   for (let i = 0; i < P.maxHp; i++) ctx.drawImage(i < P.hp ? HEART : HEART_E, 6 + i * 9, 6);
-  text('Sv ' + P.lvl, 6, 15, '#ffe14f', 'left', 7);
+  text('Sv ' + P.lvl + (P.pts ? ' · ' + P.pts + ' puan (B)' : ''), 6, 15, '#ffe14f', 'left', 7);
   ctx.fillStyle = '#3d2a5c'; ctx.fillRect(28, 18, 40, 3);
   ctx.fillStyle = '#ffe14f'; ctx.fillRect(28, 18, Math.round(40 * P.xp / P.need), 3);
   if (P.dashCd > 0) { ctx.fillStyle = '#c58cff'; ctx.fillRect(28, 22, Math.round(40 * (1 - P.dashCd / P.dashMax)), 1); }
@@ -98,16 +98,17 @@ function drawUI() {
   if (state === 'dialog') drawDialog();
   if (state === 'levelup') {
     ctx.fillStyle = 'rgba(14,5,34,0.8)'; ctx.fillRect(0, 0, W, H);
-    text('SEVİYE ATLADIN!  Sv ' + (P.lvl - pendingLv + 1), W / 2, 26, '#ffe14f', 'center', 12);
-    text('Kendini nasıl geliştirmek istersin?', W / 2, 44, '#c9b3f0', 'center', 8);
+    text(pendingLv > 0 ? 'SEVİYE ATLADIN!  Sv ' + P.lvl : 'BECERİLER  ·  Sv ' + P.lvl, W / 2, 22, '#ffe14f', 'center', 12);
+    text('Beceri puanı: ' + P.pts + (pendingLv > 0 ? '  (+' + pendingLv + ')' : '') + '   ·   sonraki seviye: ' + P.xp + '/' + P.need + ' XP', W / 2, 40, '#c9b3f0', 'center', 7);
     UPG.forEach((u, i) => {
-      const y = 62 + i * 24;
-      ctx.fillStyle = '#2a1245'; ctx.fillRect(50, y, W - 100, 20);
-      ctx.fillStyle = '#9b5de5'; ctx.fillRect(50, y, 2, 20);
-      text((i + 1) + '  ' + u.name, 58, y + 2, '#f3eaff', 'left', 8);
-      text(u.desc, 70, y + 11, '#9b88cf', 'left', 7);
+      const y = 54 + i * 24, max = !u.can(), ok = !max && P.pts >= u.cost;
+      ctx.fillStyle = '#2a1245'; ctx.fillRect(40, y, W - 80, 20);
+      ctx.fillStyle = ok ? '#ffe14f' : '#5a4a7a'; ctx.fillRect(40, y, 2, 20);
+      text((i + 1) + '  ' + u.name, 48, y + 2, ok ? '#f3eaff' : '#8a7aa8', 'left', 8);
+      text(u.desc + '  ·  ' + u.have(), 60, y + 11, '#9b88cf', 'left', 7);
+      text(max ? 'TAMAM' : u.cost + ' puan', W - 46, y + 6, max ? '#8fd4a0' : ok ? '#ffe14f' : '#8a7aa8', 'right', 7);
     });
-    text('1 / 2 / 3 / 4 tuşuna bas', W / 2, 162, '#ffe14f', 'center', 7);
+    text('1-4: beceri al  ·  ENTER / ESC: puanı biriktir  ·  B: beceriler', W / 2, 160, '#ffe14f', 'center', 7);
   }
   if (state === 'shop') drawShop();
   if (state === 'journal') drawJournal();
