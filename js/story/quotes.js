@@ -102,9 +102,25 @@ const MUSINGS = [
    "Orada ekinler kimsenin atına çiğnenmezmiş. Çocuklar asker olmazmış. Kimse bir kralın hırsı için ölmezmiş.",
    "Şimdi düşünüyorum da, belki o vadiyi o da hiç görmedi. Belki bize bir yer değil, bir umut bırakmak istedi. Ben de onu taşıyorum."],
 
-  ["Elin'in eli. Arabanın arkasından bana uzanan o küçük el. Gözlerimi kapadığımda hâlâ görüyorum.",
-   "On yaşındaydı. Şimdi yirmi olmalı. Belki saçlarını başka türlü örüyordur, belki gülüşü değişmiştir.",
-   "Yaşıyor mu, beni hatırlıyor mu, bilmiyorum. Ama her sabah yola çıkarken, içimden bir yerde ona da 'günaydın' diyorum."],
+  { when: 'dead', l: [
+   "Elin'in eli. Arabanın arkasından bana uzanan o küçük el. Gözlerimi kapadığımda hâlâ görüyorum.",
+   "Yıllardır ondan tek bir haber gelmedi. Sarayın duvarları kimsenin sesini dışarı vermez. Öldüğünü biliyorum artık, kabul edemesem de.",
+   "Bir mezarı bile yok. O yüzden onu her yere gömüyorum: bir çiçeğin dibine, bir derenin kıyısına, bir şarkının sonuna."] },
+
+  { when: 'dead', l: [
+   "Babam Aelwyn'i her akşam anlatırdı. Annem ise çok az. Bir keresinde sadece 'orada kimse kimseyi beklemez' demişti.",
+   "Şimdi ikisi de yok. Elin de yok. Masalı bilen bir tek ben kaldım. Bazen bu, taşıyamayacağım kadar ağır geliyor.",
+   "Ama birinin o vadiye varması lazım. Babamın sözünü, annemin sessizliğini, Elin'in küçük elini oraya götürmesi lazım."] },
+
+  { when: 'alive', l: [
+   "Elin yaşıyor. Bunu her sabah kendime yeniden söylüyorum, gece rüyada duymuş olmayayım diye.",
+   "Yıllarca yasını tuttum. Şimdi o yasın nereye gideceğini bilmiyorum. Sevinç bile önce acıtıyormuş insanı.",
+   "Ağabeyi için dua edermiş. Ben onu ölü bilirken, o beni yaşatıyormuş. Bunun karşılığını nasıl ödeyeceğim, bilmiyorum."] },
+
+  { when: 'alive', l: [
+   "Babam Aelwyn'i anlatırken hep 'hep birlikte' derdi. Hep birlikte gideceğiz. Ben bunu yıllarca unutmuşum.",
+   "Elin'i ölü sandığım için yola tek başıma çıktım. Aelwyn'e tek başıma varmayı düşünüyordum.",
+   "Şimdi yolun ortasında duruyorum ve bir soru var içimde: Babamın vadisine, kardeşim olmadan varırsam, ona gerçekten varmış olur muyum?"] },
 
   ["Corwin kötü şarkı söylerdi. Gerçekten çok kötü. Bütün bölük kulaklarını tıkardı, o daha yüksek sesle söylerdi.",
    "Bir keresinde ona Aelwyn'i anlattım. Gülmedi. 'Gideriz,' dedi, 'ikimiz. Ben şarkı söylerim, sen yolu bulursun.'",
@@ -122,10 +138,13 @@ const MUSINGS = [
    "Bazen kendimi suçlu hissediyorum. Ben burada, güneşin altında yürürken birileri hâlâ benim taşıdığım mızrağı taşıyor.",
    "Ama bir şeyi öğrendim: Bir insan, dünyanın bütün yükünü sırtlanamaz. Belki önce kendi yükünü taşımayı öğrenmeli."],
 ];
+// { when: 'dead' } Elin'den haber almadan önce, { when: 'alive' } onun yaşadığını duyduktan sonra
 let lastMusing = -1;
 function randomMusing() {
+  const alive = !!flags.elinAlive;
+  const pool = MUSINGS.map((m, i) => i).filter(i => !MUSINGS[i].when || (MUSINGS[i].when === 'alive') === alive);
   let i;
-  do i = (Math.random() * MUSINGS.length) | 0; while (i === lastMusing && MUSINGS.length > 1);
+  do i = pool[(Math.random() * pool.length) | 0]; while (i === lastMusing && pool.length > 1);
   lastMusing = i;
-  return MUSINGS[i].map(t => ['', t]);
+  return (MUSINGS[i].l || MUSINGS[i]).map(t => ['', t]);
 }

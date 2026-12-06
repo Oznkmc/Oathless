@@ -100,6 +100,7 @@ function storyLines(ref) {
   else if (k === 'ev') L = EV_STORY[a] && EV_STORY[a].lines;
   else if (k === 'cab') L = CABIN_TALES[+a];
   else if (k === 'past') L = PAST_MEM[+a] && PAST_MEM[+a].lines;
+  else if (k === 'elin') { const e = (flags.stories || []).find(x => x.ref === ref); L = elinNewsLines(e ? e.who : 'YOLCU'); }
   else if (k === 'rum') { const e = (flags.stories || []).find(x => x.ref === ref); L = rumorLines(+a, e && e.who); }
   return (L || []).filter(Array.isArray);
 }

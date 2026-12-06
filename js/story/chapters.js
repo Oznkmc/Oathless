@@ -5,9 +5,9 @@ const CH = [
   { title: '1. BÖLÜM', sub: 'Kaçak', end: -260, spawn: { slime: 9 },
     intro: [
       ['', 'Adım Alden. Çocukken babam bana uzak bir vadiyi anlatırdı: Aelwyn. Savaşın, kıyımın olmadığı; insanların ekip biçtiği, sürülerini huzurla otlattığı bir yer.'],
-      ['', 'Bir gün oraya gideceğimize inandırırdı beni. Sonra kralın savaşı babamı aldı. Keder annemi aldı. Saray kız kardeşim Elin\'i aldı.'],
-      ['', 'Beni de ordu aldı. Yıllarca Valkar adına, istemediğim savaşlarda savaştım. Dün gece nöbetteyken kaçtım. Artık bir kaçağım.'],
-      ['', 'Aelwyn gerçek mi, bilmiyorum. Ama kuzeye, Sessiz Dağlar\'a doğru yürüyorum. Karanlık çökmeden (20:00) yolun sonundaki kamp yerine varmalıyım.'],
+      ['', 'Her akşam anlatırdı, bir gün hep birlikte oraya gideceğimize inandırırdı beni. Sonra kralın savaşı babamı aldı. Keder annemi aldı.'],
+      ['', 'Saray kız kardeşim Elin\'i aldı; ondan bir daha hiç haber alamadım. Beni de ordu aldı. Dün gece nöbetteyken kaçtım. Artık bir kaçağım.'],
+      ['', 'Babamın vadisine, Aelwyn\'e varmak istiyorum. Kuzeye, Sessiz Dağlar\'a doğru yürüyorum. Karanlık çökmeden (20:00) yolun sonundaki kamp yerine varmalıyım.'],
       ['', '(WASD yürü · E konuş ve topla · Y ye · J saldır · K atıl)'],
       ['', '(Ateş için 3 kuru dal topla. Kamp yerine yetişemezsen C ile yol kenarına çadır kur. F: Gezginin Defteri)'],
     ],

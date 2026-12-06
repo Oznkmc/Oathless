@@ -12,10 +12,11 @@ const PAST_MEM = [
     ['BABAM OSRIC', 'Dağların ardında, denizin bittiği yerde Aelwyn diye bir vadi var oğlum. Orada kimse kimsenin ekinini yakmaz.'],
     ['BABAM OSRIC', 'İnsanlar tarlalarını sürer, sürülerini otlatır, akşam olunca kapılarını kilitlemeden uyurlar. Ne savaş var orada, ne kıyım.'],
     ['BABAM OSRIC', 'Bir gün hep birlikte oraya gideceğiz. Söz veriyorum. Bu kötü dünyadan kurtulacağız.'],
-    ['', 'Uyandığımda yüzüm ıslaktı. Babam sözünü tutamadı. Belki ben onun yerine tutarım.'],
+    ['', 'Babam bu masalı neredeyse her akşam anlatırdı, hiç bıkmadan, her seferinde yeni bir ayrıntıyla. Annem ise susar, yün eğirmeye devam ederdi.'],
+    ['', 'Uyandığımda yüzüm ıslaktı. Babam sözünü tutamadı. Aelwyn\'e ben varacağım. Onun yerine, hepimizin yerine.'],
   ] },
   { day: 3, t: 'Babamın son sabahı', lines: [
-    ['', 'Rüyamda on yaşındaydım. Kralın askerleri köye geldi, kapıları tekmeleyerek. Her evden bir erkek alacaklardı.'],
+    ['', 'Rüyamda on yaşındaydım. Kralın askerleri köyümüze, Dunmore\'a geldi, kapıları tekmeleyerek. Her evden bir erkek alacaklardı.'],
     ['', 'Kral Haldor güneydeki toprakları istiyordu. Daha çok altın, daha çok kale. Kimse nedenini sormadı. Sorana ne olacağını herkes biliyordu.'],
     ['BABAM OSRIC', 'Ağlama Alden. Annene ve kardeşine artık sen bakacaksın. Aelwyn\'i unutma, olur mu?'],
     ['', 'Bir ay sonra bir haberci geldi. Elinde babamın kemeri vardı, o kadar. Kral o savaşta üç kale ve bir altın madeni kazandı.'],
@@ -36,7 +37,15 @@ const PAST_MEM = [
     ['', 'Kralın adamlarından kız kaçıran bir çocuğa ceza gerekiyordu. Beni Valkar ordusuna yazdılar. On beş yaşında, elime bir mızrak verip.'],
     ['', '"Kardeşinin saraydaki hâli senin sadakatine bağlı," dedi yüzbaşı. "Kaçarsan onu da unutursun."'],
     ['', 'Yıllarca bu cümleyle yürüdüm. Her emirde, her yürüyüşte. Elin için. Hep Elin için.'],
-    ['', 'Şimdi kaçtım. Ve bazı geceler aynı soru uyandırıyor beni: Onu yüzüstü mü bıraktım? Yoksa çoktan unuttular mı onu?'],
+    ['', 'Ama yıllar boyunca ondan tek bir haber gelmedi. Ne bir mektup, ne bir selam. Sarayda ölen hizmetçileri kimse köylerine bildirmez.'],
+    ['', 'Elin\'in de öyle gittiğini düşünüyorum artık. Sessizce, adı bile anılmadan. Bunu kabul etmek, onu bir kez daha kaybetmek gibi.'],
+  ] },
+  { day: 10, t: 'Annemin Aelwyn\'i', lines: [
+    ['', 'Rüyamda annemi gördüm, babam öldükten sonraki bir kış gecesi. Elin uyumuştu, ben uyuyamıyordum.'],
+    ['', 'Annem Aelwyn\'i çok az anlatırdı. Babamın masalıydı o; dokunursa bozulacakmış gibi. Ama o gece anlattı.'],
+    ['ANNEM MAREN', 'Baban hep tarlaları, sürüleri anlatırdı. Bana bir şey daha söylemişti: Aelwyn\'de kadınlar pencerede kimseyi beklemezmiş.'],
+    ['ANNEM MAREN', 'Herkes akşam evine dönermiş. Hepsi bu, oğlum. Bana bu kadarı yeterdi.'],
+    ['', 'Sonra sustu ve pencereye döndü. Bir daha hiç anlatmadı. O gece anladım: Aelwyn annem için bir yer değil, babamdı.'],
   ] },
   { day: 12, t: 'Ağlayan aileler', lines: [
     ['', 'Rüyamda yürüdüğümüz köylerin kadınlarını gördüm. Hepsi aynı yüzle bakıyordu bana: annemin yüzüyle.'],
@@ -54,7 +63,7 @@ const PAST_MEM = [
     ['', 'Rüyamda o geceye döndüm. Ay bulutların ardında, nöbet ateşi sönmek üzere. Yanımdaki nöbetçi uyuyakalmıştı.'],
     ['', 'Vicdanımla, kederimle artık savaşamıyordum. Ne kral için, ne sancak için. Kulağımda Corwin\'in sesi: "Daha gideceğin bir vadi var."'],
     ['', 'Mızrağımı yere bıraktım. Sonra arkamı döndüm ve yürüdüm. Koşmadım bile. Sabah olana kadar sadece yürüdüm.'],
-    ['', 'Aelwyn var mı, bilmiyorum. Elin yaşıyor mu, bilmiyorum. Ama yürüyorum. Belki de yürümek bildiğim tek dua.'],
+    ['', 'Babamı, annemi, Elin\'i, Corwin\'i kaybettim. Geriye bir tek babamın vadisi kaldı. Aelwyn var mı, bilmiyorum. Ama ona doğru yürüyorum.'],
   ] },
 ];
 
@@ -85,7 +94,7 @@ const RUMORS = [
     th: 'On beş yaşındaydım ben. Mızrağın sapı elime fazla büyüktü.' },
   { t: 'Sarayın kızları', l: ['Saraydan kaçan bir aşçı yamağı geçen ay buradan geçti. Anlattıklarına inanamazsın.',
                               'Sarayda yüzlerce kız çalışıyormuş. Pencereye yaklaşmaları bile yasakmış.'],
-    th: 'Elin. Yirmi yaşında olmalı şimdi. Onlardan biri mi? Hâlâ... Hayır. Bunu düşünmemeliyim. Henüz değil.' },
+    th: 'Elin de o kızlardan biriydi. Yıllarca bir haber bile gelmedi. O pencereye hiç yaklaşamadan öldü belki. Böyle düşünmek, umut etmekten daha az acıtıyor.' },
   { t: 'Kaçakların fiyatı', l: ['Kral kaçak askerlerin başına ödül koymuş. Yirmi altın.',
                                 'Dikkatli ol yolcu. Herkes senin gibi iyi niyetli değil.'],
     th: 'Yirmi altın. Bir hayat için ne ucuz. Bir kaçak için ne pahalı.' },
@@ -99,7 +108,7 @@ const RUMORS = [
     th: 'Yine. Hep bir maden, hep bir kale. Hep bir kral daha zengin olsun diye bir köy daha ağlasın.' },
   { t: 'Kraliçenin hizmetçisi', l: ['Saraydan gelen bir habere göre kraliçe hizmetçilerinden birini çok seviyormuş.',
                                     'Kuzey köylerinden, sarışın, az konuşan bir kızmış. Adını bilen yok.'],
-    th: 'Elin de sarışındı. Elin de az konuşurdu. Ama sarayda yüzlerce kız var. Umut etmek bazen en ağır yük.' },
+    th: 'Elin de sarışındı. Elin de az konuşurdu. Hayır. Elin öldü. Sarayda yüzlerce sarışın kız var. Umut etmek, onu bir kez daha kaybetmek olur.' },
   { t: 'Asılan ozan', l: ['Başkentte bir ozanı, kral hakkında şarkı söylediği için meydanda asmışlar.',
                           'Şimdi o şarkıyı herkes gizlice mırıldanıyormuş.'],
     th: 'Bir şarkıyı asamazsın. Belki krallar bunu hiç öğrenemeyecek.' },
@@ -118,16 +127,39 @@ function takeRumor(who) {
   memo(tc(who) + ' krallıktan bir haber anlattı: ' + RUMORS[k].t.toLocaleLowerCase('tr-TR') + '.');
   return k;
 }
+// ---- Elin yaşıyor: yıllarca ölü sanılan kardeşten ilk haber (70. günden sonra) ----
+const ELIN_DAY = 70;
+const elinDue = () => dayN() >= ELIN_DAY && !flags.elinAlive;
+function elinNewsLines(who) {
+  return [
+    [who, 'Yolcu, sen kuzeyden, Valkar tarafından geldin, değil mi? Geçen hafta saraydan kaçmış bir hizmetçi kadın buradan geçti.'],
+    [who, 'Kraliçenin yanındaki kızları anlattı. Birinin adı Elin\'miş. Dunmore köyünden. Ağabeyi orduya yazılmış diye her gece onun için dua edermiş.'],
+    ['', '...'],
+    ['', 'Elin. Dunmore. Ağabeyi. Kulaklarım uğulduyor. Adamın söylediği başka hiçbir şeyi duymuyorum.'],
+    ['', 'Yıllardır ölü bildiğim kardeşim. Mezarı olmadığı için içimde kazdığım mezarın başında yas tuttuğum kardeşim. Yaşıyor.'],
+    ['', 'Ellerim titriyor. Ne yapacağımı bilmiyorum. Bildiğim tek şey şu: Bunu deftere yazmalıyım, sabah bir rüya sanmayayım diye. Elin yaşıyor.'],
+  ];
+}
+function elinNews(who) {
+  flags.elinAlive = dayN(); dayFlags.rumor = true;
+  story('elin', who, 'Elin yaşıyor');
+  memo('Elin yaşıyor. ' + tc(who) + ' anlattı: saraydan kaçan bir hizmetçi onu kraliçenin yanında görmüş.');
+  return elinNewsLines(who);
+}
 // sıradan biriyle konuşurken bazen (günde en çok bir kez) bir söylenti anlatılır
 function rumorTalk(n) {
-  if (n.beats || n.evTalk || n.id === 'child' || n.talkN < 2 || dayFlags.rumor || dayN() < 2 || Math.random() > 0.35) return false;
+  if (n.beats || n.evTalk || n.id === 'child' || n.talkN < 2 || dayFlags.rumor || dayN() < 2) return false;
+  if (elinDue()) { say(elinNews(n.name), null, n); return true; }
+  if (Math.random() > 0.35) return false;
   const k = takeRumor(n.name); if (k < 0) return false;
   say([...RUMORS[k].l.map(t => [n.name, t]), ['', RUMORS[k].th]], null, n);
   return true;
 }
 // handa uyurken aşağıdan duyulan konuşma; yoksa null
 function rumorOverheard() {
-  if (dayFlags.rumor || Math.random() > 0.5) return null;
+  if (dayFlags.rumor) return null;
+  if (elinDue()) return [['', 'Uyumadan önce bir su içmek için aşağı indim. Ocağın başında oturan bir tüccar beni görünce el etti.'], ...elinNews('HANDAKİ TÜCCAR')];
+  if (Math.random() > 0.5) return null;
   const k = takeRumor('HANDAKİ YOLCU'); if (k < 0) return null;
   return [['', 'Uyumadan önce aşağıdan, ocağın başından sesler geldi. İki yolcu alçak sesle konuşuyordu:'],
     ...RUMORS[k].l.map(t => ['YOLCU', t]), ['', RUMORS[k].th]];

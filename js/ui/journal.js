@@ -79,8 +79,10 @@ function jPageRoad() {
     if (pl[p.id]) { text(p.name, 150, y, '#e2d6f7', 'left', 7); text(pl[p.id] + '. gün', W - 14, y, '#9b88cf', 'right', 7); }
     else text('· · ·', 150, y, '#5b4a8f', 'left', 7);
   });
-  const Q = ['Yol uzun. Acelem yok.', 'Kaçmak için değil, görmek için yürüyorum artık.', 'Her köyde biraz kalıyorum, sonra yine yola.',
-    'Bir gün bu defteri biri okursa, yolun güzel olduğunu bilsin.'];
+  text('GİTTİĞİM YER: AELWYN', 16, J_BOT - 20, '#ff7ac0', 'left', 7);
+  const Q = flags.elinAlive ? ['Elin yaşıyor. Babam "hep birlikte" derdi.']
+    : ['Babamın vadisi. Yol uzun, acelem yok.', 'Kaçmak için değil, varmak için yürüyorum artık.', 'Her köyde biraz kalıyorum, sonra yine yola.',
+       'Var mı, bilmiyorum. Ama yürüdükçe yaklaşıyorum.'];
   text('"' + Q[Math.min(Q.length - 1, Math.floor(d / 15))] + '"', 16, J_BOT - 8, '#9b88cf', 'left', 7);
 }
 function jPageDiary() {
