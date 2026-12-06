@@ -45,19 +45,20 @@ function updateEnemy(e, dt) {
     moveEnt(e, e.kx * dt, e.ky * dt, e.r);
   } else if (e.type === 'bat') {
     e.t += dt; const wob = Math.sin(e.t * 4) * 0.9, sp = e.aggro ? 50 : 25;
-    e.x += (Math.cos(ta + wob) * sp + e.kx) * dt; e.y += (Math.sin(ta + wob) * sp + e.ky) * dt;
+    moveEnt(e, (Math.cos(ta + wob) * sp + e.kx) * dt, (Math.sin(ta + wob) * sp + e.ky) * dt, e.r);   // ormana, duvarlara giremez
     e.z = 10 + Math.sin(e.t * 7) * 2;
   } else if (e.type === 'eye') {
     e.t += dt; e.cd -= dt;
     if (e.aggro) {
       const m = d < 70 ? -1 : d > 110 ? 1 : 0;
-      e.x += ((Math.cos(a) * m - Math.sin(a) * 0.6 * e.sd) * 35 + e.kx) * dt;
-      e.y += ((Math.sin(a) * m + Math.cos(a) * 0.6 * e.sd) * 35 + e.ky) * dt;
+      // yavaş süzülür (oyuncudan çok daha yavaş): kaçsa da yakalanır; ormana giremez
+      const sp = m < 0 ? 11 : 15;
+      moveEnt(e, ((Math.cos(a) * m - Math.sin(a) * 0.4 * e.sd) * sp + e.kx) * dt, ((Math.sin(a) * m + Math.cos(a) * 0.4 * e.sd) * sp + e.ky) * dt, e.r);
       if (e.cd <= 0 && d < 170) {
         shots.push({ x: e.x, y: e.y, vx: Math.cos(a) * 75, vy: Math.sin(a) * 75, life: 3 });
         e.cd = rand(2, 3); sfx(700, 0.12, 'triangle', 350, 0.04);
       }
-    } else { e.x += (Math.cos(ta) * 12 + e.kx) * dt; e.y += (Math.sin(ta) * 12 + e.ky) * dt; }
+    } else moveEnt(e, (Math.cos(ta) * 8 + e.kx) * dt, (Math.sin(ta) * 8 + e.ky) * dt, e.r);
     e.z = 8 + Math.sin(e.t * 3) * 2;
   } else if (e.type === 'boss') {
     e.t += dt; e.cd -= dt; e.ring -= dt; e.sum -= dt;
