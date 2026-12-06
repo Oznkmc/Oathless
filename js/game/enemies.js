@@ -2,7 +2,9 @@
 // ================== DÜŞMAN DAVRANIŞI ==================
 // İnsanların olduğu yerler güvenlidir: köy, kasaba, kulübe ve her insanın çevresi. Canavarlar oraya giremez.
 const SAFE_R = 110;                       // bir insanın çevresindeki güvenli alan (px)
+const NEST_R = 75;                        // yarasa yuvası köyün kıyısında: görev sürerken çevresi güvenli değil
 function safeAt(x, y) {
+  if (flags && flags.q === 'active' && Math.hypot(x - NEST.x, y - NEST.y) < NEST_R) return false;
   if (inVillagePx(x, y) || townEdgeDist(x / T, y / T) < 5) return true;
   if (typeof CABIN !== 'undefined' && Math.hypot(x - CABIN.x, y - CABIN.y) < 90) return true;
   for (const n of NPCS) if (present(n) && Math.abs(n.x - x) < SAFE_R && Math.abs(n.y - y) < SAFE_R && Math.hypot(n.x - x, n.y - y) < SAFE_R) return true;
