@@ -99,7 +99,7 @@ function survivalTick(dt) {
   // gündüz de yollar boş kalmasın: öldürülenlerin yerine zamanla yenileri gelir (ekranın dışında, sakin)
   if (!isNight() && !inSettlement()) {
     daySpawnT -= gm;
-    if (daySpawnT <= 0) { daySpawnT = 40; if (enemies.length < spawnTarget() * 0.7) spawnNight(false); }
+    if (daySpawnT <= 0) { daySpawnT = 25; if (enemies.length < spawnTarget() * 0.85) spawnNight(false); }
   }
   if (h >= 25 && !dayFlags.collapsed) {             // gece 01:00: bitkin düşersin
     dayFlags.collapsed = true;
@@ -111,7 +111,7 @@ function spawnNight(night = true) {
   const types = Object.keys(CH[ch].spawn);
   for (let tries = 0; tries < 40; tries++) {
     const a = Math.random() * Math.PI * 2, d = rand(170, 230), x = P.x + Math.cos(a) * d, y = P.y + Math.sin(a) * d;
-    if (hitWorld(x, y, 6) || inVillagePx(x, y) || townEdgeDist(x / T, y / T) < 4 || y > 2 * T || y < NORTH * T) continue;
+    if (hitWorld(x, y, 6) || safeAt(x, y) || y > 2 * T || y < NORTH * T) continue;
     const e = makeEnemy(types[(Math.random() * types.length) | 0], x, y); e.aggro = night; enemies.push(e);
     if (night) dayFlags.ns = (dayFlags.ns || 0) + 1;
     return;

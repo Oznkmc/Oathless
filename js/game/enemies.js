@@ -1,9 +1,25 @@
 // Düşman davranışları
 // ================== DÜŞMAN DAVRANIŞI ==================
+// İnsanların olduğu yerler güvenlidir: köy, kasaba, kulübe ve her insanın çevresi. Canavarlar oraya giremez.
+const SAFE_R = 110;                       // bir insanın çevresindeki güvenli alan (px)
+function safeAt(x, y) {
+  if (inVillagePx(x, y) || townEdgeDist(x / T, y / T) < 5) return true;
+  if (typeof CABIN !== 'undefined' && Math.hypot(x - CABIN.x, y - CABIN.y) < 90) return true;
+  for (const n of NPCS) if (present(n) && Math.abs(n.x - x) < SAFE_R && Math.abs(n.y - y) < SAFE_R && Math.hypot(n.x - x, n.y - y) < SAFE_R) return true;
+  return false;
+}
+// güvenli alana adım atan canavar geri döner, peşini bırakır; içeride kalmışsa sessizce dağılır
+function keepOut(e, px, py) {
+  if (e.type === 'boss' || !safeAt(e.x, e.y)) return;
+  if (!safeAt(px, py)) { e.x = px; e.y = py; e.kx = e.ky = 0; e.aggro = false; e.hx = px; e.hy = py; e.calm = 3; return; }
+  e.dead = true; e.gone = true; burst(e.x, e.y - 6, '#a46cf0', 6, 30);
+}
 function updateEnemy(e, dt) {
   e.hurt = Math.max(0, e.hurt - dt);
   const dx = P.x - e.x, dy = P.y - e.y, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
-  if (!e.aggro && d < AGGRO[e.type] && !P.dead) e.aggro = true;
+  if (e.calm > 0) e.calm -= dt;
+  if (!e.aggro && d < AGGRO[e.type] && !P.dead && !(e.calm > 0) && !safeAt(P.x, P.y)) e.aggro = true;
+  if (e.aggro && safeAt(P.x, P.y) && e.type !== 'boss') { e.aggro = false; e.hx = e.x; e.hy = e.y; e.calm = 2; }
   if (e.aggro && d > 260 && e.type !== 'boss') { e.aggro = false; e.hx = e.x; e.hy = e.y; }
   e.kx -= e.kx * Math.min(1, 6 * dt); e.ky -= e.ky * Math.min(1, 6 * dt);
   // hedef: saldırgansa oyuncu, değilse evinin çevresi

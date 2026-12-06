@@ -63,7 +63,10 @@ function update(dt) {
   // --- düşmanlar ---
   const swingActive = P.atk > ATK_T - 0.13;
   for (const e of enemies) {
+    const px = e.x, py = e.y;
     updateEnemy(e, dt);
+    keepOut(e, px, py);
+    if (e.gone) continue;
     if (e.aggro && FIRST_SEEN[e.type] && !flags['seen_' + e.type]) { flags['seen_' + e.type] = true; say(FIRST_SEEN[e.type]); }
     if (swingActive && e.hitBy !== P.swing && inSwing(e.x, e.y - 3, P.reach + e.r)) {
       e.hitBy = P.swing; e.hp -= P.dmg; e.hurt = 0.12; freeze = 0.045; shake = 0.12; e.aggro = true;

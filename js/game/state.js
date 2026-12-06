@@ -84,9 +84,9 @@ function startChapter(i, showIntro) {
   P.carry = null; P.drunk = 0; HIDE = null; mg = null; wxAmt = wet() ? 1 : 0;
   for (const n of NPCS) n.hidden = false;
   cam.x = P.x; cam.y = P.y;
+  resetNPCs();
   populate(i);
   scatterWood(i);
-  resetNPCs();
   spawnSheep();
   if (flags.q === 'active') { flags.qk = 0; spawnNest(); }
   journalDayTurn();                       // dünün notları günlüğe
@@ -104,7 +104,7 @@ function populate(i) {
     for (let tries = 0; n > 0 && tries < 200; tries++) {
       const ty = rand(y1, y0), x = (roadX(ty) + rand(-6, 6)) * T, y = ty * T;
       if (hitWorld(x, y, 6) || (ty > VY - 13 && ty < VY + 10)) continue;   // köyün içine canavar koyma
-      if (Math.hypot(x - P.x, y - P.y) < 170) continue;                        // uyandığın yerin dibine de
+      if (Math.hypot(x - P.x, y - P.y) < 170 || safeAt(x, y)) continue;      // uyandığın yerin dibine ve insanların yanına koyma
       enemies.push(makeEnemy(type, x, y)); n--;
     }
   }
@@ -117,7 +117,7 @@ function populate2(i) {
       const s = SEGS[(Math.random() * SEGS.length) | 0], t = Math.random();
       const x = (s.ax + (s.bx - s.ax) * t + rand(-5, 5)) * T, y = (s.ay + (s.by - s.ay) * t + rand(-3, 3)) * T;
       if (y > (SH - 300) * T || hitWorld(x, y, 6) || townEdgeDist(x / T, y / T) < 6 || Math.hypot(x / T - OVL.x, y / T - OVL.y) < 10 ||
-          Math.hypot(x - P.x, y - P.y) < 220) continue;
+          Math.hypot(x - P.x, y - P.y) < 220 || safeAt(x, y)) continue;
       enemies.push(makeEnemy(type, x, y)); n--;
     }
   }
