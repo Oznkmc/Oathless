@@ -36,7 +36,7 @@ const PLACES = [
   { id: 'kulube', name: 'Terk Edilmiş Kulübe', test: () => nearPx(propAt('kulube'), 70), m: 'Yol kenarında terk edilmiş bir kulübe gördüm.' },
   { id: 'brynmoor', name: 'Brynmoor Köyü', test: () => inVillagePx(P.x, P.y), m: 'Brynmoor köyüne vardım.' },
   { id: 'sunak', name: 'Askerlerin Sunağı', test: () => nearPx(propAt('sunak'), 80), m: 'Dağ yolunda, askerlerin silahlarını bıraktığı bir taş sunak gördüm.' },
-  { id: 'dag', name: 'Sessiz Dağlar Geçidi', test: () => ch === 3 && Math.hypot(P.x - fireX(3), P.y - fireY(3)) < 260, m: 'Sessiz Dağlar\'ın geçidine vardım.' },
+  { id: 'dag', name: 'Sessiz Dağlar Geçidi', test: () => Math.hypot(P.x - fireX(3), P.y - fireY(3)) < 260, m: 'Sessiz Dağlar\'ın geçidine vardım.' },
   { id: 'ayrim', name: 'Yol Ayrımı', test: () => nearPx(SIGNS[0], 90), m: 'Yolların ayrıldığı yere geldim. İlk kez bir yol bana nereye gideceğimi söylemiyordu.' },
   { id: 'kovan', name: 'Edda\'nın Kovanları', test: () => nearPx(P_EDDA, 90), m: 'Arı kovanlarının yanından geçtim.' },
   { id: 'vellmere', name: 'Vellmere Kasabası', test: () => townEdgeDist(P.x / T, P.y / T) < 0.5, m: 'Vellmere kasabasına girdim.' },

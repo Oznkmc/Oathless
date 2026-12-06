@@ -27,8 +27,8 @@ function sleepAtInn(paid) {
        ['', 'Sonra bana çatı katındaki küçük odayı verdi. Pencereden kasabanın fenerleri görünüyor.']]
     : [['', 'Ahırdaki kuru otun kokusu bana çocukluğumdaki yaz akşamlarını hatırlattı.']];
   const firstNight = !flags.innNights; flags.innNights = (flags.innNights || 0) + 1;
-  const night = firstNight ? CH[ch].outro : (rumorOverheard() || [['', NIGHT_INN[(Math.random() * NIGHT_INN.length) | 0]]]);
-  say([...first, ...night], CH[ch + 1] ? endDay : wakeInTown);
+  const night = firstNight ? CH[4].outro : (rumorOverheard() || [['', NIGHT_INN[(Math.random() * NIGHT_INN.length) | 0]]]);
+  say([...first, ...night], wakeInTown);
 }
 function sitBench() {
   P.hp = P.maxHp; clock += 30; P.stam = 100;
@@ -42,10 +42,11 @@ function nearestInteract() {
   for (const n of NPCS) if (present(n)) consider(Math.hypot(n.x - P.x, n.y - P.y), { kind: 'npc', o: n, x: n.x, y: n.y - NPC_SPR[n.id].n.height });
   for (const r of RESTS) consider(Math.hypot(r.x - P.x, r.y - P.y) + 2, { kind: 'rest', o: r, x: r.x, y: r.y - 8 });
   for (const m of MILES) consider(Math.hypot(m.x - P.x, m.y - P.y), { kind: 'mile', x: m.x, y: m.y - 13 });
-  for (const o of PROPS) if (o.act && (o.day === undefined || o.day === ch)) consider(Math.hypot(o.x - P.x, o.y - P.y) - 6, { kind: 'prop', o, x: o.x, y: o.y - 14 });
+  for (const o of PROPS) if (o.act) consider(Math.hypot(o.x - P.x, o.y - P.y) - 6, { kind: 'prop', o, x: o.x, y: o.y - 14 });
   for (const s of SIGNS) consider(Math.hypot(s.x - P.x, s.y - P.y), { kind: 'sign', o: s, x: s.x, y: s.y - 15 });
   consider(Math.hypot(BENCH.x - P.x, BENCH.y - P.y), { kind: 'bench', o: BENCH, x: BENCH.x, y: BENCH.y - 6 });
   if (P.carry && P.carry.kind === 'kova' && !P.carry.full) consider(Math.hypot(FOUNTAIN.x - P.x, FOUNTAIN.y - P.y) - 14, { kind: 'fill', x: FOUNTAIN.x, y: FOUNTAIN.y - 10 });
+  if (!camp.at && oldFireNear() >= 0) { const i = oldFireNear(); consider(Math.hypot(fireX(i) - P.x, fireY(i) - P.y), { kind: 'camp', x: fireX(i), y: fireY(i) - 6 }); }
   if (hasCampSite()) {
     consider(Math.hypot(campX() - P.x, campY() - P.y), { kind: 'camp', x: campX(), y: campY() - 6 });
     if (camp.tent) { const tp = tentP(); consider(Math.hypot(tp.x - P.x, tp.y - P.y), { kind: 'camp', x: tp.x, y: tp.y - 14 }); }
@@ -61,7 +62,7 @@ function nearestInteract() {
 function interact(it) {
   if (it.kind === 'npc') talk(it.o);
   else if (it.kind === 'sign') say(it.o.lines);
-  else if (it.kind === 'camp') campMenu();
+  else if (it.kind === 'camp') camp.at ? campMenu() : campKey();
   else if (it.kind === 'shroom') pickShroom(it);
   else if (it.kind === 'rest') rest(it.o.kind);
   else if (it.kind === 'mile') readMile();

@@ -7,9 +7,9 @@ const CH = [
       ['', 'Adım Alden. Çocukken babam bana uzak bir vadiyi anlatırdı: Aelwyn. Savaşın, kıyımın olmadığı; insanların ekip biçtiği, sürülerini huzurla otlattığı bir yer.'],
       ['', 'Her akşam anlatırdı, bir gün hep birlikte oraya gideceğimize inandırırdı beni. Sonra kralın savaşı babamı aldı. Keder annemi aldı.'],
       ['', 'Saray kız kardeşim Elin\'i aldı; ondan bir daha hiç haber alamadım. Beni de ordu aldı. Dün gece nöbetteyken kaçtım. Artık bir kaçağım.'],
-      ['', 'Babamın vadisine, Aelwyn\'e varmak istiyorum. Kuzeye, Sessiz Dağlar\'a doğru yürüyorum. Karanlık çökmeden (20:00) yolun sonundaki kamp yerine varmalıyım.'],
+      ['', 'Babamın vadisine, Aelwyn\'e varmak istiyorum. Kuzeye, Sessiz Dağlar\'a doğru yürüyorum. Acelem yok; her gün yürüyebildiğim kadar.'],
       ['', '(WASD yürü · E konuş ve topla · Y ye · J saldır · K atıl)'],
-      ['', '(Ateş için 3 kuru dal topla. Kamp yerine yetişemezsen C ile yol kenarına çadır kur. F: Gezginin Defteri)'],
+      ['', '(Karanlık 20:00\'de çöker. Akşam olunca C ile istediğin yerde çadır kur; ateş için 3 kuru dal topla. F: Gezginin Defteri)'],
     ],
     outro: [
       ['', 'İlk gece. Ateş sıcak, zırhım ağır.'],
@@ -19,7 +19,7 @@ const CH = [
   { title: '2. BÖLÜM', sub: 'Kanat Sesleri', end: -560, spawn: { slime: 14, bat: 12 },
     intro: [['', 'Köylüler gece yarasalarının sürüyle avlandığını anlatırdı. Gözümü dört açmalıyım.'],
             ['', 'Haritama göre yolun ortasında Brynmoor diye bir köy olmalı. Erzakım bitmek üzere.'],
-            ['', 'Öğlene kadar köye varırsam erzak alıp akşam karanlığından önce kamp yerine yetişebilirim.']],
+            ['', 'Köye varınca erzak almalıyım. Acele etmeden, ama karanlığa da kalmadan.']],
     outro: [
       ['', 'Yolun kenarında eski bir gözcü kulesinin yıkıntılarını gördüm.'],
       ['', 'Kulenin tepesinde kırmızı bir ışık parladı... Sanki biri beni izliyor.'],
@@ -52,10 +52,14 @@ const CH = [
       ['', 'Yarın nereye gideceğimi bilmiyorum. Ve garip bir şekilde, bu beni korkutmuyor.'],
     ] },
 ];
+// Bölüm yok: oyun gün gün ilerler. CH artık haritanın bölgeleri (güneyden kuzeye); ch = oyuncunun bulunduğu bölge.
+const PLACE_NAMES = ['Güney Yolu', 'Brynmoor Yolu', 'Gözcü Kuleleri', 'Sessiz Dağlar\'ın Eteği', 'Dağların Ardı'];
+CH.forEach((c, i) => { c.place = PLACE_NAMES[i]; });
 const ACT1_END = CH[3].end;     // I. Perde'nin son kamp ateşi
 const SH = ACT1_END + 295;      // II. Perde haritasının kaydırması (yollar uzadıkça kuzeye itilir)
 const ACT_SPLIT = SH - 288;     // bu satırın kuzeyi II. Perde haritası
-const NORTH = SH - 426;             // şimdilik dünyanın kuzey sınırı (yıkık Taş Köprü'nün ötesi)
+const NORTH = SH - 426;
+const regionAt = y => { const ty = y / T; if (ty < ACT_SPLIT) return 4; for (let i = 0; i < 4; i++) if (ty > CH[i].end) return i; return 3; };             // şimdilik dünyanın kuzey sınırı (yıkık Taş Köprü'nün ötesi)
 const FIRST_SEEN = {
   slime: [['', 'Bir sümükçük... Bu diyarın en zayıf canavarı. Ordudaki çaylaklar bile bunlarla alay ederdi.'],
           ['', 'Yine de dikkatsiz olmamalıyım. (J veya BOŞLUK ile saldır)']],

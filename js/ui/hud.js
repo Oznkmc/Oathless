@@ -1,15 +1,16 @@
 // Ekran bilgileri (HUD), günlük, diyalog kutusu
+// sıradaki yer işaretleri (I. Perde yolu); hedef değil, yön
+const LANDMARKS = () => [{ n: 'Brynmoor köyü', y: VY * T }, { n: 'eski gözcü kulesi', y: fireY(1) }, { n: 'Sessiz Dağlar\'ın eteği', y: fireY(2) }, { n: 'dağ geçidi', y: fireY(3) }];
 function goal() {
-  if (CH[ch].boss && bossSpawned && !bossDead) return { label: 'Hedef: Komutanın Gölgesi\'ni yen' };
-  if (camp.at) return { x: campX(), y: campY(), label: !camp.fire ? 'Kamp: ateş yak (' + fireNeed() + ' dal)' : 'Kamp: ye, sonra uyu' };
+  if (bossSpawned && !bossDead) return { label: 'Komutanın Gölgesi yolu kesiyor' };
+  if (camp.at) return { x: campX(), y: campY(), label: camp.slept ? 'Kamp' : !camp.fire ? 'Kamp: ateş yak (' + fireNeed() + ' dal)' : 'Kamp: ye, sonra uyu' };
   if (CH[ch].inn) {
     const m = NPCS.find(n => n.id === 'meryem'), met = flags.fr && flags.fr.meryem;
-    return { x: m.x, y: m.y, label: isNight() ? 'Gece oldu: hana git, uyu' : clock >= 17 * 60 ? 'Karanlık çökmeden hana dön' : met ? 'Kasabayı gez · akşam handa uyu' : 'Vellmere\'de bir han bul (acele yok)' };
+    return { x: m.x, y: m.y, label: isNight() ? 'Gece oldu: hana git ya da kamp kur' : clock >= 17 * 60 ? 'Akşam yaklaşıyor: han ya da kamp' : met ? 'Kasabayı ve yolları gez' : 'Vellmere\'de bir han bul (acele yok)' };
   }
-  const late = clock >= 17 * 60;
-  const label = !camp.tent ? (late ? 'Karanlık yaklaşıyor: C ile kamp kur!' : 'Hedef: kamp yeri')
-              : !camp.fire ? 'Kamp: ateş yak (' + fireNeed() + ' dal)' : 'Kamp: ye, sonra uyu';
-  return { x: fireX(ch), y: fireY(ch), label };
+  if (clock >= 17 * 60 && !inSettlement()) return { label: isNight() ? 'Karanlık çöktü: C ile kamp kur!' : 'Akşam yaklaşıyor: C ile kamp kur' };
+  const lm = LANDMARKS().find(l => l.y < P.y - 3 * T);
+  return lm ? { x: roadPx(lm.y), y: lm.y, label: 'Kuzeye · ' + lm.n } : { label: 'Kuzeye, Aelwyn\'e doğru' };
 }
 function drawUI() {
   if (state === 'title') {
@@ -39,7 +40,7 @@ function drawUI() {
   ctx.fillStyle = '#ffe14f'; ctx.fillRect(28, 18, Math.round(40 * P.xp / P.need), 3);
   if (P.dashCd > 0) { ctx.fillStyle = '#c58cff'; ctx.fillRect(28, 22, Math.round(40 * (1 - P.dashCd / P.dashMax)), 1); }
   // bölüm & hedef
-  text(CH[ch].title + ' · ' + CH[ch].sub, W - 6, 5, '#c9b3f0', 'right', 7);
+  text(dayN() + '. gün · ' + CH[ch].place, W - 6, 5, '#c9b3f0', 'right', 7);
   const G = goal(), fdx = G.x - P.x, fdy = G.y - P.y;
   text(G.label + (G.x !== undefined ? ' · ' + Math.round(Math.hypot(fdx, fdy) / T) + 'm' : ''), W - 6, 15, '#f3eaff', 'right', 7);
   if (flags.q === 'active') text('Görev: Yarasa yuvası ' + (flags.qk || 0) + '/5', W - 6, 25, '#ffe14f', 'right', 7);
@@ -86,13 +87,11 @@ function drawUI() {
   }
   if (hintT > 0) text('Önce gölgeyle yüzleşmelisin!', W / 2, 130, '#ff4fa3', 'center', 8);
   // bölüm başlık kartı
-  if (cardT > 0 && state === 'play') {
-    const a = Math.min(1, cardT, ((CH[ch].act ? 6 : 4) - cardT) * 2);
-    ctx.globalAlpha = a;
-    if (CH[ch].act) text(CH[ch].act, W / 2, 26, '#c9b3f0', 'center', 8);
-    text(CH[ch].title, W / 2, 40, '#ffe14f', 'center', 16);
-    text(CH[ch].sub, W / 2, 60, '#f3eaff', 'center', 9);
-    text(dayN() + '. gün · ' + SEASONS[seasonOf(dayN())], W / 2, 74, '#c9b3f0', 'center', 7);
+  if (cardT > 0 && state === 'play' && cardInfo) {      // gün / yer kartı
+    ctx.globalAlpha = Math.min(1, cardT, (4 - cardT) * 2);
+    if (cardInfo.a) text(cardInfo.a, W / 2, 30, '#c9b3f0', 'center', 8);
+    text(cardInfo.t, W / 2, 42, '#ffe14f', 'center', 16);
+    if (cardInfo.s) text(cardInfo.s, W / 2, 62, '#f3eaff', 'center', 9);
     ctx.globalAlpha = 1;
   }
   if (state === 'dialog') drawDialog();

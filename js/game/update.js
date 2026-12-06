@@ -46,8 +46,17 @@ function update(dt) {
   cam.x += (P.x + Math.cos(P.ang) * 16 - cam.x) * Math.min(1, 4 * dt);
   cam.y += (P.y - 6 + Math.sin(P.ang) * 10 - cam.y) * Math.min(1, 4 * dt);
 
+  // --- dağ geçidi: Komutanın Gölgesi yenilmeden geçilmez ---
+  if (!flags.bossDead && P.y < (ACT_SPLIT + 0.5) * T) {
+    P.y = (ACT_SPLIT + 0.5) * T;
+    if (!dayFlags.gate) { dayFlags.gate = true; toast('Geçidi bir gölge kesiyor. Önce onunla yüzleşmeliyim.', 3); }
+  }
+  // --- bulunduğun bölge: ilk kez girince adı görünür, hikâyesi anlatılır ---
+  ch = regionAt(P.y);
+  const seenR = flags.regSeen || (flags.regSeen = {});
+  if (!seenR[ch]) { seenR[ch] = true; cardT = 3.5; cardInfo = { a: '', t: CH[ch].place, s: '' }; if (CH[ch].intro.length) say(CH[ch].intro); }
   // --- boss tetikleyici ---
-  if (CH[ch].boss && !bossSpawned && P.y < (CH[ch].end + 14) * T) {
+  if (ch === 3 && !flags.bossDead && !bossSpawned && P.y < (CH[3].end + 14) * T) {
     bossSpawned = true;
     const b = makeEnemy('boss', roadPx(P.y - 70), P.y - 70); enemies.push(b);
     burst(b.x, b.y - 15, '#c9b3f0', 40, 100); shake = 0.4;
@@ -83,7 +92,7 @@ function update(dt) {
         dropCoins(e.x, e.y, COINS[e.type] - (e.small ? 1 : 0));
         if (e.nest && flags.q === 'active') questKill();
         if (big) {
-          bossDead = true; shake = 0.6;
+          bossDead = true; flags.bossDead = true; shake = 0.6;
           enemies.forEach(o => { if (o.type === 'bat') { o.dead = true; burst(o.x, o.y - 10, '#a46cf0', 8, 60); } });
           shots = [];
           say(BOSS_OUTRO);

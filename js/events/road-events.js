@@ -147,7 +147,7 @@ resetNPCs();
 const HOURS = { child: [8, 19], v1: [7, 20], v2: [7, 20], smith: [7, 20], lale: [8, 21], zehra: [7, 14], yusuf: [8, 18],
   t1: [6, 16], t2: [8, 17], t3: [9, 20] };
 for (const n of NPCS) if (HOURS[n.id]) n.hours = HOURS[n.id];
-const present = n => !n.hidden && (n.day === undefined || n.day === ch) && (!n.hours || (hourNow() >= n.hours[0] && hourNow() < n.hours[1]));
+const present = n => !n.hidden && (!n.hours || (hourNow() >= n.hours[0] && hourNow() < n.hours[1]));
 const SHOP_HOURS = { smith: [7, 20], manav: [7, 14], firin: [6, 16], farm: [7, 20] };
 const SHOP_CLOSED = { smith: 'Örs soğudu, ocak söndü. Sabah gel, gezgin.', manav: 'Tezgâhı topladım. Pazar sabahları kurulur.',
   firin: 'Ekmekler sabah çıkar, öğleden sonra hepsi biter. Yarın erken gel.', farm: 'Ambarı kilitledim. Sabah gel.' };
@@ -242,8 +242,8 @@ function rest(kind) {
 }
 function readMile() {
   const ty = P.y / T, lines = [];
-  if (CH[ch].end !== undefined && ty > CH[ch].end) lines.push(['MESAFE TAŞI', 'Bugünkü kamp yerine: yaklaşık ' + fmtH((ty - CH[ch].end) / WALK_TPH) + ' yürüyüş.']);
-  if (ch === 1 && ty > VY + 8) lines.push(['MESAFE TAŞI', 'Brynmoor köyüne: yaklaşık ' + fmtH((ty - VY) / WALK_TPH) + '.']);
+  const lm = LANDMARKS().find(l => l.y < P.y - 3 * T);
+  if (lm) lines.push(['MESAFE TAŞI', tc(lm.n) + ': yaklaşık ' + fmtH((ty - lm.y / T) / WALK_TPH) + ' yürüyüş. Kuzeye.']);
   if (!lines.length) lines.push(['MESAFE TAŞI', 'Taşın üstündeki yazı aşınmış. Sadece kuzeyi gösteren bir ok seçilebiliyor.']);
   lines.push(['', 'Saat şimdi ' + hhmm(clock) + '. Karanlık 20:00\'de çöker.']);
   say(lines);

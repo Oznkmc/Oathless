@@ -37,14 +37,13 @@ function drawWorld(cx, cy) {
     for (const o of decoAt(tx, ty)) drawDeco(o, cx, cy, sea);
   ctx.save(); ctx.translate(-cx, -cy);
   // kamp ateşleri & sancak
-  for (let i = 0; i < CH.length; i++) {
-    if (CH[i].end === undefined) continue;
-    const mine = i === ch && state !== 'title' && !camp.at;      // bugünkü kamp burası mı?
-    const fx = fireX(i), fy = fireY(i), lit = state === 'title' || (mine && camp.fire);
+  for (let i = 0; i < 4; i++) {                                   // yol kenarındaki eski kamp yerleri
+    const fx = fireX(i), fy = fireY(i);
+    if (camp.at && camp.at.x === fx && camp.at.y === fy && state !== 'title') continue;   // bu gece burada kamp var
     if (Math.abs(fx - cam.x) > 260 || Math.abs(fy - cam.y) > 200) continue;
+    const lit = state === 'title';
     if (lit) glow(fx, fy - 4, 34, '#c94fff', 0.07 + Math.sin(time * 9) * 0.01);
-    drawables.push({ y: fy, f: () => drawCampfire(fx, fy, lit, mine && !camp.tent) });
-    if (mine && camp.tent) { const tp = tentPos(i); shadow(tp.x, tp.y, 11); drawables.push({ y: tp.y, f: () => drawTent(tp.x, tp.y) }); }
+    drawables.push({ y: fy, f: () => drawCampfire(fx, fy, lit, false) });
   }
   if (camp.at && state !== 'title') {                            // yolda kurulan kamp
     const fx = camp.at.x, fy = camp.at.y, tp = tentP();
@@ -80,7 +79,7 @@ function drawWorld(cx, cy) {
   const near = o => Math.abs(o.x - cam.x) < 230 && Math.abs(o.y - cam.y) < 170;
   for (const r of RESTS) if (r.kind === 'stump' && near(r)) drawables.push({ y: r.y, f: () => drawStump(r.x, r.y) });
   for (const m of MILES) if (near(m)) drawables.push({ y: m.y, f: () => drawMile(m.x, m.y) });
-  for (const o of PROPS) if ((o.day === undefined || o.day === ch || state === 'title') && near(o)) drawables.push({ y: o.y, f: () => o.draw(o.x, o.y) });
+  for (const o of PROPS) if (near(o)) drawables.push({ y: o.y, f: () => o.draw(o.x, o.y) });
   if (state !== 'title') for (const sh of SHEEP) if (near(sh)) {
     shadow(sh.x, sh.y, 5);
     drawables.push({ y: sh.y, f: () => drawSpr(SHEEP_S.n, sh.x - 6, sh.y - 8 - (sh.st === 'back' && Math.floor(time * 8) % 2 ? 1 : 0), sh.x > P.x) });

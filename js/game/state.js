@@ -56,17 +56,20 @@ function chooseOpt(k) {
   nextLine();
 }
 
-// ---- bölüm ----
+// ---- yeni gün ----
+// (adı tarihî: bölüm yok artık. i yalnızca eski kayıtlarda uyanılacak yeri bulmak için kullanılır.)
+let cardInfo = null;
 function startChapter(i, showIntro) {
-  ch = i; enemies = []; shots = []; pickups = []; parts = [];
-  bossSpawned = false; bossDead = false;
+  enemies = []; shots = []; pickups = []; parts = [];
+  bossSpawned = false; bossDead = !!flags.bossDead;
   if (flags.wakeAt === 'inn') { const m = NPCS.find(n => n.id === 'meryem'); P.x = m.ox; P.y = m.oy + 14; }
   else if (flags.wakeAt && flags.wakeAt.x !== undefined) { P.x = flags.wakeAt.x; P.y = flags.wakeAt.y; }   // yolda kurulan kamp
   else if (i === 0) { P.y = -8; P.x = roadPx(P.y); }
   else if (CH[i - 1].end !== undefined) { P.x = fireX(i - 1) - 20; P.y = fireY(i - 1) + 4; }
   else { const m = NPCS.find(n => n.id === 'meryem'); P.x = m.ox; P.y = m.oy + 14; }   // handa uyanış
+  ch = regionAt(P.y);
   P.ang = -Math.PI / 2; P.kx = P.ky = 0; P.dead = false; P.deadT = 0; P.inv = 0; P.hp = P.maxHp;
-  clock = (CH[i].start || 7) * 60; camp = {}; picked = new Set(); dayFlags = {}; nightSpawnT = 0; note = null;
+  clock = 7 * 60; camp = {}; picked = new Set(); dayFlags = {}; nightSpawnT = 0; note = null;
   if (flags.night) {               // geceyi nasıl geçirdin? sabah ona göre uyanırsın
     const { fed, warm } = flags.night;
     P.food = Math.max(0, P.food - 12); P.stam = warm ? 100 : 75;
@@ -74,23 +77,24 @@ function startChapter(i, showIntro) {
     flags.night = null;
   }
   if (!flags.dayN) flags.dayN = 1;
-  if (CH[i].inn && !flags.tday) flags.tday = 1;
+  if (CH[ch].inn && !flags.tday) flags.tday = 1;
   if (flags.wxDay !== dayN()) rollWeather();
   P.carry = null; P.drunk = 0; HIDE = null; mg = null; wxAmt = wet() ? 1 : 0;
   for (const n of NPCS) n.hidden = false;
   cam.x = P.x; cam.y = P.y;
   resetNPCs();
-  populate(i);
-  scatterWood(i);
+  for (let r = 0; r < CH.length; r++) { populate(r); scatterWood(r); }
   spawnSheep();
   if (flags.q === 'active') { flags.qk = 0; spawnNest(); }
   journalDayTurn();                       // dünün notları günlüğe
   pastMorning();                          // bazı sabahlar geçmişten bir rüya
   save = makeSave(); store.set(save, true);   // sabah kaydı + günlük yedek
   autoH = -1;
-  cardT = CH[i].act ? 6 : 4;
+  cardT = 4; cardInfo = { a: SEASONS[seasonOf(dayN())], t: dayN() + '. GÜN', s: CH[ch].place };
   state = 'play';
-  if (showIntro) say([...takePast(), ...(seasonDay(dayN()) === 1 && dayN() > 1 ? SEASON_MSG[seasonOf(dayN())] : []), ...CH[i].intro]);
+  const morning = [...takePast(), ...(seasonDay(dayN()) === 1 && dayN() > 1 ? SEASON_MSG[seasonOf(dayN())] : [])];
+  if (showIntro) say([...morning, ...CH[0].intro]);
+  else if (morning.length) pastQueue = morning;      // uyanış konuşmasından sonra gösterilir
 }
 function populate(i) {
   if (i >= 4) return populate2(i);
@@ -118,15 +122,10 @@ function populate2(i) {
     }
   }
 }
-function endDay() {
-  flags.dayN = dayN() + 1;
-  if (CH[ch + 1]) { flags.wakeAt = null; startChapter(ch + 1, true); return; }
-  save = makeSave(); save.dayDone = true; store.set(save);
-  state = 'end';
-}
+function endDay() { flags.dayN = dayN() + 1; startChapter(ch, false); }
 function makeEnemy(type, x, y) {
   const e = { type, x, y, z: 0, kx: 0, ky: 0, hurt: 0, hitBy: -1, t: rand(0, 6), hx: x, hy: y, aggro: false };
-  if (type === 'slime') Object.assign(e, ch === 0 ? { hp: 1, r: 5, small: true } : { hp: 2, r: 6 }, { hop: 0, vx: 0, vy: 0, t: rand(0.5, 2) });
+  if (type === 'slime') Object.assign(e, regionAt(y) === 0 ? { hp: 1, r: 5, small: true } : { hp: 2, r: 6 }, { hop: 0, vx: 0, vy: 0, t: rand(0.5, 2) });
   if (type === 'bat') Object.assign(e, { hp: 2, r: 5 });
   if (type === 'eye') Object.assign(e, { hp: 3, r: 5, cd: rand(1, 2), sd: Math.random() < 0.5 ? 1 : -1 });
   if (type === 'boss') Object.assign(e, { hp: 18, maxHp: 18, r: 10, cd: 2, ring: 4, sum: 8, aggro: true });
@@ -135,12 +134,11 @@ function makeEnemy(type, x, y) {
 const XP = { slime: 3, bat: 4, eye: 6, boss: 40 };
 const AGGRO = { slime: 90, bat: 110, eye: 140, boss: 999 };
 
-function newGame() { P = freshPlayer(); flags = {}; startChapter(0, true); }
+function newGame() { P = freshPlayer(); flags = { regSeen: { 0: true } }; startChapter(0, true); }
 function continueGame() {
   const s = save; loadFrom(s);
-  const next = s.dayDone && CH[s.ch + 1];          // yeni bölüme geçiliyorsa onun hikâyesi anlatılır
-  startChapter(next ? s.ch + 1 : s.ch, !!next);
-  if (!next) say(randomMusing());                  // yoksa Alden'in iç sesinden bir parça
+  startChapter(s.dayDone && CH[s.ch + 1] ? s.ch + 1 : s.ch, false);   // eski kayıtlar: bölüm sonunda uyunmuşsa sonraki yerde uyan
+  say(randomMusing());                             // Alden'in iç sesinden bir parça
 }
 
 // ---- seviye ----

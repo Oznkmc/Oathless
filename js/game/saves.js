@@ -4,7 +4,7 @@
 // - Eski yolculuk ('morGezginEski'): "Yeni Yolculuk" seçilince önceki yolculuk silinmez, buraya kaldırılır.
 // - Okunamayan kayıt silinmez, 'morGezginBozuk' anahtarına ayrılır.
 // - Kayıt dosya olarak indirilip başka bir tarayıcıda/bilgisayarda geri yüklenebilir.
-const SAVE_VER = 3;
+const SAVE_VER = 4;
 const K_MAIN = 'morGezginSave', K_RING = 'morGezginYedek', K_OLD = 'morGezginEski', K_BAD = 'morGezginBozuk';
 const YEDEK_N = 6;
 let saveIssue = null;                       // 'broken' → ana kayıt okunamadı
@@ -22,6 +22,14 @@ const saveDay = s => (s && s.flags && s.flags.dayN) || 1;
 function migrate(s) {
   if (!s.ver) { s.spd = (s.spd || 70) * 48 / 70; s.food = 70; s.ver = 1; }   // eski yürüyüş hızı
   if (s.ver < 3) s.ver = 3;                                                  // 2 → 3: yalnızca sürüm numarası
+  if (s.ver < 4) {                                                           // 3 → 4: bölümler kalktı, gün gün ilerleme
+    const f = s.flags, c = s.dayDone && CH[s.ch + 1] ? s.ch + 1 : s.ch;
+    f.regSeen = {}; f.outSeen = {};
+    for (let i = 0; i <= c; i++) f.regSeen[i] = true;
+    for (let i = 0; i < c; i++) f.outSeen[i] = true;
+    if (c >= 4) f.bossDead = true;
+    s.ver = 4;
+  }
   return s;
 }
 
@@ -135,4 +143,4 @@ let mMsg = '', mMsgUntil = 0;
 function menuMsg(t) { mMsg = t; mMsgUntil = performance.now() + 7000; }
 const menuMsgOn = () => mMsg && performance.now() < mMsgUntil;
 const fmtAt = t => { const d = new Date(t), p = n => String(n).padStart(2, '0'); return p(d.getDate()) + '.' + p(d.getMonth() + 1) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes()); };
-const saveLabel = s => saveDay(s) + '. gün · ' + CH[s.ch].title + ' · Sv ' + (s.lvl || 1);
+const saveLabel = s => saveDay(s) + '. gün · ' + CH[s.ch].place + ' · Sv ' + (s.lvl || 1);

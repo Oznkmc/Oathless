@@ -45,9 +45,11 @@ const isNight = () => clock >= DARK_H * 60;
 const inSettlement = () => inVillagePx(P.x, P.y) || townEdgeDist(P.x / T, P.y / T) < 3 || nearCabin();
 const tentPos = i => ({ x: fireX(i) + 26, y: fireY(i) - 8 });
 // bugünkü kamp: C ile yolda kurulan (camp.at) ya da bölüm sonundaki sabit kamp yeri
-const hasCampSite = () => !!camp.at || CH[ch].end !== undefined;
-const campX = () => camp.at ? camp.at.x : fireX(ch), campY = () => camp.at ? camp.at.y : fireY(ch);
-const tentP = () => camp.at ? { x: camp.at.x + 26, y: camp.at.y - 8 } : tentPos(ch);
+// kamp her zaman oyuncunun kurduğu yerdedir (camp.at); yoldaki eski ateş taşlarına da kurulabilir
+const hasCampSite = () => !!camp.at;
+const campX = () => camp.at.x, campY = () => camp.at.y;
+const tentP = () => ({ x: camp.at.x + 26, y: camp.at.y - 8 });
+const oldFireNear = () => { for (let i = 0; i < 4; i++) if (Math.hypot(P.x - fireX(i), P.y - fireY(i)) < 50) return i; return -1; };
 const nearFire = (r = 110) => camp.fire && hasCampSite() && Math.hypot(P.x - campX(), P.y - campY()) < r;
 const has = (k, n = 1) => (P.bag[k] || 0) >= n;
 const canMake = need => Object.keys(need).every(k => has(k, need[k]));
@@ -88,7 +90,7 @@ function survivalTick(dt) {
   if (P.food < 30 && !flags.tip_hungry) { flags.tip_hungry = true; say(TIPS.hungry); return; }
   // saat uyarıları
   const inn = CH[ch].inn, ready = camp.tent || camp.slept;
-  if (h >= 17 && !dayFlags.w17) { dayFlags.w17 = true; if (!ready) toast(inn ? 'Güneş alçalıyor. Karanlıktan önce hana dönmeliyim.' : 'Güneş batıya kaydı. Kamp yerine yetişmeliyim.', 4); }
+  if (h >= 17 && !dayFlags.w17) { dayFlags.w17 = true; if (!ready) toast(inn ? 'Güneş alçalıyor. Hana dönmeli ya da bir kamp yeri bulmalıyım.' : 'Güneş batıya kaydı. Kamp kuracak bir yer bakmalıyım.', 4); }
   if (h >= 19 && !dayFlags.w19) { dayFlags.w19 = true; if (!ready) toast(inn ? 'Hava kararıyor. Fenerler yanmaya başladı.' : 'Hava kararıyor! Karanlık çökmek üzere.', 4); }
   if (h >= DARK_H && !dayFlags.w20) { dayFlags.w20 = true; if (!ready && !inSettlement()) { say(TIPS.dark); return; } }
   // gece yaratıkları: ateşten ve yerleşimlerden uzakta ortaya çıkar
@@ -147,6 +149,8 @@ function campKey() {
   if (nearCabin()) return toast('Kulübe hemen şurada. Çadıra gerek yok.', 3);
   if (inSettlement()) return toast(CH[ch].inn ? 'Kasabanın içinde çadır kurulmaz. Rowena\'nın hanı var.' : 'Köyün ortasında çadır kurulmaz.', 3);
   if (enemies.some(e => Math.hypot(e.x - P.x, e.y - P.y) < 100)) return toast('Yakında canavar var. Önce güvenli bir yer bulmalıyım.', 3);
+  const of = oldFireNear();
+  if (of >= 0) { camp.at = { x: fireX(of), y: fireY(of) }; return say([['', 'Yolun kenarında eski bir kamp yeri: taşlar dizilmiş, kül soğumuş. Burası iyi.']], campMenu); }
   const at = [[16, 0], [-44, 0], [0, 22], [0, -22]].map(([dx, dy]) => ({ x: P.x + dx, y: P.y + dy }))
     .find(a => !hitWorld(a.x, a.y, 7) && !hitWorld(a.x + 26, a.y - 8, 11) && !hitWorld(a.x + 14, a.y - 4, 7));
   if (!at) return toast('Burada çadır kuracak düz bir yer yok. Biraz açıklığa çıkayım.', 3);
@@ -156,13 +160,13 @@ function campKey() {
   ] }]);
 }
 function campMenu() {
-  if (!camp.at && CH[ch].boss && !bossDead) { hintT = 2.5; return; }
+  if (bossSpawned && !bossDead) { hintT = 2.5; return; }
   const opts = [];
   if (!camp.tent) opts.push({ t: 'Çadırı kur' + (isNight() ? ' (karanlıkta zor: 1,5 saat)' : ' (45 dk)'), fx: pitchTent });
   const need = fireNeed();
   if (!camp.fire) opts.push({ t: 'Ateş yak (' + need + ' kuru dal' + (need > 3 ? ', dallar ıslak' : '') + ' · sende ' + (P.bag.dal || 0) + ')', cond: () => has('dal', need), fx: lightFire });
   else opts.push({ t: 'Yemek pişir', fx: cookMenu });
-  if (camp.tent) opts.push({ t: camp.at ? 'Çadıra gir ve uyu (yarın buradan devam)' : 'Çadıra gir ve uyu (günü bitir)', fx: sleepCamp });
+  if (camp.tent) opts.push({ t: 'Çadıra gir ve uyu (yarın buradan devam)', fx: sleepCamp });
   opts.push({ t: 'Şimdilik değil' });
   say([{ title: 'KAMP YERİ  ·  ' + hhmm(clock), opts }]);
 }
@@ -196,19 +200,20 @@ function sleepCamp() {
   else if (!warm) l = 'Ateşsiz gece uzun ve soğuktu. Zırhımın içinde titreyerek uyudum.';
   else l = 'Aç yattım. Midemin gurultusu ateşin çıtırtısını bastırdı.';
   flags.night = { fed, warm }; camp.slept = true;
-  jSleep('cadir', (camp.at ? 'Gece yolun kenarında' : 'Gece kamp yerinde') + ' çadır kurup uyudum. ' + (warm ? (fed ? 'Ateş sıcaktı, karnım toktu.' : 'Ateş yandı ama aç yattım.') : 'Ateşsiz, soğuk bir geceydi.'));
-  if (camp.at) {
-    const wake = { x: camp.at.x - 20, y: camp.at.y + 4 };
-    say([['', l]], () => {
-      flags.dayN = dayN() + 1; flags.wakeAt = wake;
-      startChapter(ch, false);
-      say([['', ['Çadırın brandasından süzülen ışıkla uyandım. Yol beni bekliyor, acelesi yok.',
-        'Kuşlar ötüyor. Küllerin arasında hâlâ bir kor parlıyor. Yeni bir gün.',
-        'Sabah çiyi çadırı ıslatmış. Kalkıp kemiklerimi esnettim.'][(Math.random() * 3) | 0]]]);
-    });
-    return;
-  }
-  say([['', l], ...CH[ch].outro], endDay);
+  jSleep('cadir', 'Gece yolun kenarında çadır kurup uyudum. ' + (warm ? (fed ? 'Ateş sıcaktı, karnım toktu.' : 'Ateş yandı ama aç yattım.') : 'Ateşsiz, soğuk bir geceydi.'));
+  // yolun gece düşünceleri sırayla, her gece en çok biri (dağların eteğindeki, gölge yenildikten sonra)
+  const os = flags.outSeen || (flags.outSeen = {});
+  let oi = -1;
+  for (let i = 0; i <= Math.min(ch, 3); i++) if (!os[i] && (i !== 3 || flags.bossDead)) { oi = i; break; }
+  const outro = oi >= 0 ? (os[oi] = true, CH[oi].outro) : [];
+  const wake = { x: camp.at.x - 20, y: camp.at.y + 4 };
+  say([['', l], ...outro], () => {
+    flags.dayN = dayN() + 1; flags.wakeAt = wake;
+    startChapter(ch, false);
+    say([['', ['Çadırın brandasından süzülen ışıkla uyandım. Yol beni bekliyor, acelesi yok.',
+      'Kuşlar ötüyor. Küllerin arasında hâlâ bir kor parlıyor. Yeni bir gün.',
+      'Sabah çiyi çadırı ıslatmış. Kalkıp kemiklerimi esnettim.'][(Math.random() * 3) | 0]]]);
+  });
 }
 function eatMenu() {
   const ready = Object.keys(FOOD).filter(k => FOOD[k].eat && has(k));
