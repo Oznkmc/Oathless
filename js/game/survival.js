@@ -39,7 +39,7 @@ const TIPS = {
              ['', 'Yığıldım. Sabah olduğunda, yolun başındaydım sanki her şey bir rüyaymış gibi.'],
              ['', '(Gün yeniden başlıyor. Bu sefer karanlık çökmeden kamp kur.)']],
 };
-let clock = 7 * 60, camp = {}, picked = new Set(), dayFlags = {}, nightSpawnT = 0, hungerT = 0, regenT = 0, note = null;
+let clock = 7 * 60, camp = {}, picked = new Set(), dayFlags = {}, nightSpawnT = 0, daySpawnT = 40, hungerT = 0, regenT = 0, note = null;
 const hhmm = m => { m = Math.floor(m) % 1440; return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
 const isNight = () => clock >= DARK_H * 60;
 const inSettlement = () => inVillagePx(P.x, P.y) || townEdgeDist(P.x / T, P.y / T) < 3 || nearCabin();
@@ -96,18 +96,24 @@ function survivalTick(dt) {
     nightSpawnT -= gm;
     if (nightSpawnT <= 0 && (dayFlags.ns || 0) < 6) { nightSpawnT = 45; spawnNight(); }
   }
+  // gündüz de yollar boş kalmasın: öldürülenlerin yerine zamanla yenileri gelir (ekranın dışında, sakin)
+  if (!isNight() && !inSettlement()) {
+    daySpawnT -= gm;
+    if (daySpawnT <= 0) { daySpawnT = 40; if (enemies.length < spawnTarget() * 0.7) spawnNight(false); }
+  }
   if (h >= 25 && !dayFlags.collapsed) {             // gece 01:00: bitkin düşersin
     dayFlags.collapsed = true;
     say(TIPS.collapse, () => { loadFrom(save); startChapter(save.ch, false); });
   }
 }
-function spawnNight() {
+const spawnTarget = () => Object.values(CH[ch].spawn).reduce((a, b) => a + b, 0);
+function spawnNight(night = true) {
   const types = Object.keys(CH[ch].spawn);
   for (let tries = 0; tries < 40; tries++) {
     const a = Math.random() * Math.PI * 2, d = rand(170, 230), x = P.x + Math.cos(a) * d, y = P.y + Math.sin(a) * d;
     if (hitWorld(x, y, 6) || inVillagePx(x, y) || townEdgeDist(x / T, y / T) < 4 || y > 2 * T || y < NORTH * T) continue;
-    const e = makeEnemy(types[(Math.random() * types.length) | 0], x, y); e.aggro = true; enemies.push(e);
-    dayFlags.ns = (dayFlags.ns || 0) + 1;
+    const e = makeEnemy(types[(Math.random() * types.length) | 0], x, y); e.aggro = night; enemies.push(e);
+    if (night) dayFlags.ns = (dayFlags.ns || 0) + 1;
     return;
   }
 }

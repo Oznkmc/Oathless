@@ -2,7 +2,7 @@
 // ================== HİKÂYE & BÖLÜMLER ==================
 // "end": bölümün bittiği kamp ateşinin karo (tile) y konumu. Yol kuzeye (eksi y) gider.
 const CH = [
-  { title: '1. BÖLÜM', sub: 'Kaçak', end: -260, spawn: { slime: 9 },
+  { title: '1. BÖLÜM', sub: 'Kaçak', end: -260, spawn: { slime: 14 },
     intro: [
       ['', 'Adım Alden. Çocukken babam bana uzak bir vadiyi anlatırdı: Aelwyn. Savaşın, kıyımın olmadığı; insanların ekip biçtiği, sürülerini huzurla otlattığı bir yer.'],
       ['', 'Her akşam anlatırdı, bir gün hep birlikte oraya gideceğimize inandırırdı beni. Sonra kralın savaşı babamı aldı. Keder annemi aldı.'],
@@ -16,7 +16,7 @@ const CH = [
       ['', 'Ordudan kaçalı bir gün oldu ama borazan sesleri hâlâ kulaklarımda.'],
       ['', 'Uzaktan kanat sesleri geliyor... Yarın yol daha zorlu olacak.'],
     ] },
-  { title: '2. BÖLÜM', sub: 'Kanat Sesleri', end: -560, spawn: { slime: 7, bat: 7 },
+  { title: '2. BÖLÜM', sub: 'Kanat Sesleri', end: -560, spawn: { slime: 10, bat: 9 },
     intro: [['', 'Köylüler gece yarasalarının sürüyle avlandığını anlatırdı. Gözümü dört açmalıyım.'],
             ['', 'Haritama göre yolun ortasında Brynmoor diye bir köy olmalı. Erzakım bitmek üzere.'],
             ['', 'Öğlene kadar köye varırsam erzak alıp akşam karanlığından önce kamp yerine yetişebilirim.']],
@@ -24,21 +24,21 @@ const CH = [
       ['', 'Yolun kenarında eski bir gözcü kulesinin yıkıntılarını gördüm.'],
       ['', 'Kulenin tepesinde kırmızı bir ışık parladı... Sanki biri beni izliyor.'],
     ] },
-  { title: '3. BÖLÜM', sub: 'Gözcüler', end: -840, spawn: { slime: 5, bat: 8, eye: 6 },
+  { title: '3. BÖLÜM', sub: 'Gözcüler', end: -840, spawn: { slime: 8, bat: 10, eye: 8 },
     intro: [['', 'Gözcüler... Kulede nöbet tutarken ölen askerlerin ruhları olduğu söylenir.']],
     outro: [
       ['', 'Uyuyamadım. Rüyamda eski komutanımı gördüm.'],
       ['KOMUTAN', '"Bir asker ordusundan kaçamaz. Gölgem seni bulacak."'],
       ['', 'Sabah uyandığımda kılıcımın üstünde mor bir kırağı vardı.'],
     ] },
-  { title: '4. BÖLÜM', sub: 'Geçmişin Gölgesi', end: -1110, spawn: { slime: 4, bat: 7, eye: 7 }, boss: true,
+  { title: '4. BÖLÜM', sub: 'Geçmişin Gölgesi', end: -1110, spawn: { slime: 6, bat: 9, eye: 8 }, boss: true,
     intro: [['', 'Sessiz Dağlar\'ın eteklerine geldim. Hava soğudu, kuşlar sustu.']],
     outro: [
       ['', 'Dağların ardında yeni bir diyar beni bekliyor.'],
       ['', 'Yol uzun. Ama artık bir kaçak değilim... Yalnızca bir gezginim.'],
     ] },
   // ---------------- II. PERDE: DAĞLARIN ARDI ----------------
-  { title: '5. BÖLÜM', sub: 'Yol Ayrımı', act: 'II. PERDE · DAĞLARIN ARDI', spawn: { slime: 3, bat: 2 }, inn: true,
+  { title: '5. BÖLÜM', sub: 'Yol Ayrımı', act: 'II. PERDE · DAĞLARIN ARDI', spawn: { slime: 14, bat: 9, eye: 4 }, inn: true,
     intro: [
       ['', 'Gölge dağıldı ama içimdeki yorgunluk geçmedi. Belki de hiçbir zaman tamamen geçmeyecek.'],
       ['', 'Dağların ardında kimse benden bir şey beklemiyor. Ne sancak var, ne emir, ne zafer.'],
