@@ -17,7 +17,7 @@ Kayıt, oyunun açıldığı tarayıcıda tutulur (localStorage). Her oyuncunun 
 index.html              sadece tuval ve script etiketleri (yükleme sırası burada)
 css/style.css
 js/core/base.js         ekran, ölçekleme, rastgele sayı, gürültü
-js/story/               bölümler (chapters.js), uzun hikâyeler, kasaba hikâye parçaları
+js/story/               haritanın bölgeleri ve hikâyeleri (chapters.js), uzun hikâyeler, kasaba hikâye parçaları
 js/world/               yollar, köy, kasaba haritası, mevsimler, hava durumu, yol dokusu
 js/gfx/                 renk paleti, sprite'lar, doğa karoları
 js/audio/audio.js       ses efektleri ve prosedürel müzik
