@@ -156,4 +156,6 @@ SHOPS.manav = { title: 'MANAV GWEN', items: [
   { name: 'Patates', desc: 'ateşte pişer · +25 tokluk', price: () => 1, buy: () => give('patates', 1, true) },
   { name: 'Şifa İksiri', desc: '2 can yeniler · Q ile iç · en fazla 3', price: () => 7, can: () => P.pot < 3,
     no: 'Çantanda yer yok (en fazla 3 iksir).', buy: () => { P.pot++; } },
+  { name: 'Yün', desc: 'zanaat: sargı, atkı, kolye', price: () => 2, buy: () => give('yun', 1, true) },
+  { name: 'Deri', desc: 'zanaat: çadır yaması', price: () => 4, buy: () => give('deri', 1, true) },
 ] };

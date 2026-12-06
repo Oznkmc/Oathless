@@ -34,7 +34,7 @@ const TIPS = {
           ['', '(Yorgunken yavaşlarsın. Yol kenarındaki kütüklerde, pınarlarda ve banklarda E ile dinlen: 30 dk.)']],
   hungry: [['', 'Midem guruldamaya başladı. Aç karnına adımlarım ağırlaşıyor.'], ['', '(Y ile çantandaki yiyeceklerden ye.)']],
   dark: [['', 'Karanlık çöktü. Ağaçların arasından tuhaf sesler geliyor...'],
-         ['', 'Gece yolda olmak tehlikeli. Bir an önce kamp yerine varmalıyım.']],
+         ['', 'Gece yolda olmak tehlikeli. Bir an önce çadırımı kurmalıyım. (C)']],
   collapse: [['', 'Gözlerim kapanıyor... Karanlıkta yürümeye devam edecek gücüm kalmadı.'],
              ['', 'Yığıldım. Sabah olduğunda, yolun başındaydım sanki her şey bir rüyaymış gibi.'],
              ['', '(Gün yeniden başlıyor. Bu sefer karanlık çökmeden kamp kur.)']],
@@ -76,8 +76,8 @@ const duskTint = () => { const h = clock / 60; return h < 16.5 ? 0 : h < 19.5 ? 
 function survivalTick(dt) {
   const gm = dt * CLOCK_RATE;                       // bu karede geçen oyun dakikası
   clock += gm;
-  const h = clock / 60, cold = (isNight() || wxNow() === 'snow') && !inSettlement() && !nearFire() && !(P.drunk > 0.5);
-  P.food = Math.max(0, P.food - gm / 60 * (cold ? 8 : 5));
+  const h = clock / 60, cold = (isNight() || wxNow() === 'snow') && !inSettlement() && !nearFire() && !(P.drunk > 0.5) && !teaOn();
+  P.food = Math.max(0, P.food - gm / 60 * (cold ? (has('atki') ? 6 : 8) : 5));
   // dinçlik: yürüdükçe azalır (~3 saat), dururken yavaşça toparlanır
   P.stam = Math.max(0, Math.min(100, P.stam + gm * (P.moving ? -0.55 * (wet() ? 1.25 : 1) : 0.25)));   // yağmurda daha çabuk yorulursun
   if (P.stam < 25 && !flags.tip_tired) { flags.tip_tired = true; say(TIPS.tired); return; }
@@ -165,7 +165,7 @@ function campMenu() {
   if (!camp.tent) opts.push({ t: 'Çadırı kur' + (isNight() ? ' (karanlıkta zor: 1,5 saat)' : ' (45 dk)'), fx: pitchTent });
   const need = fireNeed();
   if (!camp.fire) opts.push({ t: 'Ateş yak (' + need + ' kuru dal' + (need > 3 ? ', dallar ıslak' : '') + ' · sende ' + (P.bag.dal || 0) + ')', cond: () => has('dal', need), fx: lightFire });
-  else opts.push({ t: 'Yemek pişir', fx: cookMenu });
+  else { opts.push({ t: 'Yemek pişir', fx: cookMenu }); opts.push({ t: 'Zanaat (ateş başında bir şeyler yap)', fx: craftMenu }); }
   if (camp.tent) opts.push({ t: 'Çadıra gir ve uyu (yarın buradan devam)', fx: sleepCamp });
   opts.push({ t: 'Şimdilik değil' });
   say([{ title: 'KAMP YERİ  ·  ' + hhmm(clock), opts }]);
@@ -199,7 +199,10 @@ function sleepCamp() {
   if (warm && fed) l = 'Karnım tok, ateş çıtırdıyor. Çadırın içinde gözlerim kendiliğinden kapandı.';
   else if (!warm) l = 'Ateşsiz gece uzun ve soğuktu. Zırhımın içinde titreyerek uyudum.';
   else l = 'Aç yattım. Midemin gurultusu ateşin çıtırtısını bastırdı.';
-  flags.night = { fed, warm }; camp.slept = true;
+  const leak = wet() && !has('yama');
+  flags.night = { fed, warm, atki: has('atki'), leak }; camp.slept = true;
+  if (leak) l += ' Gece boyunca çadırın yırtık köşesinden su damladı.';
+  else if (wet()) l += ' Yağmur çadırın üstünde tıkırdadı; yama tuttu, içerisi kupkuru.';
   jSleep('cadir', 'Gece yolun kenarında çadır kurup uyudum. ' + (warm ? (fed ? 'Ateş sıcaktı, karnım toktu.' : 'Ateş yandı ama aç yattım.') : 'Ateşsiz, soğuk bir geceydi.'));
   // yolun gece düşünceleri sırayla, her gece en çok biri (dağların eteğindeki, gölge yenildikten sonra)
   const os = flags.outSeen || (flags.outSeen = {});
@@ -217,11 +220,14 @@ function sleepCamp() {
 }
 function eatMenu() {
   const ready = Object.keys(FOOD).filter(k => FOOD[k].eat && has(k));
-  if (!ready.length) { toast('Çantamda hazır yiyecek yok. (Mantar, et, patates ateşte pişer.)'); return; }
-  if (P.food >= 95) { toast('Karnım tok.'); return; }
-  const opts = ready.map(k => ({ t: FOOD[k].name + ' (' + P.bag[k] + ') +' + FOOD[k].eat, fx: () => { P.bag[k]--; clock += 5; feed(FOOD[k].eat); } }));
+  const usable = Object.keys(FOOD).filter(k => FOOD[k].use && has(k));
+  if (!ready.length && !usable.length) { toast('Çantamda hazır yiyecek yok. (Mantar, et, patates ateşte pişer.)'); return; }
+  const opts = [
+    ...ready.map(k => ({ t: FOOD[k].name + ' (' + P.bag[k] + ') +' + FOOD[k].eat, cond: () => P.food < 95, fx: () => { P.bag[k]--; clock += 5; feed(FOOD[k].eat); } })),
+    ...usable.map(k => ({ t: FOOD[k].name + ' (' + P.bag[k] + ') · ' + FOOD[k].d.replace(/^Y ile /, ''), fx: FOOD[k].use })),
+  ];
   opts.push({ t: 'Vazgeç' });
-  say([{ title: 'ÇANTA  ·  Tokluk ' + Math.round(P.food), opts }]);
+  say([{ title: 'ÇANTA  ·  Tokluk ' + Math.round(P.food) + (P.food >= 95 ? ' (tok)' : ''), opts }]);
 }
 function pickShroom(it) {
   picked.add(it.tx + ',' + it.ty); give('mantar', 2); clock += 3;

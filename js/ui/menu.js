@@ -105,6 +105,7 @@ function drawHelp() {
     ['C', 'kamp kur (istediğin yerde)'], ['Y', 'yemek ye'], ['Q', 'iksir iç'], ['F', 'Gezginin Defteri'], ['M', 'müzik aç / kapat'], ['ESC / P', 'duraklat · menü'],
     ['F11 · çift tık', 'tam ekran']];
   L.forEach(([k, v], i) => { text(k, W / 2 - 8, 30 + i * 11, '#ff7ac0', 'right', 7); text(v, W / 2 + 2, 30 + i * 11, '#e2d6f7', 'left', 7); });
-  text('Hava kararmadan (20:00) kamp kur, ateş yak, karnını doyur.', W / 2, 146, '#c9b3f0', 'center', 7);
+  text('Hava kararmadan (20:00) kamp kur, ateş yak, karnını doyur.', W / 2, 142, '#c9b3f0', 'center', 7);
+  text('Ateş başında (C/E): yemek ve zanaat · Y: ye, sargı sar, çay iç, meşale yak', W / 2, 151, '#c9b3f0', 'center', 7);
   text('Bir tuşa bas', W / 2, 162, '#ffe14f', 'center', 7);
 }

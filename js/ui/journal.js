@@ -136,9 +136,12 @@ function jPageBag() {
   text('Sikke: ' + P.gold + (P.pot ? '   ·   İksir: ' + P.pot : ''), 16, J_TOP, '#ffe14f', 'left', 8);
   text('Tokluk ' + Math.round(P.food) + '   ·   Dinçlik ' + Math.round(P.stam), 16, J_TOP + 12, '#c9b3f0', 'left', 7);
   if (!items.length) text('Çantan bomboş.', 16, J_TOP + 30, '#9b88cf', 'left', 7);
+  const two = items.length > 9;                    // çok eşya varsa iki sütun
   items.forEach((k, i) => {
-    const y = J_TOP + 30 + i * 11, f = FOOD[k];
-    text(f.name, 16, y, '#e2d6f7', 'left', 7); text('× ' + P.bag[k], 120, y, '#ffcf6b', 'left', 7);
-    text(f.eat ? 'yenir (+' + f.eat + ')' : k === 'dal' ? 'ateş için' : 'ateşte pişir', 160, y, '#9b88cf', 'left', 7);
+    const col = two && i >= Math.ceil(items.length / 2) ? 1 : 0, row = col ? i - Math.ceil(items.length / 2) : i;
+    const x = 16 + col * 150, y = J_TOP + 26 + row * 10, f = FOOD[k];
+    const desc = f.eat ? 'yenir (+' + f.eat + ')' : k === 'dal' ? 'ateş, zanaat' : f.d || 'ateşte pişir';
+    text(f.name + ' ×' + P.bag[k], x, y, '#e2d6f7', 'left', 7);
+    if (!two) text(desc, 160, y, '#9b88cf', 'left', 7);
   });
 }

@@ -89,6 +89,7 @@ function talk(n) {
   n.talkN++; clock += 5;
   if (carryTalk(n)) return;
   if (cabinTalk(n)) return;                 // kulübe için malzeme sorulabilir
+  if (giftTalk(n)) return;                  // elle yapılmış bir hediye verilebilir
   if (rumorTalk(n)) return;                 // krallıktan bir söylenti
   talkBody(n);
 }
@@ -131,6 +132,8 @@ SHOPS.farm = { title: 'ÇİFTÇİ GODRIC · ERZAK', items: [
   { name: 'Kuru Ekmek', desc: 'hemen yenir · +18 tokluk (Y)', price: () => 2, buy: () => give('ekmek', 1, true) },
   { name: 'Patates', desc: 'ateşte pişer · +25 tokluk', price: () => 1, buy: () => give('patates', 1, true) },
   { name: 'Peynir', desc: 'hemen yenir · +22 tokluk (Y)', price: () => 3, buy: () => give('peynir', 1, true) },
+  { name: 'Yün', desc: 'zanaat: sargı, atkı, kolye', price: () => 2, buy: () => give('yun', 1, true) },
+  { name: 'Deri', desc: 'zanaat: çadır yaması', price: () => 4, buy: () => give('deri', 1, true) },
 ] };
 SHOPS.firin = { title: 'FIRINCI BARNABY', items: [
   { name: 'Taze Ekmek', desc: 'hemen yenir · +18 tokluk (Y)', price: () => 2, buy: () => give('ekmek', 1, true) },

@@ -72,7 +72,7 @@ function interact(it) {
 }
 function shopKey(code) {
   if (code === 'Escape' || code === 'KeyE' || code === 'Digit0' || code === 'Enter') { state = 'play'; shop = null; return; }
-  const it = shop.items[['Digit1', 'Digit2', 'Digit3'].indexOf(code)];
+  const it = shop.items[['Digit1', 'Digit2', 'Digit3', 'Digit4', 'Digit5'].indexOf(code)];
   if (!it) return;
   if (it.can && !it.can()) { shopMsg = it.no; return; }
   const p = it.price();

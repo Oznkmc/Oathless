@@ -18,7 +18,7 @@ function updateEnemy(e, dt) {
   e.hurt = Math.max(0, e.hurt - dt);
   const dx = P.x - e.x, dy = P.y - e.y, d = Math.hypot(dx, dy), a = Math.atan2(dy, dx);
   if (e.calm > 0) e.calm -= dt;
-  if (!e.aggro && d < AGGRO[e.type] && !P.dead && !(e.calm > 0) && !safeAt(P.x, P.y)) e.aggro = true;
+  if (!e.aggro && d < AGGRO[e.type] * (torchOn() && e.type !== 'boss' ? 0.55 : 1) && !P.dead && !(e.calm > 0) && !safeAt(P.x, P.y)) e.aggro = true;
   if (e.aggro && safeAt(P.x, P.y) && e.type !== 'boss') { e.aggro = false; e.hx = e.x; e.hy = e.y; e.calm = 2; }
   if (e.aggro && d > 260 && e.type !== 'boss') { e.aggro = false; e.hx = e.x; e.hy = e.y; }
   e.kx -= e.kx * Math.min(1, 6 * dt); e.ky -= e.ky * Math.min(1, 6 * dt);

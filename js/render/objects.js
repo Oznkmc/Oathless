@@ -131,15 +131,16 @@ function drawShop() {
   ctx.fillStyle = 'rgba(14,5,34,0.85)'; ctx.fillRect(0, 0, W, H);
   text(shop.title, W / 2, 22, '#ff4fa3', 'center', 11);
   text('Sikke: ' + P.gold, W / 2, 38, '#ffe14f', 'center', 8);
+  const many = shop.items.length > 3, step = many ? 19 : 26, bh = many ? 17 : 22;
   shop.items.forEach((it, i) => {
-    const y = 54 + i * 26, p = it.price(), ok = (!it.can || it.can()) && P.gold >= p;
-    ctx.fillStyle = '#2a1245'; ctx.fillRect(50, y, W - 100, 22);
-    ctx.fillStyle = ok ? '#ffe14f' : '#5b4a8f'; ctx.fillRect(50, y, 2, 22);
-    text((i + 1) + '  ' + it.name, 58, y + 3, ok ? '#f3eaff' : '#9b88cf', 'left', 8);
-    text(p + ' sikke', W - 58, y + 3, '#ffe14f', 'right', 8);
-    text(it.desc, 70, y + 13, '#9b88cf', 'left', 7);
+    const y = (many ? 48 : 54) + i * step, p = it.price(), ok = (!it.can || it.can()) && P.gold >= p;
+    ctx.fillStyle = '#2a1245'; ctx.fillRect(50, y, W - 100, bh);
+    ctx.fillStyle = ok ? '#ffe14f' : '#5b4a8f'; ctx.fillRect(50, y, 2, bh);
+    text((i + 1) + '  ' + it.name, 58, y + (many ? 1 : 3), ok ? '#f3eaff' : '#9b88cf', 'left', many ? 7 : 8);
+    text(p + ' sikke', W - 58, y + (many ? 1 : 3), '#ffe14f', 'right', many ? 7 : 8);
+    text(it.desc, 70, y + (many ? 9 : 13), '#9b88cf', 'left', 7);
   });
-  if (shopMsg) text(shopMsg, W / 2, 138, '#8fd4a0', 'center', 8);
+  if (shopMsg) text(shopMsg, W / 2, many ? 148 : 138, '#8fd4a0', 'center', 8);
   text((shop.items.length > 1 ? '1-' + shop.items.length : '1') + ' satın al   ·   E / ESC çık', W / 2, 160, '#c9b3f0', 'center', 7);
 }
 

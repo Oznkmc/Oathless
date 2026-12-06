@@ -95,8 +95,9 @@ function draw() {
   const cx = Math.floor(cam.x - W / 2) + sx, cy = Math.floor(cam.y - H / 2) + sy;
   const drawables = drawWorld(cx, cy);
   if (state !== 'title') {
-    for (const k of pickups) if (k.kind === 'wood' || k.t < (k.kind === 'coin' ? 36 : 17) || Math.floor(k.t * 8) % 2) {
+    for (const k of pickups) if (k.kind === 'wood' || MAT_PICK[k.kind] || k.t < (k.kind === 'coin' ? 36 : 17) || Math.floor(k.t * 8) % 2) {
       if (k.kind === 'wood') { drawables.push({ y: k.y - 2, f: () => drawBranch(k.x, k.y) }); continue; }
+      if (MAT_PICK[k.kind]) { drawables.push({ y: k.y - 1, f: () => drawMat(k) }); continue; }
       shadow(k.x, k.y, k.kind === 'coin' ? 2 : 3);
       if (k.kind === 'coin') drawables.push({ y: k.y, f: () => drawCoin(k.x, k.y, k.t) });
       else drawables.push({ y: k.y, f: () => drawSpr(HEART, k.x - 3, k.y - 9 + Math.sin(k.t * 4) * 1.5, false) });
@@ -155,7 +156,7 @@ function drawNight(cx, cy) {
     g.addColorStop(0, 'rgba(0,0,0,' + s + ')'); g.addColorStop(0.55, 'rgba(0,0,0,' + (s * 0.6) + ')'); g.addColorStop(1, 'rgba(0,0,0,0)');
     nctx.fillStyle = g; nctx.fillRect(sx - r, sy - r, r * 2, r * 2);
   };
-  if (!P.dead) light(P.x, P.y - 6, 50, 0.7);
+  if (!P.dead) light(P.x, P.y - 6, torchOn() ? 100 + Math.sin(time * 11) * 3 : 50, torchOn() ? 0.95 : 0.7);
   if (cabinDone()) light(CABIN.x - 11, CABIN.y - 15, 45 + Math.sin(time * 5) * 2, 0.85);   // kulübenin penceresi
   if (camp.fire && hasCampSite()) light(campX(), campY() - 4, 105 + Math.sin(time * 9) * 3, 1);
   if (Math.abs(VY * T - cam.y) < 300) for (const l of LANTERNS) light(l.x, l.y - 12, 48, 0.95);

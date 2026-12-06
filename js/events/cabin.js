@@ -98,6 +98,7 @@ function cabinHome() {
   const late = clock >= 17 * 60;
   say([{ title: 'WYNN\'İN KULÜBESİ  ·  ' + hhmm(clock), opts: [
     { t: 'Ocakta yemek pişir', fx: cookMenu },
+    { t: 'Ocak başında zanaat', fx: craftMenu },
     { t: late ? 'Ocağı yak ve uyu' : 'Uyumak için erken (17:00\'den sonra)', cond: () => late, fx: sleepCabin },
     { t: 'Kapıdaki yazıya bak', next: [['', '"YOLCULAR İÇİN. KAPI KİLİTLİ DEĞİL." Altına başka biri de bir şey kazımış: "Teşekkürler. — T."']] },
     { t: 'Yola devam et' },

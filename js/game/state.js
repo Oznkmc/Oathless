@@ -71,9 +71,9 @@ function startChapter(i, showIntro) {
   P.ang = -Math.PI / 2; P.kx = P.ky = 0; P.dead = false; P.deadT = 0; P.inv = 0; P.hp = P.maxHp;
   clock = 7 * 60; camp = {}; picked = new Set(); dayFlags = {}; nightSpawnT = 0; note = null;
   if (flags.night) {               // geceyi nasıl geçirdin? sabah ona göre uyanırsın
-    const { fed, warm } = flags.night;
-    P.food = Math.max(0, P.food - 12); P.stam = warm ? 100 : 75;
-    P.hp = Math.max(1, P.maxHp - (fed ? 0 : 1) - (warm ? 0 : 1));
+    const { fed, warm, atki, leak } = flags.night;      // atkı: ateşsiz gece daha az üşütür · leak: yağmurda çadır damladı
+    P.food = Math.max(0, P.food - 12); P.stam = (warm ? 100 : atki ? 90 : 75) - (leak ? 15 : 0);
+    P.hp = Math.max(1, P.maxHp - (fed ? 0 : 1) - (warm || atki ? 0 : 1));
     flags.night = null;
   }
   if (!flags.dayN) flags.dayN = 1;
@@ -83,7 +83,7 @@ function startChapter(i, showIntro) {
   for (const n of NPCS) n.hidden = false;
   cam.x = P.x; cam.y = P.y;
   resetNPCs();
-  for (let r = 0; r < CH.length; r++) { populate(r); scatterWood(r); }
+  for (let r = 0; r < CH.length; r++) { populate(r); scatterWood(r); scatterMats(r); }
   spawnSheep();
   if (flags.q === 'active') { flags.qk = 0; spawnNest(); }
   journalDayTurn();                       // dünün notları günlüğe

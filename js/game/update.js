@@ -97,6 +97,7 @@ function update(dt) {
           shots = [];
           say(BOSS_OUTRO);
         } else if (Math.random() < 0.15) pickups.push({ kind: 'heart', x: e.x, y: e.y, t: 0 });
+        if (e.type === 'slime' && Math.random() < 0.4 && (P.bag.balcik || 0) < MAT_MAX.balcik) { give('balcik', 1, true); popups.push({ x: e.x, y: e.y - 14, t: 0, text: '+1 balçık' }); }
       }
     }
     if (!e.dead && !P.dead && P.inv <= 0 && P.dash <= 0 && Math.hypot(P.x - e.x, P.y - e.y) < e.r + 4) hurtPlayer(e.x, e.y);
@@ -121,6 +122,7 @@ function update(dt) {
     if (k.kind === 'coin' && d < 40 && d > 0.5 && k.t > 0.4 && !P.dead) { k.x += (P.x - k.x) / d * 140 * dt; k.y += (P.y - k.y) / d * 140 * dt; }
     if (!P.dead && d < 9 && k.t > 0.3) {
       k.got = true;
+      if (MAT_PICK[k.kind]) { if (!pickMat(k)) k.got = false; continue; }
       if (k.kind === 'wood') {
         if ((P.bag.dal || 0) >= 6) { k.got = false; if (!note) toast('Çantada daha fazla dala yer yok (6/6).', 1.5); continue; }
         give('dal', 1, true); sfx(520, 0.06, 'triangle', 380, 0.04);
@@ -130,7 +132,7 @@ function update(dt) {
       else { P.hp = Math.min(P.maxHp, P.hp + 1); sfx(660, 0.15, 'triangle', 1320, 0.06); burst(k.x, k.y - 4, '#ff3d6e', 8, 50); }
     }
   }
-  pickups = pickups.filter(k => !k.got && (k.kind === 'wood' || k.t < (k.kind === 'coin' ? 40 : 20)));
+  pickups = pickups.filter(k => !k.got && (k.kind === 'wood' || MAT_PICK[k.kind] || k.t < (k.kind === 'coin' ? 40 : 20)));
   for (const p of parts) { p.life -= dt; p.x += p.vx * dt; p.y += p.vy * dt; p.vx *= 0.92; p.vy *= 0.92; }
   parts = parts.filter(p => p.life > 0);
 
