@@ -54,7 +54,7 @@ const TALK = {
   // muhtar seni ancak hâlini anlatırsan dinler; sonrası bkz. elderMeet()
   elderStory: [
     ['ALDEN', 'Babamı kralın savaşı aldı. Annem kederden öldü. Kız kardeşimi saraya hizmete götürdüler; günlerce sakladım, yine de buldular.'],
-    ['ALDEN', 'Beni de ceza diye orduya yazdılar. İstemeden çok kişinin canını yaktım. En yakın dostum beni korurken öldü.'],
+    ['ALDEN', 'Beni de ceza diye orduya yazdılar. İstemeden çok kişinin canını yaktım. En yakın dostum bir köyü yakmayı reddetti; onu öldürdüler.'],
     ['ALDEN', 'Bir gece nöbetteyken yürüdüm ve bir daha dönmedim. O orduya bir daha girmeyeceğim. Kimse için kılıç çekmeyeceğim.'],
     ['MUHTAR OSWIN', '...'],
     ['MUHTAR OSWIN', 'Bu köyde de oğlunu o savaşa veren aileler var. Hiçbiri geri dönmedi. Belki onlar da kaçmak istemiştir.'],

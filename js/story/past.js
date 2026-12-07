@@ -2,9 +2,9 @@
 // - PAST_MEM: bazı sabahlar uyanmadan önce görülen rüyalar (anılar). Gün gün açılır, Defter'e yazılır.
 // - RUMORS: krallığın hâlâ insanlara eziyet ettiğine dair, yolda insanlardan duyulan söylentiler.
 //
-// Kişiler: babası Osric (Alden 10 yaşındayken kralın savaşında öldü), annesi Maren (Alden 15 yaşındayken
-// kederden ve hastalıktan öldü), kız kardeşi Elin (10 yaşında saraya zorla götürüldü), ordudaki tek dostu
-// Corwin (Alden'i korurken öldü), Valkar'ın hükümdarı Kral Haldor. Aelwyn: babasının masalındaki huzurlu vadi.
+// Kişiler (kanon: docs/HIKAYE.md): babası Osric (Alden 8 yaşındayken kralın savaşında öldü), annesi Maren
+// (5 yıl sonra, Alden 13 yaşındayken kederden öldü; Elin'e "serçem" derdi), kız kardeşi Elin (saraya zorla
+// götürüldü), ordudaki tek dostu Corwin (bir köyü yakma emrine karşı çıktığı için öldürüldü), Kral Haldor.
 
 const PAST_MEM = [
   { day: 2, t: 'Babamın masalı', lines: [
@@ -16,7 +16,7 @@ const PAST_MEM = [
     ['', 'Uyandığımda yüzüm ıslaktı. Babam sözünü tutamadı. Aelwyn\'e ben varacağım. Onun yerine, hepimizin yerine.'],
   ] },
   { day: 3, t: 'Babamın son sabahı', lines: [
-    ['', 'Rüyamda on yaşındaydım. Kralın askerleri köyümüze, Dunmore\'a geldi, kapıları tekmeleyerek. Her evden bir erkek alacaklardı.'],
+    ['', 'Rüyamda sekiz yaşındaydım. Kralın askerleri köyümüze, Dunmore\'a geldi, kapıları tekmeleyerek. Her evden bir erkek alacaklardı.'],
     ['', 'Kral Haldor güneydeki toprakları istiyordu. Daha çok altın, daha çok kale. Kimse nedenini sormadı. Sorana ne olacağını herkes biliyordu.'],
     ['BABAM OSRIC', 'Ağlama Alden. Annene ve kardeşine artık sen bakacaksın. Aelwyn\'i unutma, olur mu?'],
     ['', 'Bir ay sonra bir haberci geldi. Elinde babamın kemeri vardı, o kadar. Kral o savaşta üç kale ve bir altın madeni kazandı.'],
@@ -25,27 +25,28 @@ const PAST_MEM = [
     ['', 'Bu gece annemi gördüm. Pencerenin önünde oturmuş, yolu gözlüyordu. Babam öldükten sonra beş yıl boyunca her akşam öyle oturdu.'],
     ['', 'Önce sesi kısıldı, sonra elleri titremeye başladı. Şifacı "kederden" dedi, "buna ot yetmez." Sonra öksürük geldi.'],
     ['ANNEM MAREN', 'Elin\'e iyi bak, Alden. Artık onun hem babası hem annesi sensin.'],
-    ['', 'On beş yaşındaydım. Toprağı kendi ellerimle kazdım. Elin ağlamadı bile. Sadece elimi bırakmadı, bütün gece.'],
+    ['', 'On üç yaşındaydım. Toprağı kendi ellerimle kazdım. Elin ağlamadı bile. Sadece elimi bırakmadı, bütün gece.'],
+    ['', 'Ertesi sabah demirciye çırak oldum. Kışın odun yardım, yazın kim iş verirse ona çalıştım. Ellerim o günden nasırlı.'],
   ] },
   { day: 7, t: 'Ambarın altında', lines: [
-    ['', 'Rüyamda yine ambarın altındaki o dar çukurdaydık. Elin on yaşında, titriyor. Ağzını elimle kapatıyorum.'],
+    ['', 'Rüyamda yine ambarın altındaki o dar çukurdaydık. Elin titriyor. Ağzını elimle kapatıyorum.'],
     ['', 'Kralın adamları saraya hizmet edecek kız topluyordu. "Krala hizmet etmek şereftir" diyorlardı. Giden hiçbir kız geri dönmezdi.'],
-    ['', 'Günlerce sakladım onu. Geceleri dışarı çıkıp ekmek çaldım, gündüzleri nefesimi tuttum.'],
-    ['', 'Sonunda buldular bizi. Elin\'i kollarımdan çekip aldılar. Son gördüğüm şey, arabanın arkasından bana uzanan küçük eliydi.'],
+    ['', 'Günlerce sakladım onu. Bir gece elini tuttum ve ormana koştuk. Yetiştiler. Bir asker kılıcının kabzasıyla kaşımı yardı.'],
+    ['', 'Elin\'i kollarımdan çekip aldılar. Son gördüğüm şey, arabanın arkasından bana uzanan küçük eliydi. Sol kaşımdaki iz o geceden.'],
   ] },
   { day: 9, t: 'Ceza', lines: [
-    ['', 'Kralın adamlarından kız kaçıran bir çocuğa ceza gerekiyordu. Beni Valkar ordusuna yazdılar. On beş yaşında, elime bir mızrak verip.'],
+    ['', 'Kralın adamlarından kız kaçıran birine ceza gerekiyordu. Beni Valkar ordusuna yazdılar. Elime bir kılıç verip.'],
     ['', '"Kardeşinin saraydaki hâli senin sadakatine bağlı," dedi yüzbaşı. "Kaçarsan onu da unutursun."'],
     ['', 'Yıllarca bu cümleyle yürüdüm. Her emirde, her yürüyüşte. Elin için. Hep Elin için.'],
     ['', 'Ama yıllar boyunca ondan tek bir haber gelmedi. Ne bir mektup, ne bir selam. Sarayda ölen hizmetçileri kimse köylerine bildirmez.'],
     ['', 'Elin\'in de öyle gittiğini düşünüyorum artık. Sessizce, adı bile anılmadan. Bunu kabul etmek, onu bir kez daha kaybetmek gibi.'],
   ] },
   { day: 10, t: 'Annemin Aelwyn\'i', lines: [
-    ['', 'Rüyamda annemi gördüm, babam öldükten sonraki bir kış gecesi. Elin uyumuştu, ben uyuyamıyordum.'],
-    ['', 'Annem Aelwyn\'i çok az anlatırdı. Babamın masalıydı o; dokunursa bozulacakmış gibi. Ama o gece anlattı.'],
-    ['ANNEM MAREN', 'Baban hep tarlaları, sürüleri anlatırdı. Bana bir şey daha söylemişti: Aelwyn\'de kadınlar pencerede kimseyi beklemezmiş.'],
-    ['ANNEM MAREN', 'Herkes akşam evine dönermiş. Hepsi bu, oğlum. Bana bu kadarı yeterdi.'],
-    ['', 'Sonra sustu ve pencereye döndü. Bir daha hiç anlatmadı. O gece anladım: Aelwyn annem için bir yer değil, babamdı.'],
+    ['', 'Rüyamda annemi gördüm, babam savaşa gittikten sonraki ilk kış. Elin uyuyamıyordu. "Aelwyn\'i sen anlat," dedi.'],
+    ['', 'Annem Aelwyn\'i çok az anlatırdı. Babamın masalıydı o; dokunursa bozulacakmış gibi. Uzun süre sustu.'],
+    ['ANNEM MAREN', 'Aelwyn bir vadi değil, serçem. Aelwyn, kimsenin sana kim olduğunu sormadığı yerdir.'],
+    ['', 'Sonra o ninniyi söyledi: "Kış gelir, kartal göçer; serçe kalır, serçe bekler..." Elin\'e hep serçem derdi.'],
+    ['', 'Serçe küçük, korkak bir kuş diye gülerdim. Annem ise serçenin her kışı atlattığını söylerdi.'],
   ] },
   { day: 12, t: 'Ağlayan aileler', lines: [
     ['', 'Rüyamda yürüdüğümüz köylerin kadınlarını gördüm. Hepsi aynı yüzle bakıyordu bana: annemin yüzüyle.'],
@@ -54,15 +55,16 @@ const PAST_MEM = [
     ['', 'Babamı öldüren savaşların askeri oldum. Bunu düşündükçe nefesim daralıyor.'],
   ] },
   { day: 15, t: 'Corwin', lines: [
-    ['', 'Corwin\'i gördüm bu gece. Gülüyordu, her zamanki gibi. Ordudaki tek dostum. Elin\'i ve Aelwyn\'i bilen tek kişi.'],
-    ['', 'Kuzey sınırında bir baskındı. Ayağım bir köke takıldı, yere düştüm. Bir kılıç tam üstüme iniyordu.'],
-    ['CORWIN', 'Kalk Alden! Kalk, daha gideceğin bir vadi var!'],
-    ['', 'Kendini önüme attı. Son nefesinde bile gülümsemeye çalıştı. O gün içimdeki asker de onunla birlikte öldü.'],
+    ['', 'Corwin\'i gördüm bu gece. Ateşin başında bir tahta kuş oyuyordu, gülerek. Ordudaki tek dostum. Elin\'i ve Aelwyn\'i bilen tek kişi.'],
+    ['', 'Sonra emir geldi: sınırdaki köy yakılacak. Bölüğe meşaleler dağıtıldı. Köyün bacalarından akşam yemeğinin dumanı tütüyordu.'],
+    ['CORWIN', 'Ben bu köyü yakmam, Alden. Sen de...'],
+    ['', 'Rüya orada kesildi. Uyandım. Tahta kuş elimdeydi; bir kanadı hâlâ yarım.'],
   ] },
   { day: 18, t: 'Nöbet gecesi', lines: [
-    ['', 'Rüyamda o geceye döndüm. Ay bulutların ardında, nöbet ateşi sönmek üzere. Yanımdaki nöbetçi uyuyakalmıştı.'],
-    ['', 'Vicdanımla, kederimle artık savaşamıyordum. Ne kral için, ne sancak için. Kulağımda Corwin\'in sesi: "Daha gideceğin bir vadi var."'],
-    ['', 'Mızrağımı yere bıraktım. Sonra arkamı döndüm ve yürüdüm. Koşmadım bile. Sabah olana kadar sadece yürüdüm.'],
+    ['', 'Rüyamda o geceye döndüm. Corwin\'i öldürdükleri gece. Ay bulutların ardında, nöbet ateşi sönmek üzere.'],
+    ['', 'Corwin meşalesini yere atmıştı. Ben kendiminkini daha tutuyordum. Kulağımda sesi: "Sen de yakma."'],
+    ['', 'Kılıcımı bırakmadım; yol uzundu. Ama meşalemi onunkinin yanına, yere bıraktım. Sonra arkamı döndüm ve yürüdüm.'],
+    ['', 'Köyü yaktılar mı, bilmiyorum. Arkama bakmadım. Bakarsam yürüyemezdim.'],
     ['', 'Babamı, annemi, Elin\'i, Corwin\'i kaybettim. Geriye bir tek babamın vadisi kaldı. Aelwyn var mı, bilmiyorum. Ama ona doğru yürüyorum.'],
   ] },
 ];
@@ -91,7 +93,7 @@ const RUMORS = [
                                 '"Un olmazsa ekmek olmaz, ekmek olmazsa isyan da olmaz" diyorlarmış.'],
     th: 'Belki o askerlerin arasında eski bölüğüm vardır. Belki ben de orada, meşaleyle olurdum.' },
   { t: 'Çocuk askerler', l: ['Kral ordusuna artık on üç yaşındaki çocukları da alıyormuş. Savaş bitmiyor, asker yetmiyor.'],
-    th: 'On beş yaşındaydım ben. Mızrağın sapı elime fazla büyüktü.' },
+    th: 'Elin de çocuktu götürdüklerinde. Kimse yaşını sormadı.' },
   { t: 'Sarayın kızları', l: ['Saraydan kaçan bir aşçı yamağı geçen ay buradan geçti. Anlattıklarına inanamazsın.',
                               'Sarayda yüzlerce kız çalışıyormuş. Pencereye yaklaşmaları bile yasakmış.'],
     th: 'Elin de o kızlardan biriydi. Yıllarca bir haber bile gelmedi. O pencereye hiç yaklaşamadan öldü belki. Böyle düşünmek, umut etmekten daha az acıtıyor.' },

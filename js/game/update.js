@@ -46,6 +46,11 @@ function update(dt) {
   cam.x += (P.x + Math.cos(P.ang) * 16 - cam.x) * Math.min(1, 4 * dt);
   cam.y += (P.y - 6 + Math.sin(P.ang) * 10 - cam.y) * Math.min(1, 4 * dt);
 
+  // --- dağ geçidi: 18. güne dek buz ve kaya kapalı (geçen kışın kar köprüsü çökmüş) ---
+  if (!passOpen() && P.y < PASS_Y()) {
+    P.y = PASS_Y();
+    if (!dayFlags.passShut) { dayFlags.passShut = true; say(PASS_SHUT); }
+  }
   // --- dağ geçidi: Komutanın Gölgesi yenilmeden geçilmez ---
   if (!flags.bossDead && P.y < (ACT_SPLIT + 0.5) * T) {
     P.y = (ACT_SPLIT + 0.5) * T;

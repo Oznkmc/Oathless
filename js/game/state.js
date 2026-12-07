@@ -93,7 +93,8 @@ function startChapter(i, showIntro) {
   autoH = -1;
   cardT = 4; cardInfo = { a: SEASONS[seasonOf(dayN())], t: dayN() + '. GÜN', s: CH[ch].place };
   state = 'play';
-  const morning = [...takePast(), ...(seasonDay(dayN()) === 1 && dayN() > 1 ? SEASON_MSG[seasonOf(dayN())] : [])];
+  const opened = !flags.passMsg && !flags.bossDead && dayN() >= PASS_DAY && ch >= 2 ? (flags.passMsg = true, PASS_OPENED) : [];
+  const morning = [...takePast(), ...opened, ...(seasonDay(dayN()) === 1 && dayN() > 1 ? SEASON_MSG[seasonOf(dayN())] : [])];
   if (showIntro) say([...morning, ...CH[0].intro]);
   else if (morning.length) pastQueue = morning;      // uyanış konuşmasından sonra gösterilir
 }
@@ -130,6 +131,7 @@ function makeEnemy(type, x, y) {
   if (type === 'bat') Object.assign(e, { hp: 2, r: 5 });
   if (type === 'eye') Object.assign(e, { hp: 4, r: 5, cd: rand(1, 2), sd: Math.random() < 0.5 ? 1 : -1 });
   if (type === 'boss') Object.assign(e, { hp: 18, maxHp: 18, r: 10, cd: 2, ring: 4, sum: 8, aggro: true });
+  e.mhp = e.hp;
   return e;
 }
 const XP = { slime: 1, bat: 2, eye: 4, boss: 40 };   // ilk seviye için ~30 sümükçük

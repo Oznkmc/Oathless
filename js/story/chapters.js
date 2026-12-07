@@ -60,6 +60,19 @@ const SH = ACT1_END + 295;      // II. Perde haritasının kaydırması (yollar 
 const ACT_SPLIT = SH - 288;     // bu satırın kuzeyi II. Perde haritası
 const NORTH = SH - 426;
 const regionAt = y => { const ty = y / T; if (ty < ACT_SPLIT) return 4; for (let i = 0; i < 4; i++) if (ty > CH[i].end) return i; return 3; };             // şimdilik dünyanın kuzey sınırı (yıkık Taş Köprü'nün ötesi)
+// Dağ geçidi 18. güne dek kapalı: yaz 20 gün sürsün, yol aceleye gelmesin (docs/HIKAYE.md, Tempo)
+const PASS_DAY = 18;
+const PASS_Y = () => (CH[3].end + 20) * T;                  // Komutanın Gölgesi'nin çıktığı yerin biraz güneyi
+const passOpen = () => !!flags.bossDead || dayN() >= PASS_DAY;
+const PASS_SHUT = [
+  ['', 'Yol bir kaya ve buz yığınının önünde bitiyor. Geçen kışın kar köprüsü çökmüş; geçidi taşlar kapatmış.'],
+  ['', 'Tırmanmayı düşündüm. Buz ayağımın altında inledi. Kendini bilen kimse şimdi buradan geçmez.'],
+  ['', 'Güneş her gün biraz daha eritiyor. Birkaç güne açılır. (Geçit ' + PASS_DAY + '. günde açılır)'],
+];
+const PASS_OPENED = [
+  ['', 'Sabah uzaktan bir gürleme duydum. Dağlarda bir şey çözüldü, kocaman bir şey.'],
+  ['', 'Geçit açıldı. Artık kuzeye, dağların ardına yol var.'],
+];
 const FIRST_SEEN = {
   slime: [['', 'Bir sümükçük... Bu diyarın en zayıf canavarı. Ordudaki çaylaklar bile bunlarla alay ederdi.'],
           ['', 'Yine de dikkatsiz olmamalıyım. (J veya BOŞLUK ile saldır)']],

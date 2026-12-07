@@ -111,6 +111,13 @@ function draw() {
   }
   drawables.sort((a, b) => a.y - b.y);
   for (const d of drawables) d.f();
+  // canavar can barı · 1. kademe (yaz): ince, tek parça, düz kırmızı çizgi; yalnızca savaşta görünür
+  for (const e of enemies) {
+    if (e.type === 'boss' || e.dead || !e.mhp || !(e.aggro || e.hp < e.mhp)) continue;
+    const w = 12, x = Math.round(e.x - w / 2), y = Math.round(e.y - e.z - (e.type === 'slime' ? 13 : 15));
+    ctx.fillStyle = 'rgba(14,5,34,0.75)'; ctx.fillRect(x - 1, y - 1, w + 2, 3);
+    ctx.fillStyle = '#ff3d6e'; ctx.fillRect(x, y, Math.max(1, Math.round(w * Math.max(0, e.hp) / e.mhp)), 1);
+  }
   if (state === 'play' && !P.dead) {
     const it = nearestInteract();
     if (it) {

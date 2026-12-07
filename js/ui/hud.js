@@ -10,6 +10,7 @@ function goal() {
     return { x: m.x, y: m.y, label: isNight() ? 'Gece oldu: hana git ya da kamp kur' : clock >= 17 * 60 ? 'Akşam yaklaşıyor: han ya da kamp' : met ? 'Kasabayı ve yolları gez' : 'Vellmere\'de bir han bul (acele yok)' };
   }
   if (clock >= 17 * 60 && !inSettlement()) return { label: isNight() ? 'Karanlık çöktü: C ile kamp kur!' : 'Akşam yaklaşıyor: C ile kamp kur' };
+  if (!passOpen() && ch === 3) return { label: 'Geçit kapalı: buz ' + PASS_DAY + '. günde erir' };
   const lm = LANDMARKS().find(l => l.y < P.y - 3 * T);
   return lm ? { x: roadPx(lm.y), y: lm.y, label: 'Kuzeye · ' + lm.n } : { label: 'Kuzeye, Aelwyn\'e doğru' };
 }
